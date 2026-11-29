@@ -96,7 +96,10 @@
       "aquifers_enabled": true,
       "ore_veins_enabled": true,
       "default_block": {
-        "Name": "caldrukimod:dirt_druki"
+        "Name": "caldrukimod:dirt_druki",
+        "Properties": {
+          "facing": "north"
+        }
       },
       "default_fluid": {
         "Name": "minecraft:water",
@@ -486,7 +489,10 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "caldrukimod:dirt_druki"
+                              "Name": "caldrukimod:dirt_druki",
+                              "Properties": {
+                                "facing": "north"
+                              }
                             }
                           }
                         },
