@@ -1,10 +1,12 @@
 **The Caldruki Mod is not affiliated with the Content Creator Caldruki**
+<div align="center">
+
 # The Caldruki Mod 😂🎉
 <img width="648" height="405" alt="image" src="https://github.com/user-attachments/assets/aded0fe3-842b-415b-94f2-0caa292b102c" />
 
 <br /><picture><img src="https://cdn.simpleicons.org/modrinth" width="14" /></picture>&nbsp;[Modrinth](https://modrinth.com/mod/the-caldruki-mod)  <picture><img src="https://cdn.simpleicons.org/curseforge" width="14" /></picture>&nbsp;[CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-caldruki-meowd)
 
-
+<div align="left">
 
 
 The Caldruki Mod is a Minecraft mod based on the "shitpost content" that Caldruki makes
