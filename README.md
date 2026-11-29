@@ -1,5 +1,6 @@
-**The Caldruki Mod is not affiliated with the Content Creator Caldruki**
 <div align="center">
+ 
+  **The Caldruki Mod is not affiliated with the Content Creator Caldruki**
 
 # The Caldruki Mod 😂🎉
 <img width="648" height="405" alt="image" src="https://github.com/user-attachments/assets/aded0fe3-842b-415b-94f2-0caa292b102c" />
