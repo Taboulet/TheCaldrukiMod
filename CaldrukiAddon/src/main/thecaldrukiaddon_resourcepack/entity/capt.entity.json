@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "thecaldrukiaddon:capt",
+      "textures": {
+        "default": "textures/entity/capt.png"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.capt"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

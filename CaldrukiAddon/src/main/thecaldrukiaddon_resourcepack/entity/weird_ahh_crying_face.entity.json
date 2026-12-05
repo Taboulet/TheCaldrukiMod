@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "thecaldrukiaddon:weird_ahh_crying_face",
+      "textures": {
+        "default": "textures/entity/crine.png"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.weirdahhcryingface"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

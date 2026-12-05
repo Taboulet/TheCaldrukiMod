@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "thecaldrukiaddon:calzoski_dog_spawn_egg",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:entity_placer": {
+        "entity": "thecaldrukiaddon:calzoski_dog",
+        "dispense_on": [],
+        "use_on": []
+      },
+      "minecraft:icon": "calzoski_dog_spawn_egg"
+    }
+  }
+}

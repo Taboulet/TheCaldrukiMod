@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "thecaldrukiaddon:dirt_druki": {
+    "sound": "gravel"
+  },
+  "thecaldrukiaddon:stone_druki": {
+    "sound": "stone"
+  },
+  "thecaldrukiaddon:caldrukia_portal": {
+    "sound": "glass"
+  },
+  "thecaldrukiaddon:jonklerium": {
+    "sound": "gravel"
+  },
+  "thecaldrukiaddon:caldrukia_portal_frame": {
+    "sound": "gravel"
+  },
+  "thecaldrukiaddon:caldrukia_mob_spawner": {
+    "sound": "gravel"
+  }
+}

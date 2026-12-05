@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "thecaldrukiaddon:calzoski_dog",
+      "textures": {
+        "default": "textures/entity/calzoskidogfinal.png"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.hidawh"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

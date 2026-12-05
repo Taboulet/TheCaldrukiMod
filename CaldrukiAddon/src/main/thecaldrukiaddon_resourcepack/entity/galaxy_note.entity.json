@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "thecaldrukiaddon:galaxy_note",
+      "textures": {
+        "default": "textures/entity/galaxynote.png"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.GalaxyNote"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

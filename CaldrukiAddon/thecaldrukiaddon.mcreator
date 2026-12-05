@@ -1,0 +1,541 @@
+{
+  "mod_elements": [
+    {
+      "name": "DirtDruki",
+      "type": "beblock",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "dirt_druki",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/blocks/dirt_druki.json"
+        ]
+      }
+    },
+    {
+      "name": "StoneDruki",
+      "type": "beblock",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "stone_druki",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/blocks/stone_druki.json"
+        ]
+      }
+    },
+    {
+      "name": "TheFreakler",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "the_freakler",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/the_freakler.json"
+        ]
+      }
+    },
+    {
+      "name": "Hamsterdam",
+      "type": "beentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hamsterdam",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_resourcepack/entity/hamsterdam.entity.json",
+          "src/main/thecaldrukiaddon_behaviourpack/entities/hamsterdam.json"
+        ]
+      }
+    },
+    {
+      "name": "MapDruki",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "map_druki",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/map_druki.json"
+        ]
+      }
+    },
+    {
+      "name": "HamsterdamSpawnEgg",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hamsterdam_spawn_egg",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/hamsterdam_spawn_egg.json"
+        ]
+      },
+      "path": "~/Spawn Eggs"
+    },
+    {
+      "name": "CalzoskiDog",
+      "type": "beentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "calzoski_dog",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/entities/calzoski_dog.json",
+          "src/main/thecaldrukiaddon_resourcepack/entity/calzoski_dog.entity.json"
+        ]
+      }
+    },
+    {
+      "name": "Evi",
+      "type": "beentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "evi",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_resourcepack/entity/evi.entity.json",
+          "src/main/thecaldrukiaddon_behaviourpack/entities/evi.json"
+        ]
+      }
+    },
+    {
+      "name": "GalaxyNote",
+      "type": "beentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "galaxy_note",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/entities/galaxy_note.json",
+          "src/main/thecaldrukiaddon_resourcepack/entity/galaxy_note.entity.json"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiBoss",
+      "type": "beentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldruki_boss",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/entities/caldruki_boss.json",
+          "src/main/thecaldrukiaddon_resourcepack/entity/caldruki_boss.entity.json"
+        ]
+      }
+    },
+    {
+      "name": "WeirdAhhCryingFace",
+      "type": "beentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "weird_ahh_crying_face",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/entities/weird_ahh_crying_face.json",
+          "src/main/thecaldrukiaddon_resourcepack/entity/weird_ahh_crying_face.entity.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "CalzoskiDogSpawnEgg",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "calzoski_dog_spawn_egg",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/calzoski_dog_spawn_egg.json"
+        ]
+      },
+      "path": "~/Spawn Eggs"
+    },
+    {
+      "name": "EviSpawnEgg",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "evi_spawn_egg",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/evi_spawn_egg.json"
+        ]
+      },
+      "path": "~/Spawn Eggs"
+    },
+    {
+      "name": "GalaxyNoteSpawnEgg",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "galaxy_note_spawn_egg",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/galaxy_note_spawn_egg.json"
+        ]
+      },
+      "path": "~/Spawn Eggs"
+    },
+    {
+      "name": "CaldrukiBossSpawnEgg",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldruki_boss_spawn_egg",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/caldruki_boss_spawn_egg.json"
+        ]
+      },
+      "path": "~/Spawn Eggs"
+    },
+    {
+      "name": "WeirdAhhCryingFaceSpawnEgg",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "weird_ahh_crying_face_spawn_egg",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/weird_ahh_crying_face_spawn_egg.json"
+        ]
+      },
+      "path": "~/Spawn Eggs"
+    },
+    {
+      "name": "CreateCaldrukia",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "create_caldrukia",
+      "metadata": {
+        "type": "global",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/create_caldrukia.js"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiaPortal",
+      "type": "beblock",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukia_portal",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/blocks/caldrukia_portal.json"
+        ]
+      }
+    },
+    {
+      "name": "Jonklerium",
+      "type": "beblock",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "jonklerium",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/blocks/jonklerium.json"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiaPortalFrame",
+      "type": "beblock",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukia_portal_frame",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/blocks/caldrukia_portal_frame.json"
+        ]
+      }
+    },
+    {
+      "name": "MakeCaldrukiaPortal",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "make_caldrukia_portal",
+      "metadata": {
+        "type": "block",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/make_caldrukia_portal.js"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiaSpawn",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukia_spawn",
+      "metadata": {
+        "type": "block",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/caldrukia_spawn.js"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiaMobSpawner",
+      "type": "beblock",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukia_mob_spawner",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/blocks/caldrukia_mob_spawner.json"
+        ]
+      }
+    },
+    {
+      "name": "Capt",
+      "type": "beentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "capt",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_resourcepack/entity/capt.entity.json",
+          "src/main/thecaldrukiaddon_behaviourpack/entities/capt.json"
+        ]
+      }
+    },
+    {
+      "name": "OldCreateCaldrukia",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "old_create_caldrukia",
+      "metadata": {
+        "type": "block",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/old_create_caldrukia.js"
+        ]
+      }
+    },
+    {
+      "name": "CreateCaldrukiaRightClick",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "create_caldrukia_right_click",
+      "metadata": {
+        "type": "block",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/create_caldrukia_right_click.js"
+        ]
+      }
+    },
+    {
+      "name": "CaptSpawnEgg",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "capt_spawn_egg",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/capt_spawn_egg.json"
+        ]
+      },
+      "path": "~/Spawn Eggs"
+    }
+  ],
+  "variable_elements": [
+    {
+      "name": "caldruki_previous_x",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "caldruki_previous_y",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "caldruki_previous_z",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "IsCaldrukiaCreated",
+      "type": "logic",
+      "scope": "map",
+      "value": "false"
+    },
+    {
+      "name": "PlayerCaldrukiaCreationProcessTP",
+      "type": "logic",
+      "scope": "player_persistent",
+      "value": "false"
+    }
+  ],
+  "sound_elements": [
+    {
+      "name": "caldruki-vibe",
+      "files": [
+        "palmtree_panic_p_mix",
+        "creative_exercise_-_mario_paint",
+        "watery_graves_in-game_-_plants_vs._zombies_soundtrack_official",
+        "wii_party_soundtrack_-_main_menu_music",
+        "download_1",
+        "baby_remix_-_atilakw_bebe_rindo"
+      ],
+      "category": "music",
+      "subtitle": ""
+    },
+    {
+      "name": "adrian-block-breka",
+      "files": [
+        "adrian-block-break"
+      ],
+      "category": "block",
+      "subtitle": ""
+    },
+    {
+      "name": "anglegrinder-full",
+      "files": [
+        "anglegrinder-full"
+      ],
+      "category": "hostile",
+      "subtitle": ""
+    },
+    {
+      "name": "anglegrinder-part",
+      "files": [
+        "anglegrinderpart"
+      ],
+      "category": "hostile",
+      "subtitle": ""
+    },
+    {
+      "name": "ayy-part",
+      "files": [
+        "ayy"
+      ],
+      "category": "hostile",
+      "subtitle": ""
+    },
+    {
+      "name": "ayy-full",
+      "files": [
+        "ayy-full"
+      ],
+      "category": "hostile",
+      "subtitle": ""
+    },
+    {
+      "name": "calzoskidog-full",
+      "files": [
+        "calzoskidog-full"
+      ],
+      "category": "hostile",
+      "subtitle": ""
+    },
+    {
+      "name": "calzoskidog-part",
+      "files": [
+        "calzoskidog-small"
+      ],
+      "category": "hostile",
+      "subtitle": ""
+    },
+    {
+      "name": "enrique",
+      "files": [
+        "enrique3"
+      ],
+      "category": "block",
+      "subtitle": ""
+    }
+  ],
+  "tag_elements": {},
+  "tab_element_order": {},
+  "language_map": {
+    "en_us": {
+      "tile.thecaldrukiaddon:dirt_druki.name": "DirtDruki",
+      "tile.thecaldrukiaddon:stone_druki.name": "StoneDruki",
+      "subtitles.caldruki-vibe": "",
+      "item.thecaldrukiaddon:the_freakler": "The Freakler",
+      "item.spawn_egg.entity.thecaldrukiaddon:hamsterdam.name": "Hamsterdam Spawn Egg",
+      "item.thecaldrukiaddon:map_druki": "Map Druki",
+      "item.thecaldrukiaddon:hamsterdam_spawn_egg": "Hamsterdam Spawn Egg",
+      "item.spawn_egg.entity.thecaldrukiaddon:calzoski_dog.name": "Calzoski Dog Spawn Egg",
+      "item.spawn_egg.entity.thecaldrukiaddon:evi.name": "Evi Spawn Egg",
+      "item.spawn_egg.entity.thecaldrukiaddon:galaxy_note.name": "Galaxy Note Spawn Egg",
+      "item.spawn_egg.entity.thecaldrukiaddon:caldruki_boss.name": "Galaxy Note Spawn Egg",
+      "item.spawn_egg.entity.thecaldrukiaddon:weird_ahh_crying_face.name": "Weird Ahh Crying Face Spawn Egg",
+      "item.thecaldrukiaddon:calzoski_dog_spawn_egg": "Hamsterdam Spawn Egg",
+      "item.thecaldrukiaddon:evi_spawn_egg": "Hamsterdam Spawn Egg",
+      "item.thecaldrukiaddon:galaxy_note_spawn_egg": "Hamsterdam Spawn Egg",
+      "item.thecaldrukiaddon:caldruki_boss_spawn_egg": "Hamsterdam Spawn Egg",
+      "item.thecaldrukiaddon:weird_ahh_crying_face_spawn_egg": "Hamsterdam Spawn Egg",
+      "subtitles.adrian-block-breka": "",
+      "subtitles.anglegrinder-full": "",
+      "subtitles.anglegrinder-part": "",
+      "subtitles.ayy-part": "",
+      "subtitles.ayy-full": "",
+      "subtitles.calzoskidog-full": "",
+      "subtitles.calzoskidog-part": "",
+      "subtitles.enrique": "",
+      "tile.thecaldrukiaddon:caldrukia_portal.name": "Caldrukia Portal",
+      "tile.thecaldrukiaddon:jonklerium.name": "JonklerFromTemu",
+      "tile.thecaldrukiaddon:caldrukia_portal_frame.name": "Caldrukia Portal Frame",
+      "tile.thecaldrukiaddon:caldrukia_mob_spawner.name": "Caldrukia Mob Spawner",
+      "item.spawn_egg.entity.thecaldrukiaddon:capt.name": "capt7361zx Spawn Egg",
+      "item.thecaldrukiaddon:capt_spawn_egg": "Hamsterdam Spawn Egg"
+    }
+  },
+  "metadata": {
+    "files": [
+      "src/main/thecaldrukiaddon_resourcepack/blocks.json",
+      "src/main/thecaldrukiaddon_resourcepack/textures/terrain_texture.json",
+      "src/main/thecaldrukiaddon_resourcepack/textures/item_texture.json",
+      "src/main/thecaldrukiaddon_resourcepack/manifest.json",
+      "src/main/thecaldrukiaddon_resourcepack/sounds/sound_definitions.json",
+      "src/main/thecaldrukiaddon_resourcepack/sounds/music_definitions.json",
+      "src/main/thecaldrukiaddon_behaviourpack/scripts/thecaldrukiaddon_scripts.js",
+      "src/main/thecaldrukiaddon_behaviourpack/manifest.json",
+      "src/main/thecaldrukiaddon_behaviourpack/scripts/thecaldrukiaddon_variables.js"
+    ]
+  },
+  "foldersRoot": {
+    "name": "~",
+    "children": [
+      {
+        "name": "Spawn Eggs",
+        "children": []
+      },
+      {
+        "name": "weirdahhcryingface",
+        "children": []
+      }
+    ]
+  },
+  "workspaceSettings": {
+    "modid": "thecaldrukiaddon",
+    "modName": "The Caldruki AddOn",
+    "version": "1.0.0",
+    "author": "Taboulet",
+    "websiteURL": "https://modrinth.com/user/Taboulet",
+    "license": "WTFPL",
+    "serverSideOnly": false,
+    "modPicture": "jonklerfromtmu",
+    "modIcon": "jonklerfromtmu",
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "mcreatorDependencies": [],
+    "currentGenerator": "addon-26.5x",
+    "credits": "Fandrukis \u003c3",
+    "modElementsPackage": "net.mcreator.thecaldrukiaddon"
+  },
+  "mcreatorVersion": 202600349611
+}

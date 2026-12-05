@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "thecaldrukiaddon:hamsterdam",
+      "textures": {
+        "default": "textures/entity/f0eafd186f0a4b6bff9b3eaf8d7d067a.png"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.unknown"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

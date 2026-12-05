@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "thecaldrukiaddon:capt_spawn_egg",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:entity_placer": {
+        "entity": "thecaldrukiaddon:capt",
+        "dispense_on": [],
+        "use_on": []
+      },
+      "minecraft:icon": "capt_spawn_egg"
+    }
+  }
+}

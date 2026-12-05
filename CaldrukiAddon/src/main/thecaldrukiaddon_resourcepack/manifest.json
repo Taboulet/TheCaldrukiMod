@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "",
+    "name": "The Caldruki AddOn",
+    "uuid": "070d4c4b-cd88-3e46-80b1-308aa35b5384",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "description": "",
+      "type": "resources",
+      "uuid": "e2bdce3e-a71a-3a01-962f-8496eae97af9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Taboulet"
+    ],
+    "url": "https://modrinth.com/user/Taboulet"
+  }
+}

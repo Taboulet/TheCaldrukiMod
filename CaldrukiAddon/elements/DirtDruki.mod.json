@@ -1,0 +1,58 @@
+{
+  "_fv": 92,
+  "_type": "beblock",
+  "definition": {
+    "texture": "dirt_texture_je2_be2",
+    "textureTop": "dirtdrukitop",
+    "textureLeft": "dirtdrukiside",
+    "textureFront": "dirtdrukiside",
+    "textureRight": "dirtdrukiside",
+    "textureBack": "dirtdrukiside",
+    "renderType": 10,
+    "customModelName": "Normal",
+    "name": "DirtDruki",
+    "enableCreativeTab": true,
+    "creativeTab": "BUILDING_BLOCKS",
+    "isHiddenInCommands": false,
+    "customDrop": "",
+    "dropAmount": 1,
+    "friction": 0.4,
+    "soundOnStep": "GROUND",
+    "hardness": 1.0,
+    "resistance": 10.0,
+    "lightEmission": 0,
+    "flammability": 0,
+    "flammableDestroyChance": 0,
+    "colorOnMap": "DEFAULT",
+    "isNotColidable": false,
+    "boundingBoxes": [
+      {
+        "mx": 0.0,
+        "my": 0.0,
+        "mz": 0.0,
+        "Mx": 16.0,
+        "My": 16.0,
+        "Mz": 16.0,
+        "subtract": false
+      }
+    ],
+    "generateFeature": false,
+    "generationShape": "uniform",
+    "frequencyPerChunks": 10,
+    "oreCount": 16,
+    "minGenerateHeight": 0,
+    "maxGenerateHeight": 64,
+    "blocksToReplace": [
+      "Blocks.STONE#0",
+      "Blocks.STONE#1",
+      "Blocks.STONE#3",
+      "Blocks.STONE#5",
+      "Blocks.TUFF",
+      "Blocks.DEEPSLATE"
+    ],
+    "rotationMode": 0,
+    "renderMethod": "opaque",
+    "tintMethod": "(none)",
+    "localScripts": []
+  }
+}

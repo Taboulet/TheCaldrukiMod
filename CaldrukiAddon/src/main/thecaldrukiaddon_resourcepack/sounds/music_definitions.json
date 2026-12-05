@@ -1,0 +1,7 @@
+{
+  "thecaldrukiaddon:caldruki-vibe": {
+    "event_name": "thecaldrukiaddon:caldruki-vibe",
+    "min_delay": 60,
+    "max_delay": 180
+  }
+}

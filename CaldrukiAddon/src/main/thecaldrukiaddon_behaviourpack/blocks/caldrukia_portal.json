@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "thecaldrukiaddon:caldrukia_portal",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.caldrukiaportalbedrockmodel",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "thecaldrukiaddon_caldrukia_portal"
+        }
+      },
+      "minecraft:light_emission": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 10
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 0,
+        "destroy_chance_modifier": 0
+      },
+      "thecaldrukiaddon:make_caldrukia_portal": {}
+    }
+  }
+}

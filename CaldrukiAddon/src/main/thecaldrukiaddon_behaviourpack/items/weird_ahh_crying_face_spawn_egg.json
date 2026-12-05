@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "thecaldrukiaddon:weird_ahh_crying_face_spawn_egg",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:entity_placer": {
+        "entity": "thecaldrukiaddon:weird_ahh_crying_face",
+        "dispense_on": [],
+        "use_on": []
+      },
+      "minecraft:icon": "weird_ahh_crying_face_spawn_egg"
+    }
+  }
+}

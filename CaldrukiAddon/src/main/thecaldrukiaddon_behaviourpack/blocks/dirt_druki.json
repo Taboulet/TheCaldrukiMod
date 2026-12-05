@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "thecaldrukiaddon:dirt_druki",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "up": {
+          "texture": "thecaldrukiaddon_dirt_druki_up"
+        },
+        "down": {
+          "texture": "thecaldrukiaddon_dirt_druki_down"
+        },
+        "north": {
+          "texture": "thecaldrukiaddon_dirt_druki_north"
+        },
+        "south": {
+          "texture": "thecaldrukiaddon_dirt_druki_south"
+        },
+        "east": {
+          "texture": "thecaldrukiaddon_dirt_druki_east"
+        },
+        "west": {
+          "texture": "thecaldrukiaddon_dirt_druki_west"
+        }
+      },
+      "minecraft:light_emission": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 10
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 0,
+        "destroy_chance_modifier": 0
+      }
+    }
+  }
+}

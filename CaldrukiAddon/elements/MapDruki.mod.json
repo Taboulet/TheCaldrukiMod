@@ -1,0 +1,42 @@
+{
+  "_fv": 92,
+  "_type": "beitem",
+  "definition": {
+    "texture": "mapdrukitextur",
+    "name": "Map Druki",
+    "stackSize": 1,
+    "useDuration": 0.0,
+    "maxDurability": 0,
+    "enableMeleeDamage": false,
+    "damageVsEntity": 0,
+    "hasGlint": false,
+    "handEquipped": false,
+    "rarity": "common",
+    "enableCreativeTab": true,
+    "creativeTab": "BUILDING_BLOCKS",
+    "isHiddenInCommands": false,
+    "movementModifier": 0.0,
+    "allowOffHand": false,
+    "fuelDuration": 0.0,
+    "shouldDespawn": true,
+    "stackedByData": false,
+    "blockToPlace": "",
+    "blockPlaceableOn": [],
+    "entityPlaceableOn": [],
+    "entityDispensableOn": [],
+    "isFood": false,
+    "foodNutritionalValue": 4,
+    "foodSaturation": 0.3,
+    "foodCanAlwaysEat": false,
+    "usingConvertsTo": "",
+    "animation": "none",
+    "isEnchantable": false,
+    "enchantmentSlot": "none",
+    "enchantmentValue": 0,
+    "diggerUseEfficiency": false,
+    "diggerEntries": [],
+    "localScripts": [
+      "MapDrukiOnUse"
+    ]
+  }
+}

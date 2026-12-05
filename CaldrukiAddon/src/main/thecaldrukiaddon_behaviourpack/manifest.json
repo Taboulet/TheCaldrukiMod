@@ -1,0 +1,61 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "",
+    "name": "The Caldruki AddOn",
+    "uuid": "7cdc68f4-c42a-372e-9a06-91f8ab715bf4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "description": "",
+      "type": "data",
+      "uuid": "7b72d14c-fb87-3d59-bddf-009465500fc9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "uuid": "3665bce8-eb87-3d7b-85fe-98977058ee0d",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/thecaldrukiaddon_scripts.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "070d4c4b-cd88-3e46-80b1-308aa35b5384",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Taboulet"
+    ],
+    "url": "https://modrinth.com/user/Taboulet"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "resource_pack_name": "vanilla",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "map_druki": {
+      "textures": "textures/items/mapdrukitextur"
+    },
+    "hamsterdam_spawn_egg": {
+      "textures": "textures/items/spawnegg_hamsterdam"
+    },
+    "galaxy_note_spawn_egg": {
+      "textures": "textures/items/spawnegg_note"
+    },
+    "calzoski_dog_spawn_egg": {
+      "textures": "textures/items/spawnegg_calzoskidog"
+    },
+    "evi_spawn_egg": {
+      "textures": "textures/items/spawnegg_evi"
+    },
+    "the_freakler": {
+      "textures": "textures/items/freakler"
+    },
+    "caldruki_boss_spawn_egg": {
+      "textures": "textures/items/spawnegg_caldruki"
+    },
+    "weird_ahh_crying_face_spawn_egg": {
+      "textures": "textures/items/spawnegg_crine"
+    },
+    "capt_spawn_egg": {
+      "textures": "textures/items/spawnegg_capt"
+    }
+  }
+}

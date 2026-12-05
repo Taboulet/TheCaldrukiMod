@@ -1,0 +1,103 @@
+{
+  "thecaldrukiaddon:caldruki-vibe": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "sounds/palmtree_panic_p_mix",
+        "volume": 1
+      },
+      {
+        "name": "sounds/creative_exercise_-_mario_paint",
+        "volume": 1
+      },
+      {
+        "name": "sounds/watery_graves_in-game_-_plants_vs._zombies_soundtrack_official",
+        "volume": 1
+      },
+      {
+        "name": "sounds/wii_party_soundtrack_-_main_menu_music",
+        "volume": 1
+      },
+      {
+        "name": "sounds/download_1",
+        "volume": 1
+      },
+      {
+        "name": "sounds/baby_remix_-_atilakw_bebe_rindo",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:adrian-block-breka": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "sounds/adrian-block-break",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:anglegrinder-full": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "sounds/anglegrinder-full",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:anglegrinder-part": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "sounds/anglegrinderpart",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:ayy-part": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "sounds/ayy",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:ayy-full": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "sounds/ayy-full",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:calzoskidog-full": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "sounds/calzoskidog-full",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:calzoskidog-part": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "sounds/calzoskidog-small",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:enrique": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "sounds/enrique3",
+        "volume": 1
+      }
+    ]
+  }
+}

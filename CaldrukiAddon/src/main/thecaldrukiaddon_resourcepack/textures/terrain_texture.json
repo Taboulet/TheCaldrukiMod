@@ -1,0 +1,88 @@
+{
+  "resource_pack_name": "vanilla",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 0,
+  "texture_data": {
+    "thecaldrukiaddon_dirt_druki_up": {
+      "textures": [
+        "textures/blocks/dirtdrukitop"
+      ]
+    },
+    "thecaldrukiaddon_dirt_druki_down": {
+      "textures": [
+        "textures/blocks/dirt_texture_je2_be2"
+      ]
+    },
+    "thecaldrukiaddon_dirt_druki_south": {
+      "textures": [
+        "textures/blocks/dirtdrukiside"
+      ]
+    },
+    "thecaldrukiaddon_dirt_druki_north": {
+      "textures": [
+        "textures/blocks/dirtdrukiside"
+      ]
+    },
+    "thecaldrukiaddon_dirt_druki_west": {
+      "textures": [
+        "textures/blocks/dirtdrukiside"
+      ]
+    },
+    "thecaldrukiaddon_dirt_druki_east": {
+      "textures": [
+        "textures/blocks/dirtdrukiside"
+      ]
+    },
+    "thecaldrukiaddon_stone_druki_up": {
+      "textures": [
+        "textures/blocks/minimumjonkler"
+      ]
+    },
+    "thecaldrukiaddon_stone_druki_down": {
+      "textures": [
+        "textures/blocks/minimumjonkler"
+      ]
+    },
+    "thecaldrukiaddon_stone_druki_south": {
+      "textures": [
+        "textures/blocks/minimumjonkler"
+      ]
+    },
+    "thecaldrukiaddon_stone_druki_north": {
+      "textures": [
+        "textures/blocks/minimumjonkler"
+      ]
+    },
+    "thecaldrukiaddon_stone_druki_west": {
+      "textures": [
+        "textures/blocks/minimumjonkler"
+      ]
+    },
+    "thecaldrukiaddon_stone_druki_east": {
+      "textures": [
+        "textures/blocks/minimumjonkler"
+      ]
+    },
+    "thecaldrukiaddon_caldrukia_portal": {
+      "textures": [
+        "textures/blocks/jonklanchorportalv2"
+      ]
+    },
+    "thecaldrukiaddon_jonklerium": {
+      "textures": [
+        "textures/blocks/jonklerfromtmu"
+      ]
+    },
+    "thecaldrukiaddon_caldrukia_portal_frame": {
+      "textures": [
+        "textures/blocks/_bedrock"
+      ]
+    },
+    "thecaldrukiaddon_caldrukia_mob_spawner": {
+      "textures": [
+        "textures/blocks/dirt_texture_je2_be2"
+      ]
+    }
+  }
+}
