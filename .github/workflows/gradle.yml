@@ -1,26 +1,44 @@
-
 name: Caldruki Mod Build
 
 on:
   workflow_dispatch:
     inputs:
-      profile:
-        description: "Choose what to build"
-        required: true
-        type: choice
-        default: "Build all Caldruki Mod Branches"
-        options:
-          - "Build all Caldruki Mod Branches"
-          - "Build releases"
-          - "Build add-on"
-          - "Build Fabric"
+      main:
+        description: "Main (Minecraft 1.21.1)"
+        type: boolean
+        required: false
+        default: false
+
+      neoforge_26_3:
+        description: "NeoForge 26.3"
+        type: boolean
+        required: false
+        default: false
+
+      neoforge_26_1_2:
+        description: "NeoForge 26.1.2"
+        type: boolean
+        required: false
+        default: false
+
+      fabric_26_3:
+        description: "Fabric 26.3 (Experimental)"
+        type: boolean
+        required: false
+        default: false
+
+      bedrock_addon:
+        description: "Bedrock Add-on (The Caldruki Add-On)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build Caldruki Projects
+    name: Build selected Caldruki branches
     runs-on: ubuntu-latest
 
     steps:
@@ -29,98 +47,123 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Java
+      - name: Set up Java versions
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "25"
+          java-version: |
+            21
+            25
 
       - name: Prepare output
+        shell: bash
         run: |
-          mkdir -p output
-          echo "Caldruki Mod Build Report" > output/Build-Report.txt
-          echo "Date: $(date -u)" >> output/Build-Report.txt
-          echo "Profile: ${{ inputs.profile }}" >> output/Build-Report.txt
-          echo "" >> output/Build-Report.txt
+          mkdir -p "$RUNNER_TEMP/caldruki-output"
+          echo "Caldruki Mod Build Report" > "$RUNNER_TEMP/caldruki-output/Build-Report.txt"
+          echo "Date: $(date -u)" >> "$RUNNER_TEMP/caldruki-output/Build-Report.txt"
+          echo "" >> "$RUNNER_TEMP/caldruki-output/Build-Report.txt"
 
       - name: Build selected branches
         shell: bash
+        env:
+          BUILD_MAIN: ${{ inputs.main }}
+          BUILD_NEO_263: ${{ inputs.neoforge_26_3 }}
+          BUILD_NEO_2612: ${{ inputs.neoforge_26_1_2 }}
+          BUILD_FABRIC: ${{ inputs.fabric_26_3 }}
+          BUILD_BEDROCK: ${{ inputs.bedrock_addon }}
         run: |
           set +e
 
-          PROFILE="${{ inputs.profile }}"
+          OUTPUT="$RUNNER_TEMP/caldruki-output"
           FAILED=0
-
-          # ==========================================
-          # PROFILE CONFIGURATION
-          # Edit these branch names and folders here.
-          # ==========================================
+          SELECTED=0
 
           build_branch() {
             BRANCH="$1"
             NAME="$2"
             PROJECT="$3"
+            JAVA_VERSION="$4"
+
+            SELECTED=$((SELECTED + 1))
 
             echo "================================"
             echo "Building $BRANCH"
             echo "================================"
 
-            echo "Branch: $BRANCH" >> output/Build-Report.txt
+            echo "Branch: $BRANCH" >> "$OUTPUT/Build-Report.txt"
 
             if ! git fetch origin "$BRANCH"; then
-              echo "Status: FAILED - Branch unavailable" >> output/Build-Report.txt
-              echo "" >> output/Build-Report.txt
+              echo "Status: FAILED - Could not fetch branch" >> "$OUTPUT/Build-Report.txt"
+              echo "" >> "$OUTPUT/Build-Report.txt"
               FAILED=1
               return
             fi
 
-            git checkout --force --detach FETCH_HEAD
+            if ! git checkout --force --detach FETCH_HEAD; then
+              echo "Status: FAILED - Could not checkout branch" >> "$OUTPUT/Build-Report.txt"
+              echo "" >> "$OUTPUT/Build-Report.txt"
+              FAILED=1
+              return
+            fi
+
+            git clean -fdx
 
             COMMIT=$(git rev-parse --short HEAD)
-            echo "Commit: $COMMIT" >> output/Build-Report.txt
+            echo "Commit: $COMMIT" >> "$OUTPUT/Build-Report.txt"
 
             if [ ! -d "$PROJECT" ]; then
-              echo "Status: FAILED - Project folder missing" >> output/Build-Report.txt
-              echo "" >> output/Build-Report.txt
+              echo "Status: FAILED - Project folder not found: $PROJECT" >> "$OUTPUT/Build-Report.txt"
+              echo "" >> "$OUTPUT/Build-Report.txt"
+              FAILED=1
+              return
+            fi
+
+            if [ ! -f "$PROJECT/gradlew" ]; then
+              echo "Status: FAILED - Gradle wrapper missing" >> "$OUTPUT/Build-Report.txt"
+              echo "" >> "$OUTPUT/Build-Report.txt"
               FAILED=1
               return
             fi
 
             if [ ! -f "$PROJECT/build.gradle" ] && \
                [ ! -f "$PROJECT/build.gradle.kts" ]; then
-              echo "Status: FAILED - Gradle build script missing" >> output/Build-Report.txt
-              echo "" >> output/Build-Report.txt
+              echo "Status: FAILED - Gradle build script missing" >> "$OUTPUT/Build-Report.txt"
+              echo "" >> "$OUTPUT/Build-Report.txt"
               FAILED=1
               return
             fi
 
-            if [ ! -f "$PROJECT/gradlew" ]; then
-              echo "Status: FAILED - Gradle wrapper missing" >> output/Build-Report.txt
-              echo "" >> output/Build-Report.txt
-              FAILED=1
-              return
+            if [ "$JAVA_VERSION" = "21" ]; then
+              export JAVA_HOME="$JAVA_HOME_21_X64"
+            else
+              export JAVA_HOME="$JAVA_HOME_25_X64"
             fi
+
+            export PATH="$JAVA_HOME/bin:$PATH"
+
+            echo "Java version: $JAVA_VERSION" >> "$OUTPUT/Build-Report.txt"
+            echo "Running Gradle build..." >> "$OUTPUT/Build-Report.txt"
 
             chmod +x "$PROJECT/gradlew"
 
-            echo "Running Gradle build..." >> output/Build-Report.txt
-
-            "$PROJECT/gradlew" --no-daemon -p "$PROJECT" build
+            (
+              cd "$PROJECT"
+              ./gradlew --no-daemon build
+            )
             RESULT=$?
 
             if [ "$RESULT" -ne 0 ]; then
-              echo "Status: FAILED - Gradle returned $RESULT" >> output/Build-Report.txt
-              echo "" >> output/Build-Report.txt
+              echo "Status: FAILED - Gradle returned $RESULT" >> "$OUTPUT/Build-Report.txt"
+              echo "" >> "$OUTPUT/Build-Report.txt"
               FAILED=1
               return
             fi
 
-            # Collect all normal JAR outputs.
             COUNT=0
 
             while IFS= read -r -d '' JAR; do
               BASENAME=$(basename "$JAR")
-              cp "$JAR" "output/${NAME}-${BASENAME}"
+              cp "$JAR" "$OUTPUT/${NAME}-${BASENAME}"
               COUNT=$((COUNT + 1))
             done < <(
               find "$PROJECT" -type f -path "*/build/libs/*.jar" \
@@ -131,87 +174,83 @@ jobs:
             )
 
             if [ "$COUNT" -eq 0 ]; then
-              echo "Status: FAILED - No JAR files produced" >> output/Build-Report.txt
-              echo "" >> output/Build-Report.txt
+              echo "Status: FAILED - No JAR files produced" >> "$OUTPUT/Build-Report.txt"
+              echo "" >> "$OUTPUT/Build-Report.txt"
               FAILED=1
               return
             fi
 
-            echo "Status: SUCCESS" >> output/Build-Report.txt
-            echo "JAR files produced: $COUNT" >> output/Build-Report.txt
-            echo "" >> output/Build-Report.txt
+            echo "Status: SUCCESS" >> "$OUTPUT/Build-Report.txt"
+            echo "JAR files produced: $COUNT" >> "$OUTPUT/Build-Report.txt"
+            echo "" >> "$OUTPUT/Build-Report.txt"
           }
 
-          # ==========================================
-          # PROFILE SELECTION
-          # ==========================================
-
-          case "$PROFILE" in
-
-            "Build all Caldruki Mod Branches")
-              build_branch "main" "Main" "caldrukimod"
-              build_branch "neoforge/26.3" "NeoForge-26.3" "caldrukimod"
-              build_branch "neoforge/26.1.2" "NeoForge-26.1.2" "caldrukimod"
-              build_branch "fabric/26.3" "Fabric-26.3" "caldrukimod"
-              build_branch "bedrock/addon" "Bedrock" "CaldrukiAddon"
-              ;;
-
-            "Build releases")
-              build_branch "main" "Main" "caldrukimod"
-              build_branch "neoforge/26.3" "NeoForge-26.3" "caldrukimod"
-              build_branch "neoforge/26.1.2" "NeoForge-26.1.2" "caldrukimod"
-              ;;
-
-            "Build add-on")
-              build_branch "bedrock/addon" "Bedrock" "CaldrukiAddon"
-              ;;
-
-            "Build Fabric")
-              build_branch "fabric/26.3" "Fabric-26.3" "caldrukimod"
-              ;;
-
-            *)
-              echo "Unknown profile: $PROFILE"
-              FAILED=1
-              ;;
-          esac
-
-          # ==========================================
-          # FINAL REPORT
-          # ==========================================
-
-          if [ "$FAILED" -eq 1 ]; then
-            echo "OVERALL RESULT: FAILED" >> output/Build-Report.txt
-            echo "At least one selected build failed." >> output/Build-Report.txt
-            touch output/BUILD_FAILED
-          else
-            echo "OVERALL RESULT: SUCCESS" >> output/Build-Report.txt
+          # MAIN - Minecraft 1.21.1
+          if [ "$BUILD_MAIN" = "true" ]; then
+            build_branch "main" "Main" "caldrukimod" "21"
           fi
 
-          cat output/Build-Report.txt
+          # NEOFORGE 26.3
+          if [ "$BUILD_NEO_263" = "true" ]; then
+            build_branch "neoforge/26.3" "NeoForge-26.3" "caldrukimod" "25"
+          fi
+
+          # NEOFORGE 26.1.2
+          if [ "$BUILD_NEO_2612" = "true" ]; then
+            build_branch "neoforge/26.1.2" "NeoForge-26.1.2" "caldrukimod" "25"
+          fi
+
+          # FABRIC 26.3
+          if [ "$BUILD_FABRIC" = "true" ]; then
+            build_branch "fabric/26.3" "Fabric-26.3" "caldrukimod" "25"
+          fi
+
+          # BEDROCK ADD-ON
+          if [ "$BUILD_BEDROCK" = "true" ]; then
+            SELECTED=$((SELECTED + 1))
+            echo "Branch: bedrock/addon" >> "$OUTPUT/Build-Report.txt"
+            echo "Status: FAILED - Bedrock workspace needs its own export process; it does not produce a Java JAR through this Gradle workflow." >> "$OUTPUT/Build-Report.txt"
+            echo "" >> "$OUTPUT/Build-Report.txt"
+            FAILED=1
+          fi
+
+          if [ "$SELECTED" -eq 0 ]; then
+            echo "Status: FAILED - No branches were selected." >> "$OUTPUT/Build-Report.txt"
+            FAILED=1
+          fi
+
+          if [ "$FAILED" -eq 1 ]; then
+            echo "OVERALL RESULT: FAILED" >> "$OUTPUT/Build-Report.txt"
+            touch "$OUTPUT/BUILD_FAILED"
+          else
+            echo "OVERALL RESULT: SUCCESS" >> "$OUTPUT/Build-Report.txt"
+          fi
+
+          cat "$OUTPUT/Build-Report.txt"
 
           {
-            echo "## Caldruki Build Results"
+            echo "## Caldruki Mod Build Results"
             echo ""
-            cat output/Build-Report.txt
+            cat "$OUTPUT/Build-Report.txt"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload build files
+      - name: Upload report and JAR files
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Caldruki-Mod-Build-Output
-          path: output/*
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/caldruki-output/*
+          if-no-files-found: error
           retention-days: 14
 
-      - name: Fail action if any build failed
+      - name: Mark workflow as failed if any build failed
         if: always()
         shell: bash
         run: |
-          if [ -f output/BUILD_FAILED ]; then
-            echo "One or more selected builds failed."
+          if [ -f "$RUNNER_TEMP/caldruki-output/BUILD_FAILED" ]; then
+            echo "At least one selected build failed."
             exit 1
           fi
 
           echo "All selected builds succeeded!"
+
