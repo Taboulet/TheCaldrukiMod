@@ -59,9 +59,11 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/caldruki-output"
-          echo "Caldruki Mod Build Report" > "$RUNNER_TEMP/caldruki-output/Build-Report.txt"
-          echo "Date: $(date -u)" >> "$RUNNER_TEMP/caldruki-output/Build-Report.txt"
-          echo "" >> "$RUNNER_TEMP/caldruki-output/Build-Report.txt"
+          {
+            echo "Caldruki Mod Build Report"
+            echo "Date: $(date -u)"
+            echo ""
+          } > "$RUNNER_TEMP/caldruki-output/Build-Report.txt"
 
       - name: Build selected branches
         shell: bash
@@ -78,11 +80,13 @@ jobs:
           FAILED=0
           SELECTED=0
 
+          REPORT="$OUTPUT/Build-Report.txt"
+
           build_branch() {
             BRANCH="$1"
-            NAME="$2"
-            PROJECT="$3"
-            JAVA_VERSION="$4"
+            PROJECT="$2"
+            JAVA_VERSION="$3"
+            TYPE="$4"
 
             SELECTED=$((SELECTED + 1))
 
@@ -90,18 +94,18 @@ jobs:
             echo "Building $BRANCH"
             echo "================================"
 
-            echo "Branch: $BRANCH" >> "$OUTPUT/Build-Report.txt"
+            echo "Branch: $BRANCH" >> "$REPORT"
 
             if ! git fetch origin "$BRANCH"; then
-              echo "Status: FAILED - Could not fetch branch" >> "$OUTPUT/Build-Report.txt"
-              echo "" >> "$OUTPUT/Build-Report.txt"
+              echo "Status: FAILED - Could not fetch branch" >> "$REPORT"
+              echo "" >> "$REPORT"
               FAILED=1
               return
             fi
 
             if ! git checkout --force --detach FETCH_HEAD; then
-              echo "Status: FAILED - Could not checkout branch" >> "$OUTPUT/Build-Report.txt"
-              echo "" >> "$OUTPUT/Build-Report.txt"
+              echo "Status: FAILED - Could not checkout branch" >> "$REPORT"
+              echo "" >> "$REPORT"
               FAILED=1
               return
             fi
@@ -109,26 +113,93 @@ jobs:
             git clean -fdx
 
             COMMIT=$(git rev-parse --short HEAD)
-            echo "Commit: $COMMIT" >> "$OUTPUT/Build-Report.txt"
+            echo "Commit: $COMMIT" >> "$REPORT"
 
             if [ ! -d "$PROJECT" ]; then
-              echo "Status: FAILED - Project folder not found: $PROJECT" >> "$OUTPUT/Build-Report.txt"
-              echo "" >> "$OUTPUT/Build-Report.txt"
+              echo "Status: FAILED - Project folder missing: $PROJECT" >> "$REPORT"
+              echo "" >> "$REPORT"
               FAILED=1
               return
             fi
 
+            # Find the MCreator workspace file.
+            MCREATOR_FILE=$(find "$PROJECT" -maxdepth 1 -type f \
+              -name "*.mcreator" -print -quit)
+
+            if [ -z "$MCREATOR_FILE" ]; then
+              echo "Status: FAILED - MCreator workspace file missing" >> "$REPORT"
+              echo "" >> "$REPORT"
+              FAILED=1
+              return
+            fi
+
+            # Read mod ID, version and generator from the workspace.
+            if ! python3 - "$MCREATOR_FILE" "$TYPE" > "$OUTPUT/workspace-info.txt" <<'PY'
+          import json
+          import sys
+
+          path = sys.argv[1]
+          kind = sys.argv[2]
+
+          with open(path, encoding="utf-8") as f:
+              data = json.load(f)
+
+          settings = data.get("workspaceSettings", {})
+
+          version = settings.get("version")
+          generator = settings.get("currentGenerator")
+          modid = settings.get("modid")
+
+          if not version or not generator:
+              raise SystemExit("Missing workspace version or generator")
+
+          if kind == "bedrock":
+              name = "thecaldrukiaddon"
+          else:
+              name = modid or "caldrukimod"
+
+          for value in (name, version, generator):
+              if not isinstance(value, str) or not value:
+                  raise SystemExit("Invalid workspace metadata")
+              if any(c in value for c in "/\\"):
+                  raise SystemExit("Invalid filename metadata")
+
+          print(name)
+          print(version)
+          print(generator)
+          PY
+            then
+              echo "Status: FAILED - Could not read workspace metadata" >> "$REPORT"
+              echo "" >> "$REPORT"
+              FAILED=1
+              return
+            fi
+
+            mapfile -t INFO < "$OUTPUT/workspace-info.txt"
+
+            MOD_NAME="${INFO[0]}"
+            VERSION="${INFO[1]}"
+            GENERATOR="${INFO[2]}"
+
+            rm -f "$OUTPUT/workspace-info.txt"
+
+            echo "Workspace: $MCREATOR_FILE" >> "$REPORT"
+            echo "Mod ID/name: $MOD_NAME" >> "$REPORT"
+            echo "Version: $VERSION" >> "$REPORT"
+            echo "Generator: $GENERATOR" >> "$REPORT"
+            echo "Java: $JAVA_VERSION" >> "$REPORT"
+
             if [ ! -f "$PROJECT/gradlew" ]; then
-              echo "Status: FAILED - Gradle wrapper missing" >> "$OUTPUT/Build-Report.txt"
-              echo "" >> "$OUTPUT/Build-Report.txt"
+              echo "Status: FAILED - Gradle wrapper missing" >> "$REPORT"
+              echo "" >> "$REPORT"
               FAILED=1
               return
             fi
 
             if [ ! -f "$PROJECT/build.gradle" ] && \
                [ ! -f "$PROJECT/build.gradle.kts" ]; then
-              echo "Status: FAILED - Gradle build script missing" >> "$OUTPUT/Build-Report.txt"
-              echo "" >> "$OUTPUT/Build-Report.txt"
+              echo "Status: FAILED - Gradle build script missing" >> "$REPORT"
+              echo "" >> "$REPORT"
               FAILED=1
               return
             fi
@@ -141,10 +212,9 @@ jobs:
 
             export PATH="$JAVA_HOME/bin:$PATH"
 
-            echo "Java version: $JAVA_VERSION" >> "$OUTPUT/Build-Report.txt"
-            echo "Running Gradle build..." >> "$OUTPUT/Build-Report.txt"
-
             chmod +x "$PROJECT/gradlew"
+
+            echo "Running Gradle build..." >> "$REPORT"
 
             (
               cd "$PROJECT"
@@ -153,88 +223,116 @@ jobs:
             RESULT=$?
 
             if [ "$RESULT" -ne 0 ]; then
-              echo "Status: FAILED - Gradle returned $RESULT" >> "$OUTPUT/Build-Report.txt"
-              echo "" >> "$OUTPUT/Build-Report.txt"
+              echo "Status: FAILED - Gradle returned $RESULT" >> "$REPORT"
+              echo "" >> "$REPORT"
               FAILED=1
               return
             fi
 
             COUNT=0
 
-            while IFS= read -r -d '' JAR; do
-              BASENAME=$(basename "$JAR")
-              cp "$JAR" "$OUTPUT/${NAME}-${BASENAME}"
-              COUNT=$((COUNT + 1))
-            done < <(
-              find "$PROJECT" -type f -path "*/build/libs/*.jar" \
-                ! -name "*-sources.jar" \
-                ! -name "*-javadoc.jar" \
-                ! -name "*-dev.jar" \
-                -print0
-            )
+            if [ "$TYPE" = "bedrock" ]; then
 
-            if [ "$COUNT" -eq 0 ]; then
-              echo "Status: FAILED - No JAR files produced" >> "$OUTPUT/Build-Report.txt"
-              echo "" >> "$OUTPUT/Build-Report.txt"
-              FAILED=1
-              return
+              # Collect Bedrock .mcaddon output.
+              while IFS= read -r -d '' FILE; do
+                DEST="$OUTPUT/${MOD_NAME}-${VERSION}-addon-26.5x.mcaddon"
+                cp "$FILE" "$DEST"
+                COUNT=$((COUNT + 1))
+              done < <(
+                find "$PROJECT/build" -type f -name "*.mcaddon" -print0
+              )
+
+              if [ "$COUNT" -eq 0 ]; then
+                echo "Status: FAILED - No .mcaddon file found in build output" >> "$REPORT"
+                echo "" >> "$REPORT"
+                FAILED=1
+                return
+              fi
+
+            else
+
+              # Collect Java JAR output.
+              while IFS= read -r -d '' FILE; do
+                DEST="$OUTPUT/${MOD_NAME}-${VERSION}-${GENERATOR}.jar"
+                cp "$FILE" "$DEST"
+                COUNT=$((COUNT + 1))
+              done < <(
+                find "$PROJECT/build" -type f -name "*.jar" \
+                  ! -name "*-sources.jar" \
+                  ! -name "*-javadoc.jar" \
+                  ! -name "*-dev.jar" \
+                  -print0
+              )
+
+              if [ "$COUNT" -eq 0 ]; then
+                echo "Status: FAILED - No JAR file found in build output" >> "$REPORT"
+                echo "" >> "$REPORT"
+                FAILED=1
+                return
+              fi
             fi
 
-            echo "Status: SUCCESS" >> "$OUTPUT/Build-Report.txt"
-            echo "JAR files produced: $COUNT" >> "$OUTPUT/Build-Report.txt"
-            echo "" >> "$OUTPUT/Build-Report.txt"
+            echo "Status: SUCCESS" >> "$REPORT"
+            echo "Files produced: $COUNT" >> "$REPORT"
+            echo "" >> "$REPORT"
           }
 
-          # MAIN - Minecraft 1.21.1
+          # ==========================================
+          # BUILD SELECTION - ORDERED AS REQUESTED
+          # ==========================================
+
+          # Main (Minecraft 1.21.1)
           if [ "$BUILD_MAIN" = "true" ]; then
-            build_branch "main" "Main" "caldrukimod" "21"
+            build_branch "main" "caldrukimod" "21" "java"
           fi
 
-          # NEOFORGE 26.3
+          # NeoForge 26.3
           if [ "$BUILD_NEO_263" = "true" ]; then
-            build_branch "neoforge/26.3" "NeoForge-26.3" "caldrukimod" "25"
+            build_branch "neoforge/26.3" "caldrukimod" "25" "java"
           fi
 
-          # NEOFORGE 26.1.2
+          # NeoForge 26.1.2
           if [ "$BUILD_NEO_2612" = "true" ]; then
-            build_branch "neoforge/26.1.2" "NeoForge-26.1.2" "caldrukimod" "25"
+            build_branch "neoforge/26.1.2" "caldrukimod" "25" "java"
           fi
 
-          # FABRIC 26.3
+          # Fabric 26.3 (Experimental)
           if [ "$BUILD_FABRIC" = "true" ]; then
-            build_branch "fabric/26.3" "Fabric-26.3" "caldrukimod" "25"
+            build_branch "fabric/26.3" "caldrukimod" "25" "java"
           fi
 
-          # BEDROCK ADD-ON
+          # Bedrock Add-on
           if [ "$BUILD_BEDROCK" = "true" ]; then
-            SELECTED=$((SELECTED + 1))
-            echo "Branch: bedrock/addon" >> "$OUTPUT/Build-Report.txt"
-            echo "Status: FAILED - Bedrock workspace needs its own export process; it does not produce a Java JAR through this Gradle workflow." >> "$OUTPUT/Build-Report.txt"
-            echo "" >> "$OUTPUT/Build-Report.txt"
-            FAILED=1
+            build_branch "bedrock/addon" "CaldrukiAddon" "25" "bedrock"
           fi
+
+          # ==========================================
+          # FINAL RESULT
+          # ==========================================
 
           if [ "$SELECTED" -eq 0 ]; then
-            echo "Status: FAILED - No branches were selected." >> "$OUTPUT/Build-Report.txt"
+            echo "Status: FAILED - No branches selected" >> "$REPORT"
             FAILED=1
           fi
 
           if [ "$FAILED" -eq 1 ]; then
-            echo "OVERALL RESULT: FAILED" >> "$OUTPUT/Build-Report.txt"
+            echo "" >> "$REPORT"
+            echo "OVERALL RESULT: FAILED" >> "$REPORT"
             touch "$OUTPUT/BUILD_FAILED"
           else
-            echo "OVERALL RESULT: SUCCESS" >> "$OUTPUT/Build-Report.txt"
+            echo "" >> "$REPORT"
+            echo "OVERALL RESULT: SUCCESS" >> "$REPORT"
           fi
 
-          cat "$OUTPUT/Build-Report.txt"
+          cat "$REPORT"
 
           {
             echo "## Caldruki Mod Build Results"
             echo ""
-            cat "$OUTPUT/Build-Report.txt"
+            cat "$REPORT"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload report and JAR files
+      - name: Upload report and build files
         if: always()
         uses: actions/upload-artifact@v4
         with:
