@@ -4,7 +4,7 @@
   "definition": {
     "entityName": "Weird Ahh Crying Face",
     "modelName": "weirdahhcryingface",
-    "modelTexture": "crine.png",
+    "modelTexture": "crin.png",
     "collisionBoxWidth": 0.6,
     "collisionBoxHeight": 1.9,
     "isSummonable": true,

@@ -13,9 +13,15 @@
     "sound": "gravel"
   },
   "thecaldrukiaddon:caldrukia_portal_frame": {
-    "sound": "gravel"
+    "sound": "glass"
   },
   "thecaldrukiaddon:caldrukia_mob_spawner": {
+    "sound": "gravel"
+  },
+  "thecaldrukiaddon:jonklanchor_portal": {
+    "sound": "glass"
+  },
+  "thecaldrukiaddon:sound_board": {
     "sound": "gravel"
   }
 }

@@ -1,0 +1,42 @@
+{
+  "_fv": 92,
+  "_type": "beitem",
+  "definition": {
+    "texture": "key_1f511",
+    "name": "Key",
+    "stackSize": 64,
+    "useDuration": 1.6,
+    "maxDurability": 0,
+    "enableMeleeDamage": false,
+    "damageVsEntity": 0,
+    "hasGlint": false,
+    "handEquipped": false,
+    "rarity": "common",
+    "enableCreativeTab": true,
+    "creativeTab": "BUILDING_BLOCKS",
+    "isHiddenInCommands": false,
+    "movementModifier": 0.35,
+    "allowOffHand": false,
+    "fuelDuration": 0.0,
+    "shouldDespawn": true,
+    "stackedByData": false,
+    "blockToPlace": "",
+    "blockPlaceableOn": [],
+    "entityPlaceableOn": [],
+    "entityDispensableOn": [],
+    "isFood": true,
+    "foodNutritionalValue": 0,
+    "foodSaturation": 0.0,
+    "foodCanAlwaysEat": true,
+    "usingConvertsTo": "",
+    "animation": "eat",
+    "isEnchantable": false,
+    "enchantmentSlot": "none",
+    "enchantmentValue": 0,
+    "diggerUseEfficiency": false,
+    "diggerEntries": [],
+    "localScripts": [
+      "KeyWhenFinishedUsing"
+    ]
+  }
+}

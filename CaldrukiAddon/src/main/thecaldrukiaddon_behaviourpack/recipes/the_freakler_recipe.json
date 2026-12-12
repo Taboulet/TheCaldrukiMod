@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "thecaldrukiaddon:the_freakler_recipe"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:caldrukium"
+      }
+    ],
+    "pattern": [
+      "aaa",
+      "aaa",
+      "aaa"
+    ],
+    "key": {
+      "a": {
+        "item": "thecaldrukiaddon:caldrukium"
+      }
+    },
+    "result": {
+      "item": "thecaldrukiaddon:the_freakler",
+      "count": 1
+    }
+  }
+}

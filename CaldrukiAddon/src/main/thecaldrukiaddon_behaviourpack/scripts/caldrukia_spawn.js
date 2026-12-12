@@ -10,8 +10,8 @@ const CaldrukiaSpawn = {
 		world.sendMessage("tickd");
 		if (world.getDynamicProperty("IsCaldrukiaCreated")) { if (Math.random() == 1) { CoordinateX = Math.round(Math.random() * 10) * 3 * (-
 				1); } else { CoordinateX = Math.round(Math.random() * 10) * 3; } if (Math.random() == 1) { CoordinateZ = Math.round(Math.random() * 10) * 3 * (-
-					1); } else { CoordinateZ = Math.round(Math.random() * 10) * 3; } CoordinateZ = Math.ceil(Math.random() * 10); if (MobSelection == 1) { dimension
-					.spawnEntity("thecaldrukiaddon:evi", { x: (67000 + CoordinateZ), y: 282, z: (67000 + CoordinateX) }); } else { if (MobSelection ==
+					1); } else { CoordinateZ = Math.round(Math.random() * 10) * 3; } MobSelection = Math.ceil(Math.random() * 10); if (MobSelection ==
+				1) { dimension.spawnEntity("thecaldrukiaddon:evi", { x: (67000 + CoordinateZ), y: 282, z: (67000 + CoordinateX) }); } else { if (MobSelection ==
 					2) { dimension.spawnEntity("thecaldrukiaddon:capt", { x: (67000 + CoordinateZ), y: 282, z: (67000 + CoordinateX) }); } else { if (
 						MobSelection == 3) { dimension.spawnEntity("thecaldrukiaddon:weird_ahh_crying_face", { x: (67000 + CoordinateZ), y: 282, z: (67000 +
 								CoordinateX) }); } else { if (MobSelection == 4) { dimension.spawnEntity("thecaldrukiaddon:weird_ahh_crying_face", { x: (67000 +

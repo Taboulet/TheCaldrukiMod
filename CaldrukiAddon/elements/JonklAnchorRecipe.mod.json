@@ -1,0 +1,35 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:HamsterdamItem",
+      "CUSTOM:CalzoskiDogItem",
+      "CUSTOM:Adrian",
+      "CUSTOM:Enrique",
+      "CUSTOM:JonklAnchor"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "",
+      "CUSTOM:HamsterdamItem",
+      "CUSTOM:Enrique",
+      "CUSTOM:Adrian",
+      "",
+      "CUSTOM:Adrian",
+      "CUSTOM:CalzoskiDogItem",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:JonklAnchor",
+    "name": "jonkl_anchor_recipe",
+    "namespace": "mod"
+  }
+}

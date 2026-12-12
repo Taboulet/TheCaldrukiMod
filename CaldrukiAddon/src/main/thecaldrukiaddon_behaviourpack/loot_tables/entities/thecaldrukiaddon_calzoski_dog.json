@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "thecaldrukiaddon:calzoski_dog_item",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

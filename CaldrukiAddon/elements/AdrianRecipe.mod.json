@@ -1,0 +1,31 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:StoneDruki"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:StoneDruki",
+      "CUSTOM:StoneDruki",
+      "",
+      "CUSTOM:StoneDruki",
+      "CUSTOM:StoneDruki",
+      "",
+      "CUSTOM:StoneDruki",
+      "CUSTOM:StoneDruki",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:Adrian",
+    "name": "adrian_recipe",
+    "namespace": "mod"
+  }
+}

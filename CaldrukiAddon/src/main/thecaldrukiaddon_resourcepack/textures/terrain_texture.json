@@ -81,7 +81,42 @@
     },
     "thecaldrukiaddon_caldrukia_mob_spawner": {
       "textures": [
-        "textures/blocks/dirt_texture_je2_be2"
+        "textures/blocks/spawnegg_hamsterdam"
+      ]
+    },
+    "thecaldrukiaddon_jonklanchor_portal": {
+      "textures": [
+        "textures/blocks/minimumjonkler"
+      ]
+    },
+    "thecaldrukiaddon_sound_board_up": {
+      "textures": [
+        "textures/blocks/unslop"
+      ]
+    },
+    "thecaldrukiaddon_sound_board_down": {
+      "textures": [
+        "textures/blocks/smithing_table_bottom"
+      ]
+    },
+    "thecaldrukiaddon_sound_board_south": {
+      "textures": [
+        "textures/blocks/smithing_table-64"
+      ]
+    },
+    "thecaldrukiaddon_sound_board_north": {
+      "textures": [
+        "textures/blocks/smithing_table-64"
+      ]
+    },
+    "thecaldrukiaddon_sound_board_west": {
+      "textures": [
+        "textures/blocks/smithing_table-64"
+      ]
+    },
+    "thecaldrukiaddon_sound_board_east": {
+      "textures": [
+        "textures/blocks/smithing_table-64"
       ]
     }
   }

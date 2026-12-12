@@ -9,7 +9,7 @@
     "collisionBoxHeight": 1.9,
     "isSummonable": true,
     "xpAmountOnDeath": 0,
-    "entityDrop": "",
+    "entityDrop": "CUSTOM:HamsterdamItem",
     "healthValue": 10,
     "attackDamage": 3,
     "speedValue": 0.3,

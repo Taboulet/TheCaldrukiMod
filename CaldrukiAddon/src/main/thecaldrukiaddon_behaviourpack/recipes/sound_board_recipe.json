@@ -1,0 +1,49 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "thecaldrukiaddon:sound_board_recipe"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:hamsterdam_item"
+      },
+      {
+        "item": "thecaldrukiaddon:calzoski_dog_item"
+      },
+      {
+        "item": "thecaldrukiaddon:adrian"
+      },
+      {
+        "item": "thecaldrukiaddon:enrique"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "thecaldrukiaddon:adrian"
+      },
+      {
+        "item": "thecaldrukiaddon:calzoski_dog_item"
+      },
+      {
+        "item": "thecaldrukiaddon:stone_druki"
+      },
+      {
+        "item": "thecaldrukiaddon:enrique"
+      },
+      {
+        "item": "thecaldrukiaddon:hamsterdam_item"
+      }
+    ],
+    "result": {
+      "item": "thecaldrukiaddon:sound_board",
+      "count": 1
+    }
+  }
+}

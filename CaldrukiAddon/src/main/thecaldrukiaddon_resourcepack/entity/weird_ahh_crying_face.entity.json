@@ -4,7 +4,7 @@
     "description": {
       "identifier": "thecaldrukiaddon:weird_ahh_crying_face",
       "textures": {
-        "default": "textures/entity/crine.png"
+        "default": "textures/entity/crin.png"
       },
       "materials": {
         "default": "entity_alphatest"

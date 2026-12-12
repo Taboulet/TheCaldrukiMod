@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "thecaldrukiaddon:jonklerium_recipe"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "a a",
+      " b "
+    ],
+    "key": {
+      "a": {
+        "item": "minecraft:copper_ingot"
+      },
+      "b": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "thecaldrukiaddon:jonklerium",
+      "count": 1
+    }
+  }
+}

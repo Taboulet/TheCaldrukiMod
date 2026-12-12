@@ -1,0 +1,54 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "thecaldrukiaddon:jonkl_anchor_recipe"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:hamsterdam_item"
+      },
+      {
+        "item": "thecaldrukiaddon:calzoski_dog_item"
+      },
+      {
+        "item": "thecaldrukiaddon:adrian"
+      },
+      {
+        "item": "thecaldrukiaddon:enrique"
+      },
+      {
+        "item": "thecaldrukiaddon:jonkl_anchor"
+      }
+    ],
+    "pattern": [
+      "  a",
+      "bc ",
+      "cd "
+    ],
+    "key": {
+      "a": {
+        "item": "thecaldrukiaddon:hamsterdam_item"
+      },
+      "b": {
+        "item": "thecaldrukiaddon:enrique"
+      },
+      "c": {
+        "item": "thecaldrukiaddon:adrian"
+      },
+      "d": {
+        "item": "thecaldrukiaddon:calzoski_dog_item"
+      }
+    },
+    "result": {
+      "item": "thecaldrukiaddon:jonkl_anchor",
+      "count": 1
+    }
+  }
+}

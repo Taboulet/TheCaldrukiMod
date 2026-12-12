@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "thecaldrukiaddon:adrian_recipe"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:stone_druki"
+      }
+    ],
+    "pattern": [
+      "aa",
+      "aa",
+      "aa"
+    ],
+    "key": {
+      "a": {
+        "item": "thecaldrukiaddon:stone_druki"
+      }
+    },
+    "result": {
+      "item": "thecaldrukiaddon:adrian",
+      "count": 1
+    }
+  }
+}

@@ -17,7 +17,7 @@
     "customDrop": "",
     "dropAmount": 1,
     "friction": 0.4,
-    "soundOnStep": "GROUND",
+    "soundOnStep": "GLASS",
     "hardness": 1.0,
     "resistance": 10.0,
     "lightEmission": 0,
@@ -54,7 +54,7 @@
     "renderMethod": "opaque",
     "tintMethod": "(none)",
     "localScripts": [
-      "CreateCaldrukiaRightClick"
+      "MakeCaldrukiaRightClick1"
     ]
   }
 }

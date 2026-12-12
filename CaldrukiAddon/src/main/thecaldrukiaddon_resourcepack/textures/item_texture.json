@@ -11,23 +11,53 @@
     "galaxy_note_spawn_egg": {
       "textures": "textures/items/spawnegg_note"
     },
+    "caldrukium": {
+      "textures": "textures/items/caldrukiumingot"
+    },
+    "the_freakler": {
+      "textures": "textures/items/freakler"
+    },
+    "enrique": {
+      "textures": "textures/items/enrique"
+    },
+    "caldruki_boss_spawn_egg": {
+      "textures": "textures/items/spawnegg_caldruki"
+    },
+    "capt_spawn_egg": {
+      "textures": "textures/items/spawnegg_capt"
+    },
+    "weird_ahh_crying_face_item": {
+      "textures": "textures/items/1487548518183735377"
+    },
+    "calzoski_dog_item": {
+      "textures": "textures/items/calzoskidogitem"
+    },
+    "raw_caldrukium": {
+      "textures": "textures/items/rawcaldrukium"
+    },
     "calzoski_dog_spawn_egg": {
       "textures": "textures/items/spawnegg_calzoskidog"
     },
     "evi_spawn_egg": {
       "textures": "textures/items/spawnegg_evi"
     },
-    "the_freakler": {
-      "textures": "textures/items/freakler"
+    "hamsterdam_item": {
+      "textures": "textures/items/f0eafd186f0a4b6bff9b3eaf8d7d067a"
     },
-    "caldruki_boss_spawn_egg": {
-      "textures": "textures/items/spawnegg_caldruki"
+    "caldrukia_portal_opener": {
+      "textures": "textures/items/breadbetterkeynew"
     },
     "weird_ahh_crying_face_spawn_egg": {
       "textures": "textures/items/spawnegg_crine"
     },
-    "capt_spawn_egg": {
-      "textures": "textures/items/spawnegg_capt"
+    "jonkl_anchor": {
+      "textures": "textures/items/jonklanchornormal"
+    },
+    "adrian": {
+      "textures": "textures/items/adrianitem"
+    },
+    "key": {
+      "textures": "textures/items/key_1f511"
     }
   }
 }

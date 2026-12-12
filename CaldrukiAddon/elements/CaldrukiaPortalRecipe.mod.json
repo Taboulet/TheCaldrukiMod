@@ -1,0 +1,29 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:Jonklerium",
+      "CUSTOM:Jonklerium",
+      "CUSTOM:Jonklerium",
+      "CUSTOM:Jonklerium",
+      "CUSTOM:CaldrukiaPortalOpener",
+      "CUSTOM:Jonklerium",
+      "CUSTOM:Jonklerium",
+      "CUSTOM:Jonklerium",
+      "CUSTOM:Jonklerium"
+    ],
+    "recipeReturnStack": "CUSTOM:CaldrukiaPortal",
+    "name": "caldrukia_portal_recipe",
+    "namespace": "mod"
+  }
+}

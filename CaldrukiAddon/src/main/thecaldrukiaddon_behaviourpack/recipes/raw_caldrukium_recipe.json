@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "thecaldrukiaddon:raw_caldrukium_recipe"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:raw_caldrukium"
+      },
+      {
+        "item": "thecaldrukiaddon:caldrukium"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "thecaldrukiaddon:raw_caldrukium"
+      }
+    ],
+    "result": {
+      "item": "thecaldrukiaddon:caldrukium",
+      "count": 9
+    }
+  }
+}
