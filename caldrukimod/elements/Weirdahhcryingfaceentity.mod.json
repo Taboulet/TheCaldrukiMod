@@ -5,7 +5,7 @@
     "mobName": "WeirdAhhCryingFace",
     "mobLabel": "",
     "mobModelName": "Modelweirdahhcryingface",
-    "mobModelTexture": "crine.png",
+    "mobModelTexture": "crin.png",
     "transparentModelCondition": {
       "fixedValue": false
     },

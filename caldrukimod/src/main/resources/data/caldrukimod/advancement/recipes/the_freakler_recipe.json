@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "caldrukimod:the_freakler_recipe"
+        "recipe": "caldrukimod:the_freakler_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

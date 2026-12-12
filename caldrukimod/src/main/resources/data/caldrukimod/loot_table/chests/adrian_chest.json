@@ -3,7 +3,6 @@
   "pools": [
     {
       "rolls": {
-        "type": "minecraft:uniform",
         "min": 1,
         "max": 5
       },
@@ -12,11 +11,10 @@
           "type": "minecraft:item",
           "name": "caldrukimod:adrian",
           "weight": 14,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 5
               }
@@ -27,11 +25,10 @@
           "type": "minecraft:item",
           "name": "caldrukimod:enrique",
           "weight": 14,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 5
               }
@@ -42,10 +39,13 @@
           "type": "minecraft:item",
           "name": "caldrukimod:jonklanchor",
           "weight": 2,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
-              "count": 1
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 1
+              }
             }
           ]
         }
@@ -53,7 +53,6 @@
     },
     {
       "rolls": {
-        "type": "minecraft:uniform",
         "min": 1,
         "max": 5
       },
@@ -62,11 +61,10 @@
           "type": "minecraft:item",
           "name": "caldrukimod:hamster_dam_item",
           "weight": 15,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 5
               }
@@ -77,11 +75,10 @@
           "type": "minecraft:item",
           "name": "caldrukimod:calzoski_dog_item",
           "weight": 14,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 5
               }
@@ -92,10 +89,13 @@
           "type": "minecraft:item",
           "name": "caldrukimod:w_crine",
           "weight": 1,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
-              "count": 1
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 1
+              }
             }
           ]
         }

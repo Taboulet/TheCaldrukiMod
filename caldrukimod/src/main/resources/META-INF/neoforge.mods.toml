@@ -4,10 +4,10 @@ license="Not specified"
 
 [[mods]]
 modId="caldrukimod"
-version="1.1.0"
+version="1.1.5"
 displayName="TheCaldrukiMod"
 displayURL="https://modrinth.com/user/Taboulet"
-bannerFile="caldrukimod:textures/jonklerfromtmu.png"
+logoFile="logo.png"
 credits="Fandrukis <3"
 authors="Taboulet"
 description="This mod adds random memes and jokes related to the Youtuber Caldruki"
@@ -22,14 +22,14 @@ description="This mod adds random memes and jokes related to the Youtuber Caldru
 [[dependencies.caldrukimod]]
     modId="neoforge"
     type="required"
-    versionRange="[26.3.0.99,)"
+    versionRange="[21.1.265,)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.caldrukimod]]
     modId="minecraft"
     type="required"
-    versionRange="[26.3]"
+    versionRange="[1.21.1]"
     ordering="AFTER"
     side="BOTH"
 

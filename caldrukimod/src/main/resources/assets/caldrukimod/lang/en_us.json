@@ -3,7 +3,7 @@
   "item.caldrukimod.caldrukium_armor_leggings": "Caldrukium Leggings",
   "item.caldrukimod.caldrukium_armor_helmet": "Caldrukium Helmet",
   "item.caldrukimod.caldrukium_armor_chestplate": "Caldrukium Chestplate",
-  "item.caldrukimod.jonklerium": "JonklerFromTemu",
+  "item.caldrukimod.jonklerium": "JonklerFromTemu Ore",
   "subtitles.enrique-long": "",
   "item_group.caldrukimod.the_caldruki_mod": "The Caldruki Mod",
   "effect.caldrukimod.hicurse": "Hi Curse",
@@ -127,7 +127,6 @@
   "block.caldrukimod.furry_summoner_block": "Furry Summoner Block",
   "block.caldrukimod.galaxy_note_summoner_block": "GalaxyNote Summoner Block",
   "block.caldrukimod.caldruki_summoner_block": "Caldruki Summoner Block",
-  "item.caldrukimod.wheat_bread": "Wheat Bread",
   "entity.caldrukimod.capt": "capt7361zx",
   "item.caldrukimod.capt_spawn_egg": "capt7361zx Spawn Egg",
   "item.caldrukimod.the_yap_druki": "The YapDruki",
@@ -170,6 +169,10 @@
   "gui.caldrukimod.yap_druki_page_2.button_empty": "",
   "gui.caldrukimod.yap_druki_page_2.button_empty1": "",
   "gui.caldrukimod.yap_druki_page_2.label_page_1": "Page 1",
-  "item.caldrukimod.jonkl_anchor_portal": "JonklAnchor Portal",
-  "item.caldrukimod.light_druki": "LightDruki"
+  "item.caldrukimod.hi_creature_spawn_egg": "Galaxy Note Boss Spawn Egg",
+  "entity.caldrukimod.hi_creature": "Galaxy Note Boss",
+  "subtitles.nosayinghiinfandrukis": "",
+  "item.caldrukimod.hi_fragment": "Hi Fragment",
+  "item.caldrukimod.furry_shard": "Furry Shard",
+  "block.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)"
 }
