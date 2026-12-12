@@ -1534,8 +1534,24 @@
             "type": "entity"
           },
           {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
             "name": "text",
             "type": "string"
+          },
+          {
+            "name": "world",
+            "type": "world"
           }
         ],
         "files": [
@@ -1575,7 +1591,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/MapDrukiRightclickedProcedure.java"
         ]
-      }
+      },
+      "path": "~/MapDrukiTemp"
     },
     {
       "name": "MapDruki",
@@ -1633,64 +1650,6 @@
         "return_type": "logic",
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/HiCurseOverlayDisplayOverlayIngameProcedure.java"
-        ]
-      }
-    },
-    {
-      "name": "WheatBread",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wheat_bread",
-      "metadata": {
-        "files": [
-          "src/main/java/net/taboulet/caldrukimod/item/WheatBreadItem.java",
-          "src/main/resources/assets/caldrukimod/models/item/wheat_bread.json",
-          "src/main/resources/assets/caldrukimod/items/wheat_bread.json"
-        ]
-      }
-    },
-    {
-      "name": "WheatBreadPlayerFinishesUsingItem",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wheat_bread_player_finishes_using_item",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ],
-        "files": [
-          "src/main/java/net/taboulet/caldrukimod/procedures/WheatBreadPlayerFinishesUsingItemProcedure.java"
-        ]
-      }
-    },
-    {
-      "name": "CaldrukiaPortalOpenerWheatBreadRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "caldrukia_portal_opener_wheat_bread_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukia_portal_opener_wheat_bread_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/caldrukia_portal_opener_wheat_bread_recipe.json"
-        ]
-      }
-    },
-    {
-      "name": "WheatBreadRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wheat_bread_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/caldrukimod/recipe/wheat_bread_recipe.json",
-          "src/main/resources/data/caldrukimod/advancement/recipes/wheat_bread_recipe.json"
         ]
       }
     },
@@ -1772,7 +1731,8 @@
           "src/main/resources/assets/caldrukimod/models/item/jonklanchor_2.json",
           "src/main/resources/assets/caldrukimod/models/item/jonklanchor_4.json"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklanchorRightclicked",
@@ -1794,7 +1754,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklanchorRightclickedProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklanchorPropertyValueProvider",
@@ -1813,7 +1774,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklanchorPropertyValueProviderProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklanchorOpenBoundGUIOnRightClick",
@@ -1836,7 +1798,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklanchorOpenBoundGUIOnRightClickProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "Jonklanchortest",
@@ -1850,7 +1813,8 @@
           "src/main/java/net/taboulet/caldrukimod/world/inventory/JonklanchortestMenu.java",
           "src/main/java/net/taboulet/caldrukimod/network/JonklanchortestButtonMessage.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklanchorReset",
@@ -1880,7 +1844,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklanchorResetProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklanchorRecipe",
@@ -1893,7 +1858,8 @@
           "src/main/resources/data/caldrukimod/recipe/jonklanchor_recipe.json",
           "src/main/resources/data/caldrukimod/advancement/recipes/jonklanchor_recipe.json"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklAnchorPortal",
@@ -1916,7 +1882,8 @@
           "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_0.json",
           "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_3.json"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklAnchorPortalOnBlockRightclicked",
@@ -1950,7 +1917,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklAnchorPortalOnBlockRightclickedProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklanchortPortalGUI",
@@ -1964,7 +1932,8 @@
           "src/main/java/net/taboulet/caldrukimod/network/JonklanchortPortalGUISlotMessage.java",
           "src/main/java/net/taboulet/caldrukimod/world/inventory/JonklanchortPortalGUIMenu.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklAnchorPortalOverride",
@@ -1986,7 +1955,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklAnchorPortalOverrideProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "CaldrukiAnchor",
@@ -2012,7 +1982,8 @@
           "src/main/resources/data/caldrukimod/advancement/recipes/jonkl_anchor_portal_recipe.json",
           "src/main/resources/data/caldrukimod/recipe/jonkl_anchor_portal_recipe.json"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklanchorButton0",
@@ -2225,7 +2196,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklanchorResetButtonProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "JonklAnchorResetButtonCondition",
@@ -2244,7 +2216,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklAnchorResetButtonConditionProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "WCrine",
@@ -2279,7 +2252,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklanchorGlowProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "WcrineSpecial",
@@ -2378,7 +2352,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/JonklanchorUnusedProcedureMakePortalProcedure.java"
         ]
-      }
+      },
+      "path": "~/JonklAnchor"
     },
     {
       "name": "MapDrukiLocatingProcedure",
@@ -2412,7 +2387,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/MapDrukiLocatingProcedureProcedure.java"
         ]
-      }
+      },
+      "path": "~/MapDrukiTemp"
     },
     {
       "name": "MapDrukiLocatingFinalProcedure",
@@ -2446,7 +2422,8 @@
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/MapDrukiLocatingFinalProcedureProcedure.java"
         ]
-      }
+      },
+      "path": "~/MapDrukiTemp"
     },
     {
       "name": "YapDrukiPage2",
@@ -2532,6 +2509,296 @@
         ]
       },
       "path": "~/YapDruki"
+    },
+    {
+      "name": "HiCreature",
+      "type": "livingentity",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hi_creature",
+      "metadata": {
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/client/renderer/HiCreatureRenderer.java",
+          "src/main/resources/assets/caldrukimod/items/hi_creature_spawn_egg.json",
+          "src/main/java/net/taboulet/caldrukimod/entity/HiCreatureEntity.java",
+          "src/main/resources/assets/caldrukimod/models/item/hi_creature_spawn_egg.json"
+        ]
+      }
+    },
+    {
+      "name": "HiCreatureOnEntityTickUpdate",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hi_creature_on_entity_tick_update",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/HiCreatureOnEntityTickUpdateProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "MapDrukiLocatingFinalProcedureButrlyFinal",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "map_druki_locating_final_procedure_butrly_final",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/MapDrukiLocatingFinalProcedureButrlyFinalProcedure.java"
+        ]
+      },
+      "path": "~/MapDruki"
+    },
+    {
+      "name": "MapDrukiOverlay",
+      "type": "overlay",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "map_druki_overlay",
+      "metadata": {
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/client/screens/MapDrukiOverlayOverlay.java"
+        ]
+      },
+      "path": "~/MapDruki"
+    },
+    {
+      "name": "HamsterBiomeOverlayProcedure",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hamster_biome_overlay_procedure",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/HamsterBiomeOverlayProcedureProcedure.java"
+        ]
+      },
+      "path": "~/MapDruki"
+    },
+    {
+      "name": "FurryBiomeOverlayProcedure",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "furry_biome_overlay_procedure",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/FurryBiomeOverlayProcedureProcedure.java"
+        ]
+      },
+      "path": "~/MapDruki"
+    },
+    {
+      "name": "CrineBiomeOverlayProcedure",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crine_biome_overlay_procedure",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/CrineBiomeOverlayProcedureProcedure.java"
+        ]
+      },
+      "path": "~/MapDruki"
+    },
+    {
+      "name": "MapDrukiOverlayShowUp",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "map_druki_overlay_show_up",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic",
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/MapDrukiOverlayShowUpProcedure.java"
+        ]
+      },
+      "path": "~/MapDruki"
+    },
+    {
+      "name": "MapDrukiNoneBiomeOverlayProcedure",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "map_druki_none_biome_overlay_procedure",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/MapDrukiNoneBiomeOverlayProcedureProcedure.java"
+        ]
+      },
+      "path": "~/MapDruki"
+    },
+    {
+      "name": "MapDrukiTextureBiomeOverlayProcedure",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "map_druki_texture_biome_overlay_procedure",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic",
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/MapDrukiTextureBiomeOverlayProcedureProcedure.java"
+        ]
+      },
+      "path": "~/MapDruki"
+    },
+    {
+      "name": "HiFragment",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hi_fragment",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/caldrukimod/models/item/hi_fragment.json",
+          "src/main/resources/assets/caldrukimod/items/hi_fragment.json",
+          "src/main/java/net/taboulet/caldrukimod/item/HiFragmentItem.java"
+        ]
+      }
+    },
+    {
+      "name": "FurryShard",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "furry_shard",
+      "metadata": {
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/item/FurryShardItem.java",
+          "src/main/resources/assets/caldrukimod/items/furry_shard.json",
+          "src/main/resources/assets/caldrukimod/models/item/furry_shard.json"
+        ]
+      }
+    },
+    {
+      "name": "PutmeinthescreenshotBlock",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "putmeinthescreenshot_block",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/caldrukimod/models/block/putmeinthescreenshot_block.json",
+          "src/main/resources/assets/caldrukimod/models/item/putmeinthescreenshot_block.json",
+          "src/main/resources/data/caldrukimod/loot_table/blocks/putmeinthescreenshot_block.json",
+          "src/main/resources/assets/caldrukimod/items/putmeinthescreenshot_block.json",
+          "src/main/java/net/taboulet/caldrukimod/block/PutmeinthescreenshotBlockBlock.java",
+          "src/main/resources/assets/caldrukimod/blockstates/putmeinthescreenshot_block.json"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -2558,6 +2825,24 @@
       "type": "number",
       "scope": "player_lifetime",
       "value": "0.0"
+    },
+    {
+      "name": "Closest_Hamsterdam",
+      "type": "vector",
+      "scope": "player_lifetime",
+      "value": "Vec3.ZERO"
+    },
+    {
+      "name": "Closest_Furry",
+      "type": "vector",
+      "scope": "player_lifetime",
+      "value": "Vec3.ZERO"
+    },
+    {
+      "name": "Closest_Crine",
+      "type": "vector",
+      "scope": "player_lifetime",
+      "value": "Vec3.ZERO"
     }
   ],
   "sound_elements": [
@@ -2747,6 +3032,14 @@
       ],
       "category": "music",
       "subtitle": ""
+    },
+    {
+      "name": "nosayinghiinfandrukis",
+      "files": [
+        "loopable-nosayinghiinfandrukis-tweenslop"
+      ],
+      "category": "hostile",
+      "subtitle": ""
     }
   ],
   "tag_elements": {
@@ -2770,6 +3063,7 @@
       "~CaldrukiumArmor@CUSTOM:CaldrukiumArmor.boots"
     ],
     "BLOCKS:minecraft:blocks_motion_no_leaves": [
+      "~PutmeinthescreenshotBlock@CUSTOM:PutmeinthescreenshotBlock",
       "~LightDruki@CUSTOM:LightDruki",
       "~CaldrukiSummonerBlock@CUSTOM:CaldrukiSummonerBlock",
       "~GalaxyNoteSummonerBlock@CUSTOM:GalaxyNoteSummonerBlock",
@@ -2795,6 +3089,7 @@
       "~StoneDruki@CUSTOM:StoneDruki"
     ],
     "ENTITIES:minecraft:undead": [
+      "~HiCreature@CUSTOM:HiCreature",
       "~Capt@CUSTOM:Capt",
       "~CaldrukiBoss@CUSTOM:CaldrukiBoss",
       "~GalaxyNoteBoss@CUSTOM:GalaxyNoteBoss",
@@ -2818,7 +3113,6 @@
       "TheYapDruki",
       "Jonklerium",
       "Key",
-      "WheatBread",
       "Caldrukia",
       "DirtDruki",
       "StoneDruki",
@@ -2854,7 +3148,8 @@
       "CaldrukiskoItem",
       "JonklAnchorPortal",
       "WCrine",
-      "LightDruki"
+      "LightDruki",
+      "HiCreature"
     ],
     "MISC": [
       "Hamsterdam",
@@ -2863,7 +3158,8 @@
       "FurryBoss",
       "Capt",
       "Weirdahhcryingfaceentity",
-      "CaldrukiBoss"
+      "CaldrukiBoss",
+      "HiCreature"
     ]
   },
   "language_map": {
@@ -2996,7 +3292,6 @@
       "block.caldrukimod.furry_summoner_block": "Furry Summoner Block",
       "block.caldrukimod.galaxy_note_summoner_block": "GalaxyNote Summoner Block",
       "block.caldrukimod.caldruki_summoner_block": "Caldruki Summoner Block",
-      "item.caldrukimod.wheat_bread": "Wheat Bread",
       "entity.caldrukimod.capt": "capt7361zx",
       "item.caldrukimod.capt_spawn_egg": "capt7361zx Spawn Egg",
       "item.caldrukimod.the_yap_druki": "The YapDruki",
@@ -3039,8 +3334,15 @@
       "gui.caldrukimod.yap_druki_page_2.button_empty": "",
       "gui.caldrukimod.yap_druki_page_2.button_empty1": "",
       "gui.caldrukimod.yap_druki_page_2.label_page_1": "Page 1",
+      "item.caldrukimod.hi_creature_spawn_egg": "Galaxy Note Boss Spawn Egg",
+      "entity.caldrukimod.hi_creature": "Galaxy Note Boss",
+      "subtitles.nosayinghiinfandrukis": "",
+      "item.caldrukimod.hi_fragment": "Hi Fragment",
+      "item.caldrukimod.furry_shard": "Furry Shard",
+      "block.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)",
       "item.caldrukimod.jonkl_anchor_portal": "JonklAnchor Portal",
-      "item.caldrukimod.light_druki": "LightDruki"
+      "item.caldrukimod.light_druki": "LightDruki",
+      "item.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)"
     }
   },
   "metadata": {
@@ -3092,6 +3394,18 @@
       {
         "name": "JonklanchorButtons",
         "children": []
+      },
+      {
+        "name": "MapDrukiTemp",
+        "children": []
+      },
+      {
+        "name": "MapDruki",
+        "children": []
+      },
+      {
+        "name": "JonklAnchor",
+        "children": []
       }
     ]
   },
@@ -3113,5 +3427,5 @@
     "credits": "Fandrukis \u003c3",
     "modElementsPackage": "net.taboulet.caldrukimod"
   },
-  "mcreatorVersion": 202600348716
+  "mcreatorVersion": 202600349611
 }
