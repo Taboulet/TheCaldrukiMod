@@ -60,7 +60,7 @@
       "max": 1.0
     },
     "genWeirdness": {
-      "min": 0.0,
+      "min": 0.2499,
       "max": 1.0
     },
     "genDepth": {
