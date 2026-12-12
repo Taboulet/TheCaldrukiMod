@@ -1,4 +1,5 @@
-name: MCreator Mod Build
+
+name: Build All Caldruki Projects
 
 on:
   workflow_dispatch:
@@ -8,27 +9,148 @@ permissions:
 
 jobs:
   build:
+    name: Build ${{ matrix.branch }}
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: caldrukimod
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: main
+            branch: main
+            project_dir: caldrukimod
+
+          - id: neoforge-26-3
+            branch: neoforge/26.3
+            project_dir: caldrukimod
+
+          - id: neoforge-26-1-2
+            branch: neoforge/26.1.2
+            project_dir: caldrukimod
+
+          - id: fabric-26-3
+            branch: fabric/26.3
+            project_dir: caldrukimod
+
+          - id: bedrock-addon
+            branch: bedrock/addon
+            project_dir: CaldrukiAddon
 
     steps:
-      - name: Checkout repository
+      - name: Checkout latest branch commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+          fetch-depth: 1
 
-      - name: Set up Java 17
+      - name: Initialize build report
+        run: |
+          echo "Branch: ${{ matrix.branch }}" > "$GITHUB_WORKSPACE/result-${{ matrix.id }}.txt"
+          echo "Commit: $(git rev-parse --short HEAD)" >> "$GITHUB_WORKSPACE/result-${{ matrix.id }}.txt"
+          echo "Status: NOT COMPLETED" >> "$GITHUB_WORKSPACE/result-${{ matrix.id }}.txt"
+
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '25'
           distribution: temurin
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Check project files
-        run: ls -la
-
       - name: Build project
-        run: gradle build --no-daemon
+        shell: bash
+        run: |
+          RESULT="$GITHUB_WORKSPACE/result-${{ matrix.id }}.txt"
+          PROJECT="${{ matrix.project_dir }}"
+
+          echo "Building ${{ matrix.branch }}..."
+          echo "Project directory: $PROJECT"
+
+          if [ ! -d "$PROJECT" ]; then
+            echo "Status: FAILED - Project directory missing" >> "$RESULT"
+            exit 1
+          fi
+
+          if [ ! -f "$PROJECT/settings.gradle" ] && [ ! -f "$PROJECT/settings.gradle.kts" ]; then
+            echo "Status: FAILED - Gradle settings file missing" >> "$RESULT"
+            exit 1
+          fi
+
+          cd "$PROJECT"
+
+          set +e
+          gradle build --no-daemon
+          EXIT_CODE=$?
+          set -e
+
+          if [ "$EXIT_CODE" -eq 0 ]; then
+            echo "Status: SUCCESS" >> "$RESULT"
+          else
+            echo "Status: FAILED (exit code $EXIT_CODE)" >> "$RESULT"
+            exit "$EXIT_CODE"
+          fi
+
+      - name: Upload build result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-result-${{ matrix.id }}
+          path: result-${{ matrix.id }}.txt
+          if-no-files-found: warn
+
+  summary:
+    name: Build Summary
+    runs-on: ubuntu-latest
+    needs: build
+    if: always()
+
+    steps:
+      - name: Download all build reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: build-result-*
+          path: results
+          merge-multiple: true
+
+      - name: Generate final report
+        shell: bash
+        run: |
+          echo "# Caldruki Build Report" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Branch | Latest Commit | Result |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+
+          for ID in main neoforge-26-3 neoforge-26-1-2 fabric-26-3 bedrock-addon; do
+
+            FILE="results/result-${ID}.txt"
+
+            case "$ID" in
+              main) BRANCH="main" ;;
+              neoforge-26-3) BRANCH="neoforge/26.3" ;;
+              neoforge-26-1-2) BRANCH="neoforge/26.1.2" ;;
+              fabric-26-3) BRANCH="fabric/26.3" ;;
+              bedrock-addon) BRANCH="bedrock/addon" ;;
+            esac
+
+            if [ -f "$FILE" ]; then
+              COMMIT=$(grep '^Commit:' "$FILE" | cut -d' ' -f2)
+              STATUS=$(grep '^Status:' "$FILE" | sed 's/^Status: //')
+            else
+              COMMIT="Unknown"
+              STATUS="NOT COMPLETED - No report"
+            fi
+
+            if [[ "$STATUS" == SUCCESS ]]; then
+              ICON="✅"
+            elif [[ "$STATUS" == FAILED* ]]; then
+              ICON="❌"
+            else
+              ICON="⚠️"
+            fi
+
+            echo "| $BRANCH | \`$COMMIT\` | $ICON $STATUS |" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "All five branches were attempted independently." >> "$GITHUB_STEP_SUMMARY"
