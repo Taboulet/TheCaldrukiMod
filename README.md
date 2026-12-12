@@ -24,6 +24,7 @@ Heres all the current version-related branches this mod has :
 <br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/block/stonedruki.png?raw=true" width="17" /></picture> [neoforge/26.3](https://github.com/Taboulet/TheCaldrukiMod/tree/neoforge/26.3)
 <br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/block/stonedruki.png?raw=true" width="17" /></picture> [neoforge/26.1.2](https://github.com/Taboulet/TheCaldrukiMod/tree/neoforge/26.1.2)
 <br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/block/stonedruki.png?raw=true" width="17" /></picture> [fabric/26.3](https://github.com/Taboulet/TheCaldrukiMod/tree/fabric/26.3) (experimental)
+<br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/block/stonedruki.png?raw=true" width="17" /></picture> [bedrock/addon](https://github.com/Taboulet/TheCaldrukiMod/tree/bedrock/addon) (The Caldruki Add-On)
 
 ## Build
 
