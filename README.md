@@ -27,7 +27,7 @@ Heres all the current version-related branches this mod has :
 
 ## Build
 
-You will need [MCreator](https://mcreator.net/download) (The current build needs [MCreator EAP 2026.3.44621](https://mcreator.net/download/eap-2026-3-44621))
+You will need [MCreator](https://mcreator.net/download) (The current build needs [MCreator 2026.3](https://mcreator.net/download/2026-3))
 
 - Download the version of the Caldruki Mod of your choice in the [Release tab](https://github.com/Taboulet/TheCaldrukiMod/releases/new) or clone the latest commit with :
 ```bash
@@ -56,7 +56,7 @@ I would like to Credit :
 
 Special thx to :
 - Evi
-- idk
+- capt
 - idk
 
 
