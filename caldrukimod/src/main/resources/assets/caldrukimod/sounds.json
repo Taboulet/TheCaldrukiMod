@@ -194,5 +194,13 @@
         "stream": true
       }
     ]
+  },
+  "nosayinghiinfandrukis": {
+    "sounds": [
+      {
+        "name": "caldrukimod:loopable-nosayinghiinfandrukis-tweenslop",
+        "stream": false
+      }
+    ]
   }
 }

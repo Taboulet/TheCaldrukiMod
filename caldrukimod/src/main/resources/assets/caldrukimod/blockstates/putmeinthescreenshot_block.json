@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "caldrukimod:block/putmeinthescreenshot_block"
+    },
+    "facing=east": {
+      "model": "caldrukimod:block/putmeinthescreenshot_block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "caldrukimod:block/putmeinthescreenshot_block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "caldrukimod:block/putmeinthescreenshot_block",
+      "y": 270
+    }
+  }
+}

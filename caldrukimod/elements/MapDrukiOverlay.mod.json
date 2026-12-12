@@ -1,0 +1,107 @@
+{
+  "_fv": 92,
+  "_type": "overlay",
+  "definition": {
+    "priority": "NORMAL",
+    "components": [
+      {
+        "type": "label",
+        "data": {
+          "name": "label_proc_hamster_biome_overlay_proce",
+          "text": {
+            "fixedValue": "",
+            "name": "HamsterBiomeOverlayProcedure"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "anchorPoint": "CENTER",
+          "x": 74,
+          "y": 14,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_proc_furry_biome_overlay_procedu",
+          "text": {
+            "fixedValue": "",
+            "name": "FurryBiomeOverlayProcedure"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "anchorPoint": "CENTER",
+          "x": 75,
+          "y": 33,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_proc_crine_biome_overlay_procedu",
+          "text": {
+            "fixedValue": "",
+            "name": "CrineBiomeOverlayProcedure"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "anchorPoint": "CENTER",
+          "x": 75,
+          "y": 52,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_proc_map_druki_none_biome_overla",
+          "text": {
+            "fixedValue": "",
+            "name": "MapDrukiNoneBiomeOverlayProcedure"
+          },
+          "color": {
+            "value": -1,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "anchorPoint": "CENTER",
+          "x": 0,
+          "y": 2,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "mapdrukioverlay.png",
+          "use1Xscale": true,
+          "displayCondition": "MapDrukiTextureBiomeOverlayProcedure",
+          "anchorPoint": "CENTER",
+          "x": 0,
+          "y": 0,
+          "locked": false
+        }
+      }
+    ],
+    "baseTexture": "",
+    "overlayTarget": "Ingame",
+    "displayCondition": "MapDrukiOverlayShowUp",
+    "gridSettings": {
+      "spacingX": 9,
+      "spacingY": 9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "snapOnGrid": false
+    }
+  }
+}
