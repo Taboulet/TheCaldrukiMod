@@ -20,10 +20,10 @@ The Mod includes a new Block allowing you to access a new dimension that come wi
 This mod has only been possible thanks to Mcreator (Scratch-like tool for Minecraft Mods)
 ## Branches
 Heres all the current version-related branches this mod has :
-<br /><picture><img src="https://cdn.simpleicons.org/modrinth" width="14" /></picture> [main](https://github.com/Taboulet/TheCaldrukiMod/tree/main) (1.21.1)
-<br /><picture><img src="https://cdn.simpleicons.org/modrinth" width="14" /></picture> [neoforge/26.3](https://github.com/Taboulet/TheCaldrukiMod/tree/neoforge/26.3)
-<br /><picture><img src="https://cdn.simpleicons.org/modrinth" width="14" /></picture> [neoforge/26.1.2](https://github.com/Taboulet/TheCaldrukiMod/tree/neoforge/26.1.2)
-<br /><picture><img src="https://cdn.simpleicons.org/modrinth" width="14" /></picture> [fabric/26.3](https://github.com/Taboulet/TheCaldrukiMod/tree/fabric/26.3) (experimental)
+<br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/jonklerfromtmu.png?raw=true" width="17" /></picture> [main](https://github.com/Taboulet/TheCaldrukiMod/tree/main) (1.21.1)
+<br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/block/stonedruki.png?raw=true" width="17" /></picture> [neoforge/26.3](https://github.com/Taboulet/TheCaldrukiMod/tree/neoforge/26.3)
+<br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/block/stonedruki.png?raw=true" width="17" /></picture> [neoforge/26.1.2](https://github.com/Taboulet/TheCaldrukiMod/tree/neoforge/26.1.2)
+<br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/block/stonedruki.png?raw=true" width="17" /></picture> [fabric/26.3](https://github.com/Taboulet/TheCaldrukiMod/tree/fabric/26.3) (experimental)
 
 ## Build
 
