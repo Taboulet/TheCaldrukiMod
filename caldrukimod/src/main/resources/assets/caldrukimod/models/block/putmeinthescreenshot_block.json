@@ -4,6 +4,5 @@
     "all": "caldrukimod:block/putmeinthescreenshot",
     "particle": "caldrukimod:block/putmeinthescreenshot",
     "0": "caldrukimod:block/putmeinthescreenshot"
-  },
-  "render_type": "solid"
+  }
 }
