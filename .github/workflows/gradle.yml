@@ -61,13 +61,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/caldruki-output"
           mkdir -p "$RUNNER_TEMP/gradle-cache"
 
-          # Share Gradle's cache across every subsequent step.
           echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-cache" >> "$GITHUB_ENV"
 
           OUTPUT="$RUNNER_TEMP/caldruki-output"
           REPORT="$OUTPUT/Build-Report.txt"
 
-          # A marker ensures earlier setup failures cannot look successful.
           touch "$RUNNER_TEMP/caldruki-build-failed"
 
           {
@@ -76,7 +74,6 @@ jobs:
             echo ""
           } > "$REPORT"
 
-          # Gradle init script to resolve all resolvable configurations.
           cat > "$RUNNER_TEMP/resolve-all.init.gradle" <<'GRADLE'
           gradle.projectsEvaluated {
               gradle.rootProject.tasks.register("resolveAllDependenciesForCI") {
@@ -114,10 +111,6 @@ jobs:
           RESOLVE_INIT="$RUNNER_TEMP/resolve-all.init.gradle"
 
           FAILED=0
-          SELECTED=0
-
-          # This step started successfully, so clear the earlier setup marker.
-          rm -f "$RUNNER_TEMP/caldruki-build-failed"
 
           declare -a BRANCHES=()
           declare -a PROJECTS=()
@@ -165,6 +158,13 @@ jobs:
 
           SELECTED=${#BRANCHES[@]}
 
+          if [ "$SELECTED" -eq 0 ]; then
+            echo "No branches were selected." | tee -a "$REPORT"
+            echo "OVERALL RESULT: FAILED" >> "$REPORT"
+            touch "$RUNNER_TEMP/caldruki-build-failed"
+            exit 1
+          fi
+
           # ------------------------------------------
           # COMMON FUNCTIONS
           # ------------------------------------------
@@ -187,7 +187,6 @@ jobs:
               return 1
             fi
 
-            # Gradle cache is outside the repository.
             git clean -fdx
 
             return 0
@@ -216,7 +215,6 @@ jobs:
               return 1
             fi
 
-            # Fix CRLF line endings for Linux.
             sed -i 's/\r$//' "$project/gradlew"
             chmod +x "$project/gradlew"
 
@@ -294,9 +292,6 @@ jobs:
 
             echo "Resolving dependencies for $BRANCH..."
 
-            # Resolve plugin/buildscript and project dependencies.
-            # A failed preparation does not prevent the actual build
-            # from being attempted in Phase 2.
             if run_gradle_retry "$PROJECT" \
               --no-configuration-cache \
               -I "$RESOLVE_INIT" \
@@ -357,7 +352,7 @@ jobs:
               continue
             fi
 
-            # Find the MCreator workspace file.
+            # Find MCreator workspace file.
             MCREATOR_FILE=$(find "$PROJECT" -maxdepth 1 -type f \
               -name "*.mcreator" -print -quit)
 
@@ -368,7 +363,7 @@ jobs:
               continue
             fi
 
-            # Read actual workspace metadata.
+            # Read workspace metadata.
             INFO_FILE="$RUNNER_TEMP/workspace-info.txt"
 
             if ! python3 - "$MCREATOR_FILE" "$TYPE" > "$INFO_FILE" <<'PY'
@@ -461,58 +456,70 @@ jobs:
 
             COUNT=0
 
+            # ------------------------------------------
+            # BEDROCK OUTPUT
+            # ------------------------------------------
+
             if [ "$TYPE" = "bedrock" ]; then
-              # Collect Bedrock .mcaddon files.
+              EXPECTED="${MOD_NAME}-${VERSION}-addon-26.5x.mcaddon"
+              MATCHES=()
+
               while IFS= read -r -d '' FILE; do
-                COUNT=$((COUNT + 1))
-
-                if [ "$COUNT" -eq 1 ]; then
-                  DEST="$OUTPUT/${MOD_NAME}-${VERSION}-addon-26.5x.mcaddon"
-                else
-                  DEST="$OUTPUT/${MOD_NAME}-${VERSION}-addon-26.5x-${COUNT}.mcaddon"
-                fi
-
-                cp "$FILE" "$DEST"
-                echo "Output: $(basename "$DEST")" >> "$REPORT"
-
+                MATCHES+=("$FILE")
               done < <(
-                find "$PROJECT/build" -type f -name "*.mcaddon" -print0
-              )
-
-            else
-              # Collect distributable JARs.
-              while IFS= read -r -d '' FILE; do
-                COUNT=$((COUNT + 1))
-
-                if [ "$COUNT" -eq 1 ]; then
-                  DEST="$OUTPUT/${MOD_NAME}-${VERSION}-${GENERATOR}.jar"
-                else
-                  BASENAME=$(basename "$FILE" .jar)
-                  DEST="$OUTPUT/${MOD_NAME}-${VERSION}-${GENERATOR}-${BASENAME}.jar"
-                fi
-
-                cp "$FILE" "$DEST"
-                echo "Output: $(basename "$DEST")" >> "$REPORT"
-
-              done < <(
-                find "$PROJECT/build" -type f -name "*.jar" \
-                  ! -name "*-sources.jar" \
-                  ! -name "*-javadoc.jar" \
-                  ! -name "*-dev.jar" \
+                find "$PROJECT/build" -type f \
+                  -name "$EXPECTED" \
                   -print0
               )
-            fi
 
-            if [ "$COUNT" -eq 0 ]; then
-              if [ "$TYPE" = "bedrock" ]; then
-                echo "Status: FAILED - No .mcaddon file found" >> "$REPORT"
-              else
-                echo "Status: FAILED - No distributable JAR found" >> "$REPORT"
+              if [ "${#MATCHES[@]}" -ne 1 ]; then
+                echo "Status: FAILED - Expected exactly one add-on: $EXPECTED" >> "$REPORT"
+                echo "Found: ${#MATCHES[@]}" >> "$REPORT"
+                echo "" >> "$REPORT"
+                FAILED=1
+                continue
               fi
 
-              echo "" >> "$REPORT"
-              FAILED=1
-              continue
+              cp "${MATCHES[0]}" "$OUTPUT/$EXPECTED"
+
+              echo "Output: $EXPECTED" >> "$REPORT"
+              COUNT=1
+
+            # ------------------------------------------
+            # JAVA MOD OUTPUT
+            # ------------------------------------------
+
+            else
+              EXPECTED="${MOD_NAME}-${VERSION}-${GENERATOR}.jar"
+              MATCHES=()
+
+              while IFS= read -r -d '' FILE; do
+                MATCHES+=("$FILE")
+              done < <(
+                find "$PROJECT/build" -type f \
+                  -name "$EXPECTED" \
+                  -print0
+              )
+
+              if [ "${#MATCHES[@]}" -ne 1 ]; then
+                echo "Status: FAILED - Expected exactly one main JAR: $EXPECTED" >> "$REPORT"
+                echo "Found: ${#MATCHES[@]}" >> "$REPORT"
+
+                # Show available JARs to help diagnose naming differences.
+                echo "Available JAR files:" >> "$REPORT"
+
+                find "$PROJECT/build" -type f -name "*.jar" \
+                  -printf '%f\n' >> "$REPORT"
+
+                echo "" >> "$REPORT"
+                FAILED=1
+                continue
+              fi
+
+              cp "${MATCHES[0]}" "$OUTPUT/$EXPECTED"
+
+              echo "Output: $EXPECTED" >> "$REPORT"
+              COUNT=1
             fi
 
             echo "Status: SUCCESS" >> "$REPORT"
@@ -568,5 +575,4 @@ jobs:
           fi
 
           echo "All selected builds succeeded!"
-
 
