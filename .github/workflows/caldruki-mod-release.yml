@@ -130,7 +130,7 @@ jobs:
             git fetch origin "$BRANCH"
             COMMIT="$(git rev-parse FETCH_HEAD)"
 
-            SAFE_BRANCH="${BRANCH//\//-}"
+            SAFE_BRANCH="$(printf '%s' "$BRANCH" | tr '/' '-')"
             ARCHIVE="release-assets/Caldruki-Mod-${RELEASE_VERSION}-${SAFE_BRANCH}.zip"
 
             echo "Packaging $BRANCH at commit $COMMIT"
@@ -164,7 +164,7 @@ jobs:
           RELEASE_TITLE="Release $RELEASE_VERSION ($RELEASE_TYPE)"
           RELEASE_NOTES=$(printf "Release %s's Source code\\n\\nTo download the Mod, please look at the releases in the [README](https://github.com/Taboulet/TheCaldrukiMod)" "$RELEASE_VERSION")
 
-          gh release create "$RELEASE_VERSION" release-assets/*.zip \\
-            --title "$RELEASE_TITLE" \\
-            --notes "$RELEASE_NOTES" \\
+          gh release create "$RELEASE_VERSION" release-assets/*.zip \
+            --title "$RELEASE_TITLE" \
+            --notes "$RELEASE_NOTES" \
             --target "$RELEASE_TARGET"
