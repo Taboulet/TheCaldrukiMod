@@ -43,6 +43,7 @@ public class CaldrukimodMod implements ModInitializer {
 		CaldrukimodModParticleTypes.load();
 		CaldrukimodModEntities.load();
 		CaldrukimodModBlocks.load();
+		CaldrukimodModBlockEntities.load();
 		CaldrukimodModItems.load();
 		CaldrukimodModDimensions.load();
 		CaldrukimodModMenus.load();

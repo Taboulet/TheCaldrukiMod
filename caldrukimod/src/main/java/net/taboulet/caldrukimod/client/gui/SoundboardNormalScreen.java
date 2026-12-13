@@ -1,6 +1,7 @@
 package net.taboulet.caldrukimod.client.gui;
 
 import net.taboulet.caldrukimod.world.inventory.SoundboardNormalMenu;
+import net.taboulet.caldrukimod.network.SoundboardNormalButtonMessage;
 import net.taboulet.caldrukimod.init.CaldrukimodModScreens;
 
 import net.minecraft.world.level.Level;
@@ -15,6 +16,8 @@ import net.minecraft.client.gui.components.PlainTextButton;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 public class SoundboardNormalScreen extends AbstractContainerScreen<SoundboardNormalMenu> implements CaldrukimodModScreens.FabricScreenAccessor {
 	private final Level world;
@@ -103,21 +106,57 @@ public class SoundboardNormalScreen extends AbstractContainerScreen<SoundboardNo
 	public void init() {
 		super.init();
 		button_empty = new PlainTextButton(this.leftPos + 9, this.topPos + 17, 65, 20, Component.translatable("gui.caldrukimod.soundboard_normal.button_empty"), e -> {
+			int x = SoundboardNormalScreen.this.x;
+			int y = SoundboardNormalScreen.this.y;
+			if (true) {
+				ClientPlayNetworking.send(new SoundboardNormalButtonMessage(0, x, y, z));
+				SoundboardNormalButtonMessage.handleButtonAction(entity, 0, x, y, z);
+			}
 		}, this.font);
 		this.addRenderableWidget(button_empty);
 		button_empty1 = new PlainTextButton(this.leftPos + 96, this.topPos + 17, 65, 20, Component.translatable("gui.caldrukimod.soundboard_normal.button_empty1"), e -> {
+			int x = SoundboardNormalScreen.this.x;
+			int y = SoundboardNormalScreen.this.y;
+			if (true) {
+				ClientPlayNetworking.send(new SoundboardNormalButtonMessage(1, x, y, z));
+				SoundboardNormalButtonMessage.handleButtonAction(entity, 1, x, y, z);
+			}
 		}, this.font);
 		this.addRenderableWidget(button_empty1);
 		button_empty2 = new PlainTextButton(this.leftPos + 9, this.topPos + 42, 65, 20, Component.translatable("gui.caldrukimod.soundboard_normal.button_empty2"), e -> {
+			int x = SoundboardNormalScreen.this.x;
+			int y = SoundboardNormalScreen.this.y;
+			if (true) {
+				ClientPlayNetworking.send(new SoundboardNormalButtonMessage(2, x, y, z));
+				SoundboardNormalButtonMessage.handleButtonAction(entity, 2, x, y, z);
+			}
 		}, this.font);
 		this.addRenderableWidget(button_empty2);
 		button_empty3 = new PlainTextButton(this.leftPos + 96, this.topPos + 42, 65, 20, Component.translatable("gui.caldrukimod.soundboard_normal.button_empty3"), e -> {
+			int x = SoundboardNormalScreen.this.x;
+			int y = SoundboardNormalScreen.this.y;
+			if (true) {
+				ClientPlayNetworking.send(new SoundboardNormalButtonMessage(3, x, y, z));
+				SoundboardNormalButtonMessage.handleButtonAction(entity, 3, x, y, z);
+			}
 		}, this.font);
 		this.addRenderableWidget(button_empty3);
 		button_empty4 = new PlainTextButton(this.leftPos + 9, this.topPos + 68, 65, 20, Component.translatable("gui.caldrukimod.soundboard_normal.button_empty4"), e -> {
+			int x = SoundboardNormalScreen.this.x;
+			int y = SoundboardNormalScreen.this.y;
+			if (true) {
+				ClientPlayNetworking.send(new SoundboardNormalButtonMessage(4, x, y, z));
+				SoundboardNormalButtonMessage.handleButtonAction(entity, 4, x, y, z);
+			}
 		}, this.font);
 		this.addRenderableWidget(button_empty4);
 		button_empty5 = new PlainTextButton(this.leftPos + 96, this.topPos + 68, 65, 20, Component.translatable("gui.caldrukimod.soundboard_normal.button_empty5"), e -> {
+			int x = SoundboardNormalScreen.this.x;
+			int y = SoundboardNormalScreen.this.y;
+			if (true) {
+				ClientPlayNetworking.send(new SoundboardNormalButtonMessage(5, x, y, z));
+				SoundboardNormalButtonMessage.handleButtonAction(entity, 5, x, y, z);
+			}
 		}, this.font);
 		this.addRenderableWidget(button_empty5);
 		Autotune = Checkbox.builder(Component.translatable("gui.caldrukimod.soundboard_normal.Autotune"), this.font).pos(this.leftPos + 16, this.topPos + 136).onValueChange((checkbox, value) -> {

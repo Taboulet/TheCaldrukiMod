@@ -28,6 +28,7 @@ public class CaldrukimodModBlocks {
 	public static Block CALDRUKI_SUMMONER_BLOCK;
 	public static Block JONKL_ANCHOR_PORTAL;
 	public static Block LIGHT_DRUKI;
+	public static Block PUTMEINTHESCREENSHOT_BLOCK;
 
 	public static void load() {
 		JONKLERIUM = register("jonklerium", JonkleriumBlock::new);
@@ -42,6 +43,7 @@ public class CaldrukimodModBlocks {
 		CALDRUKI_SUMMONER_BLOCK = register("caldruki_summoner_block", CaldrukiSummonerBlockBlock::new);
 		JONKL_ANCHOR_PORTAL = register("jonkl_anchor_portal", JonklAnchorPortalBlock::new);
 		LIGHT_DRUKI = register("light_druki", LightDrukiBlock::new);
+		PUTMEINTHESCREENSHOT_BLOCK = register("putmeinthescreenshot_block", PutmeinthescreenshotBlockBlock::new);
 	}
 
 	// Start of user code block custom blocks

@@ -19,5 +19,6 @@ public class CaldrukimodModEntityRenderers {
 		EntityRendererRegistry.register(CaldrukimodModEntities.WEIRDAHHCRYINGFACEENTITY, WeirdahhcryingfaceentityRenderer::new);
 		EntityRendererRegistry.register(CaldrukimodModEntities.CALDRUKI_BOSS, CaldrukiBossRenderer::new);
 		EntityRendererRegistry.register(CaldrukimodModEntities.CAPT, CaptRenderer::new);
+		EntityRendererRegistry.register(CaldrukimodModEntities.HI_CREATURE, HiCreatureRenderer::new);
 	}
 }

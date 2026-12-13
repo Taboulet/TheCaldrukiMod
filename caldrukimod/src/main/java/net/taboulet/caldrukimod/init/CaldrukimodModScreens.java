@@ -6,6 +6,8 @@ package net.taboulet.caldrukimod.init;
 import net.taboulet.caldrukimod.client.gui.YapDrukiPage2Screen;
 import net.taboulet.caldrukimod.client.gui.YapDrukiPage1Screen;
 import net.taboulet.caldrukimod.client.gui.SoundboardNormalScreen;
+import net.taboulet.caldrukimod.client.gui.JonklanchortestScreen;
+import net.taboulet.caldrukimod.client.gui.JonklanchortPortalGUIScreen;
 
 import net.minecraft.util.Mth;
 import net.minecraft.util.ARGB;
@@ -30,6 +32,8 @@ public class CaldrukimodModScreens {
 	public static void clientLoad() {
 		MenuScreens.register(CaldrukimodModMenus.SOUNDBOARD_NORMAL, SoundboardNormalScreen::new);
 		MenuScreens.register(CaldrukimodModMenus.YAP_DRUKI_PAGE_1, YapDrukiPage1Screen::new);
+		MenuScreens.register(CaldrukimodModMenus.JONKLANCHORTEST, JonklanchortestScreen::new);
+		MenuScreens.register(CaldrukimodModMenus.JONKLANCHORT_PORTAL_GUI, JonklanchortPortalGUIScreen::new);
 		MenuScreens.register(CaldrukimodModMenus.YAP_DRUKI_PAGE_2, YapDrukiPage2Screen::new);
 	}
 

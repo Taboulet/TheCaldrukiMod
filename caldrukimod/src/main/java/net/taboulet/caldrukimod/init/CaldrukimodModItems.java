@@ -62,6 +62,11 @@ public class CaldrukimodModItems {
 	public static Item JONKL_ANCHOR_PORTAL;
 	public static Item W_CRINE;
 	public static Item LIGHT_DRUKI;
+	public static Item HI_CREATURE_SPAWN_EGG;
+	public static Item HI_ITEM_RUN;
+	public static Item HI_FRAGMENT;
+	public static Item FURRY_SHARD;
+	public static Item PUTMEINTHESCREENSHOT_BLOCK;
 
 	public static void load() {
 		CALDRUKIUM_ARMOR_HELMET = register("caldrukium_armor_helmet", CaldrukiumArmorItem.Helmet::new);
@@ -107,6 +112,11 @@ public class CaldrukimodModItems {
 		JONKL_ANCHOR_PORTAL = block(CaldrukimodModBlocks.JONKL_ANCHOR_PORTAL, "jonkl_anchor_portal");
 		W_CRINE = register("w_crine", WCrineItem::new);
 		LIGHT_DRUKI = block(CaldrukimodModBlocks.LIGHT_DRUKI, "light_druki");
+		HI_CREATURE_SPAWN_EGG = register("hi_creature_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(CaldrukimodModEntities.HI_CREATURE)));
+		HI_ITEM_RUN = register("hi_item_run", HiItemRunItem::new);
+		HI_FRAGMENT = register("hi_fragment", HiFragmentItem::new);
+		FURRY_SHARD = register("furry_shard", FurryShardItem::new);
+		PUTMEINTHESCREENSHOT_BLOCK = block(CaldrukimodModBlocks.PUTMEINTHESCREENSHOT_BLOCK, "putmeinthescreenshot_block");
 	}
 
 	// Start of user code block custom items

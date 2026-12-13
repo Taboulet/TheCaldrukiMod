@@ -3,6 +3,7 @@ package net.taboulet.caldrukimod.network;
 import net.taboulet.caldrukimod.event.PlayerEvents;
 import net.taboulet.caldrukimod.CaldrukimodMod;
 
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -55,30 +56,39 @@ public class CaldrukimodModVariables {
 				clone.LastInteractedPortalY = original.LastInteractedPortalY;
 				clone.LastInteractedPortalZ = original.LastInteractedPortalZ;
 				clone.LastChosenOption = original.LastChosenOption;
+				clone.Closest_Hamsterdam = original.Closest_Hamsterdam;
+				clone.Closest_Furry = original.Closest_Furry;
+				clone.Closest_Crine = original.Closest_Crine;
 			}
 			newPlayer.setAttached(PLAYER_VARIABLES, clone);
 		});
 	}
 
 	public static class PlayerVariables {
-		public static final Codec<PlayerVariables> CODEC = RecordCodecBuilder.create(builder -> builder
-				.group(Codec.DOUBLE.fieldOf("LastInteractedPortalX").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalX), Codec.DOUBLE.fieldOf("LastInteractedPortalY").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalY),
-						Codec.DOUBLE.fieldOf("LastInteractedPortalZ").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalZ), Codec.DOUBLE.fieldOf("LastChosenOption").orElse(0d).forGetter((vars) -> vars.LastChosenOption))
-				.apply(builder, PlayerVariables::new));
+		public static final Codec<PlayerVariables> CODEC = RecordCodecBuilder.create(builder -> builder.group(Codec.DOUBLE.fieldOf("LastInteractedPortalX").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalX),
+				Codec.DOUBLE.fieldOf("LastInteractedPortalY").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalY), Codec.DOUBLE.fieldOf("LastInteractedPortalZ").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalZ),
+				Codec.DOUBLE.fieldOf("LastChosenOption").orElse(0d).forGetter((vars) -> vars.LastChosenOption), Vec3.CODEC.fieldOf("Closest_Hamsterdam").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Hamsterdam),
+				Vec3.CODEC.fieldOf("Closest_Furry").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Furry), Vec3.CODEC.fieldOf("Closest_Crine").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Crine)).apply(builder, PlayerVariables::new));
 		boolean _syncDirty = false;
 		public double LastInteractedPortalX = 0.0;
 		public double LastInteractedPortalY = 0.0;
 		public double LastInteractedPortalZ = 0.0;
 		public double LastChosenOption = 0.0;
+		public Vec3 Closest_Hamsterdam = Vec3.ZERO;
+		public Vec3 Closest_Furry = Vec3.ZERO;
+		public Vec3 Closest_Crine = Vec3.ZERO;
 
 		public PlayerVariables() {
 		}
 
-		public PlayerVariables(double LastInteractedPortalX, double LastInteractedPortalY, double LastInteractedPortalZ, double LastChosenOption) {
+		public PlayerVariables(double LastInteractedPortalX, double LastInteractedPortalY, double LastInteractedPortalZ, double LastChosenOption, Vec3 Closest_Hamsterdam, Vec3 Closest_Furry, Vec3 Closest_Crine) {
 			this.LastInteractedPortalX = LastInteractedPortalX;
 			this.LastInteractedPortalY = LastInteractedPortalY;
 			this.LastInteractedPortalZ = LastInteractedPortalZ;
 			this.LastChosenOption = LastChosenOption;
+			this.Closest_Hamsterdam = Closest_Hamsterdam;
+			this.Closest_Furry = Closest_Furry;
+			this.Closest_Crine = Closest_Crine;
 		}
 
 		public void serialize(ValueOutput output) {
@@ -86,6 +96,9 @@ public class CaldrukimodModVariables {
 			output.putDouble("LastInteractedPortalY", LastInteractedPortalY);
 			output.putDouble("LastInteractedPortalZ", LastInteractedPortalZ);
 			output.putDouble("LastChosenOption", LastChosenOption);
+			output.store("Closest_Hamsterdam", Vec3.CODEC, Closest_Hamsterdam);
+			output.store("Closest_Furry", Vec3.CODEC, Closest_Furry);
+			output.store("Closest_Crine", Vec3.CODEC, Closest_Crine);
 		}
 
 		public void deserialize(ValueInput input) {
@@ -93,6 +106,9 @@ public class CaldrukimodModVariables {
 			LastInteractedPortalY = input.getDoubleOr("LastInteractedPortalY", 0);
 			LastInteractedPortalZ = input.getDoubleOr("LastInteractedPortalZ", 0);
 			LastChosenOption = input.getDoubleOr("LastChosenOption", 0);
+			Closest_Hamsterdam = input.read("Closest_Hamsterdam", Vec3.CODEC).orElse(Vec3.ZERO);
+			Closest_Furry = input.read("Closest_Furry", Vec3.CODEC).orElse(Vec3.ZERO);
+			Closest_Crine = input.read("Closest_Crine", Vec3.CODEC).orElse(Vec3.ZERO);
 		}
 
 		public void markSyncDirty() {

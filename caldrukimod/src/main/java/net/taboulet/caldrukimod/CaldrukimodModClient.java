@@ -2,7 +2,6 @@ package net.taboulet.caldrukimod;
 
 import net.taboulet.caldrukimod.network.CaldrukimodModVariables;
 import net.taboulet.caldrukimod.init.*;
-import net.taboulet.caldrukimod.client.CaldrukimodModSkyboxRenderer;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.api.Environment;
@@ -21,7 +20,6 @@ public class CaldrukimodModClient implements ClientModInitializer {
 		CaldrukimodModParticles.clientLoad();
 		CaldrukimodModScreens.clientLoad();
 		CaldrukimodModMenus.clientLoad();
-		CaldrukimodModSkyboxRenderer.renderSky();
 		ClientPlayNetworking.registerGlobalReceiver(CaldrukimodModVariables.PlayerVariablesSyncMessage.TYPE, CaldrukimodModVariables.PlayerVariablesSyncMessage::handleData);
 		// Start of user code block mod init
 		// End of user code block mod init

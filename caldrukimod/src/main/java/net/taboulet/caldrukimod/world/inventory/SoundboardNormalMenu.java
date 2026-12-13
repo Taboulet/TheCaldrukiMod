@@ -1,5 +1,6 @@
 package net.taboulet.caldrukimod.world.inventory;
 
+import net.taboulet.caldrukimod.network.SoundboardNormalButtonMessage;
 import net.taboulet.caldrukimod.init.CaldrukimodModMenus;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -15,6 +16,9 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.Container;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
+
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 
 import java.util.function.Supplier;
 import java.util.Map;
@@ -106,5 +110,7 @@ public class SoundboardNormalMenu extends AbstractContainerMenu implements Caldr
 	}
 
 	public static void screenInit() {
+		PayloadTypeRegistry.serverboundPlay().register(SoundboardNormalButtonMessage.TYPE, SoundboardNormalButtonMessage.STREAM_CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(SoundboardNormalButtonMessage.TYPE, SoundboardNormalButtonMessage::handleData);
 	}
 }

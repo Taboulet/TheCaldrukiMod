@@ -3,6 +3,7 @@
  */
 package net.taboulet.caldrukimod.init;
 
+import net.taboulet.caldrukimod.client.screens.MapDrukiOverlayOverlay;
 import net.taboulet.caldrukimod.client.screens.HiCurseOverlayOverlay;
 import net.taboulet.caldrukimod.client.screens.FurryOverlayOverlay;
 import net.taboulet.caldrukimod.CaldrukimodMod;
@@ -20,6 +21,7 @@ public class CaldrukimodModOverlays {
 	public static void clientLoad() {
 		register("hi_curse_overlay", HiCurseOverlayOverlay::render);
 		register("furry_overlay", FurryOverlayOverlay::render);
+		register("map_druki_overlay", MapDrukiOverlayOverlay::render);
 	}
 
 	private static void register(Identifier identifier, String registryname, HudElement element) {

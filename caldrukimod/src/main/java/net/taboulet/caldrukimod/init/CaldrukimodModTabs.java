@@ -66,9 +66,18 @@ public class CaldrukimodModTabs {
 					tabData.accept(CaldrukimodModBlocks.JONKL_ANCHOR_PORTAL.asItem());
 					tabData.accept(CaldrukimodModItems.W_CRINE);
 					tabData.accept(CaldrukimodModBlocks.LIGHT_DRUKI.asItem());
+					tabData.accept(CaldrukimodModItems.HI_CREATURE_SPAWN_EGG);
+					tabData.accept(CaldrukimodModItems.HI_ITEM_RUN);
 				}).build());
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tabData -> {
 			tabData.accept(CaldrukimodModItems.THE_FREAKLER);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tabData -> {
+			tabData.accept(CaldrukimodModItems.HI_FRAGMENT);
+			tabData.accept(CaldrukimodModItems.FURRY_SHARD);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(tabData -> {
+			tabData.accept(CaldrukimodModBlocks.PUTMEINTHESCREENSHOT_BLOCK.asItem());
 		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(tabData -> {
 			tabData.accept(CaldrukimodModItems.HAMSTERDAM_SPAWN_EGG);
@@ -78,6 +87,7 @@ public class CaldrukimodModTabs {
 			tabData.accept(CaldrukimodModItems.CAPT_SPAWN_EGG);
 			tabData.accept(CaldrukimodModItems.WEIRDAHHCRYINGFACEENTITY_SPAWN_EGG);
 			tabData.accept(CaldrukimodModItems.CALDRUKI_BOSS_SPAWN_EGG);
+			tabData.accept(CaldrukimodModItems.HI_CREATURE_SPAWN_EGG);
 		});
 	}
 }
