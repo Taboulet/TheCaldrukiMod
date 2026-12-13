@@ -26,6 +26,9 @@
     "capt_spawn_egg": {
       "textures": "textures/items/spawnegg_capt"
     },
+    "jonklanchor": {
+      "textures": "textures/items/jonklanchornormal"
+    },
     "weird_ahh_crying_face_item": {
       "textures": "textures/items/1487548518183735377"
     },
@@ -49,9 +52,6 @@
     },
     "weird_ahh_crying_face_spawn_egg": {
       "textures": "textures/items/spawnegg_crine"
-    },
-    "jonkl_anchor": {
-      "textures": "textures/items/jonklanchornormal"
     },
     "adrian": {
       "textures": "textures/items/adrianitem"

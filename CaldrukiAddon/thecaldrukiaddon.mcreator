@@ -354,10 +354,10 @@
       "type": "beitem",
       "compiles": true,
       "locked_code": false,
-      "registry_name": "jonkl_anchor",
+      "registry_name": "jonklanchor",
       "metadata": {
         "files": [
-          "src/main/thecaldrukiaddon_behaviourpack/items/jonkl_anchor.json"
+          "src/main/thecaldrukiaddon_behaviourpack/items/jonklanchor.json"
         ]
       }
     },
@@ -856,7 +856,6 @@
       "tile.thecaldrukiaddon:caldrukia_mob_spawner.name": "Caldrukia Mob Spawner",
       "item.spawn_egg.entity.thecaldrukiaddon:capt.name": "capt7361zx Spawn Egg",
       "item.thecaldrukiaddon:capt_spawn_egg": "capt7361zx Spawn Egg",
-      "item.thecaldrukiaddon:jonkl_anchor": "JonklAnchor",
       "item.thecaldrukiaddon:key": "Key",
       "item.thecaldrukiaddon:caldrukia_portal_opener": "Caldrukia Portal Opener",
       "item.thecaldrukiaddon:caldrukium": "Caldrukium",
@@ -867,7 +866,8 @@
       "item.thecaldrukiaddon:calzoski_dog_item": "Calzoski Dog",
       "item.thecaldrukiaddon:adrian": "Adrian",
       "item.thecaldrukiaddon:enrique": "Enrique",
-      "tile.thecaldrukiaddon:sound_board.name": "SoundBoard"
+      "tile.thecaldrukiaddon:sound_board.name": "SoundBoard",
+      "item.thecaldrukiaddon:jonklanchor": "JonklAnchor"
     }
   },
   "metadata": {

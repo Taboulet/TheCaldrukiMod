@@ -12,7 +12,7 @@
     ],
     "unlock": [
       {
-        "item": "thecaldrukiaddon:jonkl_anchor"
+        "item": "thecaldrukiaddon:jonklanchor"
       },
       {
         "item": "thecaldrukiaddon:hamsterdam_item"
@@ -34,7 +34,7 @@
     ],
     "key": {
       "a": {
-        "item": "thecaldrukiaddon:jonkl_anchor"
+        "item": "thecaldrukiaddon:jonklanchor"
       }
     },
     "result": {

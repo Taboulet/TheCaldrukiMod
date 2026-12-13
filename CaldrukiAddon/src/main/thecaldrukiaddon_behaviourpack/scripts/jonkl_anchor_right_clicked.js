@@ -10,7 +10,7 @@ const JonklAnchorRightClicked = {
 		if (!usedItem) return;
 
 		const viewHit = player.getBlockFromViewDirection({ maxDistance: 6 });
-		if (viewHit && viewHit.block.typeId === "jonklanchorattempt:jonklanchor_portal") return;
+		if (viewHit && viewHit.block.typeId === "thecaldrukiaddon:jonklanchor_portal") return;
 
 		const equippable = player.getComponent("minecraft:equippable");
 		if (!equippable) return;

@@ -50,7 +50,7 @@
       "Blocks.TUFF",
       "Blocks.DEEPSLATE"
     ],
-    "rotationMode": 0,
+    "rotationMode": 1,
     "renderMethod": "opaque",
     "tintMethod": "(none)",
     "localScripts": [

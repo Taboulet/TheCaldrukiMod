@@ -7,11 +7,33 @@ const JonklAnchorPortalRightClicked = {
 		const player = event.player;
 		if (!player) return;
 
-		const ANCHOR = "jonklanchorattempt:jonklanchor";
+		const ANCHOR = "thecaldrukiaddon:jonklanchor";
 		const pos = event.block.location;
 
 		const equippable = player.getComponent("minecraft:equippable");
 		if (!equippable) return;
+
+		// Reads the destination from the item NBT, no name required
+		function readAnchor(stack) {
+			if (!stack) return undefined;
+			if (stack.typeId !== ANCHOR) return undefined;
+			try {
+				const direct = stack.getDynamicProperty("jonkl:anchor");
+				if (direct !== undefined && direct !== null && direct !== "") return String(direct);
+			} catch (e) {}
+			try {
+				const ids = stack.getDynamicPropertyIds();
+				for (const id of ids) {
+					if (String(id).toLowerCase().indexOf("anchor") >= 0) {
+						const value = stack.getDynamicProperty(id);
+						if (value !== undefined && value !== null && value !== "") return String(value);
+					}
+				}
+			} catch (e) {}
+			// Last resort only: old items may still keep the value in the name
+			if (stack.nameTag !== undefined && stack.nameTag !== null && stack.nameTag !== "") return String(stack.nameTag);
+			return undefined;
+		}
 
 		let held = equippable.getEquipment("Mainhand");
 		if (!held || held.typeId !== ANCHOR) {
@@ -22,30 +44,32 @@ const JonklAnchorPortalRightClicked = {
 
 		let itemName;
 		if (isAnchor) {
-			if (held.maxAmount === 1) {
+			itemName = readAnchor(held);
+			if (itemName === undefined) {
 				try {
-					itemName = held.getDynamicProperty("jonkl:anchor");
-				} catch (e) {
-					itemName = undefined;
-				}
+					const inv = player.getComponent("minecraft:inventory");
+					if (inv && inv.container) {
+						itemName = readAnchor(inv.container.getItem(player.selectedSlotIndex));
+					}
+				} catch (e) {}
 			}
 			if (itemName === undefined) {
-				itemName = held.nameTag;
-			}
-			if (itemName !== undefined && itemName !== null) {
-				itemName = String(itemName);
+				try {
+					const offSlot = equippable.getEquipmentSlot("Offhand");
+					if (offSlot) itemName = readAnchor(offSlot.getItem());
+				} catch (e) {}
 			}
 		}
 		const hasItemName = itemName !== undefined && itemName !== null && itemName !== "";
 
 		const key = "jonkl:portal:" + event.dimension.id + ":" + Math.floor(pos.x) + ":" + Math.floor(pos.y) + ":" + Math.floor(pos.z);
 		const storedRaw = world.getDynamicProperty(key);
-		const portalName = (storedRaw === undefined || storedRaw === null) ? undefined : String(storedRaw);
-		const hasPortalName = portalName !== undefined && portalName !== "";
+		const portalTarget = (storedRaw === undefined || storedRaw === null) ? undefined : String(storedRaw);
+		const hasPortalTarget = portalTarget !== undefined && portalTarget !== "";
 
-		// Right-click with a named Jonklanchor: bind its destination to the portal
+		// Right-click with a Jonklanchor that has an anchor: bind its destination to the portal
 		if (isAnchor && hasItemName) {
-			if (hasPortalName && portalName === itemName) {
+			if (hasPortalTarget && portalTarget === itemName) {
 				player.sendMessage("\u00a7cThis portal already has this destination.");
 				return;
 			}
@@ -55,13 +79,13 @@ const JonklAnchorPortalRightClicked = {
 		}
 
 		// No destination stored: show a red error
-		if (!hasPortalName) {
-			player.sendMessage("\u00a7cThis portal has no destination set. Right-click it with a named Jonklanchor.");
+		if (!hasPortalTarget) {
+			player.sendMessage("\u00a7cThis portal has no destination set. Right-click it with a Jonklanchor that has saved an anchor.");
 			return;
 		}
 
 		// Teleport to the stored destination
-		const parts = portalName.split(";");
+		const parts = portalTarget.split(";");
 		if (parts.length !== 3 && parts.length !== 4) {
 			player.sendMessage("\u00a7cThis portal destination is invalid.");
 			return;
@@ -76,7 +100,7 @@ const JonklAnchorPortalRightClicked = {
 		}
 		const dimName = dim === 1 ? "minecraft:nether" : (dim === 2 ? "minecraft:the_end" : "minecraft:overworld");
 		player.teleport({ x: ax + 0.5, y: ay, z: az + 0.5 }, { dimension: world.getDimension(dimName) });
-		player.sendMessage("\u00a7bTeleported to " + portalName);
+		player.sendMessage("\u00a7bTeleported to " + portalTarget);
 
 	}
 };

@@ -24,7 +24,7 @@
         "item": "thecaldrukiaddon:enrique"
       },
       {
-        "item": "thecaldrukiaddon:jonkl_anchor"
+        "item": "thecaldrukiaddon:jonklanchor"
       }
     ],
     "pattern": [
@@ -47,7 +47,7 @@
       }
     },
     "result": {
-      "item": "thecaldrukiaddon:jonkl_anchor",
+      "item": "thecaldrukiaddon:jonklanchor",
       "count": 1
     }
   }
