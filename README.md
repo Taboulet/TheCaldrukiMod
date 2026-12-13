@@ -32,10 +32,10 @@ You will need [MCreator](https://mcreator.net/download) (The current build needs
 
 - Download the version of the Caldruki Mod of your choice in the [Release tab](https://github.com/Taboulet/TheCaldrukiMod/releases/new) or clone the latest commit with :
 ```bash
-git clone -b main https://github.com/Taboulet/TheCaldrukiMod
+git clone -b neoforge/26.1.2 https://github.com/Taboulet/TheCaldrukiMod
 ```
 
-- Open the file named [Build.pdf](https://github.com/Taboulet/TheCaldrukiMod/blob/main/Build.pdf) and follow the instructions
+- Open the file named [Build.pdf](https://github.com/Taboulet/TheCaldrukiMod/blob/neoforge/26.1.2/Build.pdf) and follow the instructions
 
 
 ## License
