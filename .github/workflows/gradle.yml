@@ -41,10 +41,6 @@ jobs:
     name: Prepare and build selected branches
     runs-on: ubuntu-latest
 
-    # All branches share the same Gradle dependency and distribution cache.
-    env:
-      GRADLE_USER_HOME: ${{ runner.temp }}/gradle-cache
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -63,32 +59,29 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/caldruki-output"
-          mkdir -p "$GRADLE_USER_HOME"
+          mkdir -p "$RUNNER_TEMP/gradle-cache"
+
+          # Share Gradle's cache across every subsequent step.
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-cache" >> "$GITHUB_ENV"
 
           OUTPUT="$RUNNER_TEMP/caldruki-output"
           REPORT="$OUTPUT/Build-Report.txt"
 
-          # Create this marker now so that failures in earlier steps
-          # (including Java setup) cannot accidentally produce a success.
+          # A marker ensures earlier setup failures cannot look successful.
           touch "$RUNNER_TEMP/caldruki-build-failed"
 
           {
             echo "Caldruki Mod Build Report"
             echo "Date: $(date -u)"
             echo ""
-            echo "Dependency preparation and build are performed separately."
-            echo ""
           } > "$REPORT"
 
-          # Temporary Gradle init script:
-          # resolve every resolvable configuration in the workspace.
+          # Gradle init script to resolve all resolvable configurations.
           cat > "$RUNNER_TEMP/resolve-all.init.gradle" <<'GRADLE'
           gradle.projectsEvaluated {
-              def root = gradle.rootProject
-
-              root.tasks.register("resolveAllDependenciesForCI") {
+              gradle.rootProject.tasks.register("resolveAllDependenciesForCI") {
                   group = "verification"
-                  description = "Resolves all resolvable project dependencies for CI."
+                  description = "Resolves project dependencies for CI."
 
                   doLast {
                       gradle.rootProject.allprojects.each { project ->
@@ -123,8 +116,7 @@ jobs:
           FAILED=0
           SELECTED=0
 
-          # The marker is created before setup-java. This step has now
-          # started, so the final result will be decided here.
+          # This step started successfully, so clear the earlier setup marker.
           rm -f "$RUNNER_TEMP/caldruki-build-failed"
 
           declare -a BRANCHES=()
@@ -132,7 +124,9 @@ jobs:
           declare -a JAVAS=()
           declare -a TYPES=()
 
-          declare -A PREP_FAILED=()
+          # ------------------------------------------
+          # BUILD SELECTION
+          # ------------------------------------------
 
           if [ "$BUILD_MAIN" = "true" ]; then
             BRANCHES+=("main")
@@ -171,15 +165,8 @@ jobs:
 
           SELECTED=${#BRANCHES[@]}
 
-          if [ "$SELECTED" -eq 0 ]; then
-            echo "No branches were selected." >> "$REPORT"
-            echo "OVERALL RESULT: FAILED" >> "$REPORT"
-            touch "$RUNNER_TEMP/caldruki-build-failed"
-            exit 0
-          fi
-
           # ------------------------------------------
-          # Shared helper functions
+          # COMMON FUNCTIONS
           # ------------------------------------------
 
           checkout_branch() {
@@ -200,8 +187,7 @@ jobs:
               return 1
             fi
 
-            # Clean branch-generated files. Gradle's shared cache
-            # is outside the repository and will not be deleted.
+            # Gradle cache is outside the repository.
             git clean -fdx
 
             return 0
@@ -230,15 +216,13 @@ jobs:
               return 1
             fi
 
-            # Fix Windows CRLF line endings for Linux.
+            # Fix CRLF line endings for Linux.
             sed -i 's/\r$//' "$project/gradlew"
             chmod +x "$project/gradlew"
 
             return 0
           }
 
-          # Run a Gradle command with retries for temporary
-          # repository failures such as HTTP 429.
           run_gradle_retry() {
             local project="$1"
             shift
@@ -259,7 +243,7 @@ jobs:
 
               if [ "$attempt" -lt "$max_attempts" ]; then
                 local delay=$((attempt * 30))
-                echo "Gradle failed. Retrying in ${delay}s..."
+                echo "Gradle failed. Retrying in ${delay} seconds..."
                 sleep "$delay"
               fi
 
@@ -292,29 +276,27 @@ jobs:
             echo "Preparing $BRANCH"
 
             if ! checkout_branch "$BRANCH"; then
-              echo "PREPARATION WARNING: Could not checkout $BRANCH" | tee -a "$REPORT"
-              PREP_FAILED["$BRANCH"]=1
+              echo "Preparation warning: Could not checkout $BRANCH" | tee -a "$REPORT"
               continue
             fi
 
             if [ ! -d "$PROJECT" ]; then
-              echo "PREPARATION WARNING: Project folder missing: $PROJECT" | tee -a "$REPORT"
-              PREP_FAILED["$BRANCH"]=1
+              echo "Preparation warning: Missing project $PROJECT" | tee -a "$REPORT"
               continue
             fi
 
             select_java "$JAVA_VERSION"
 
             if ! fix_wrapper "$PROJECT"; then
-              echo "PREPARATION WARNING: Could not prepare Gradle wrapper for $BRANCH" | tee -a "$REPORT"
-              PREP_FAILED["$BRANCH"]=1
+              echo "Preparation warning: Could not prepare wrapper for $BRANCH" | tee -a "$REPORT"
               continue
             fi
 
             echo "Resolving dependencies for $BRANCH..."
 
-            # Resolve buildscript/plugin dependencies and all
-            # resolvable project configurations.
+            # Resolve plugin/buildscript and project dependencies.
+            # A failed preparation does not prevent the actual build
+            # from being attempted in Phase 2.
             if run_gradle_retry "$PROJECT" \
               --no-configuration-cache \
               -I "$RESOLVE_INIT" \
@@ -322,9 +304,7 @@ jobs:
 
               echo "Dependency preparation: SUCCESS - $BRANCH" | tee -a "$REPORT"
             else
-              # Still attempt the actual build later. A custom or
-              # optional configuration may fail during pre-resolution.
-              echo "Dependency preparation: WARNING - $BRANCH (actual build will still be attempted)" | tee -a "$REPORT"
+              echo "Dependency preparation: WARNING - $BRANCH; actual build will still be attempted" | tee -a "$REPORT"
             fi
           done
 
@@ -377,7 +357,7 @@ jobs:
               continue
             fi
 
-            # Find the workspace metadata.
+            # Find the MCreator workspace file.
             MCREATOR_FILE=$(find "$PROJECT" -maxdepth 1 -type f \
               -name "*.mcreator" -print -quit)
 
@@ -388,7 +368,7 @@ jobs:
               continue
             fi
 
-            # Read the workspace's actual version and generator.
+            # Read actual workspace metadata.
             INFO_FILE="$RUNNER_TEMP/workspace-info.txt"
 
             if ! python3 - "$MCREATOR_FILE" "$TYPE" > "$INFO_FILE" <<'PY'
@@ -410,7 +390,10 @@ jobs:
           if not version or not generator:
               raise SystemExit("Missing workspace version or generator")
 
-          name = "thecaldrukiaddon" if kind == "bedrock" else (modid or "caldrukimod")
+          if kind == "bedrock":
+              name = "thecaldrukiaddon"
+          else:
+              name = modid or "caldrukimod"
 
           for value in (name, version, generator):
               if not isinstance(value, str) or not value:
@@ -469,8 +452,6 @@ jobs:
               continue
             fi
 
-            COUNT=0
-
             if [ ! -d "$PROJECT/build" ]; then
               echo "Status: FAILED - Build output folder missing" >> "$REPORT"
               echo "" >> "$REPORT"
@@ -478,8 +459,10 @@ jobs:
               continue
             fi
 
+            COUNT=0
+
             if [ "$TYPE" = "bedrock" ]; then
-              # Collect Bedrock add-on.
+              # Collect Bedrock .mcaddon files.
               while IFS= read -r -d '' FILE; do
                 COUNT=$((COUNT + 1))
 
@@ -497,8 +480,7 @@ jobs:
               )
 
             else
-              # Collect distributable JARs, excluding development
-              # and source/documentation JARs.
+              # Collect distributable JARs.
               while IFS= read -r -d '' FILE; do
                 COUNT=$((COUNT + 1))
 
@@ -576,11 +558,15 @@ jobs:
       - name: Mark workflow as failed if any step failed
         if: always()
         shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
-          if [ -f "$RUNNER_TEMP/caldruki-build-failed" ]; then
-            echo "At least one selected build failed, or an earlier setup step failed."
+          if [ -f "$RUNNER_TEMP/caldruki-build-failed" ] || \
+             [ "$JOB_STATUS" != "success" ]; then
+            echo "At least one build or setup step failed."
             exit 1
           fi
 
           echo "All selected builds succeeded!"
+
 
