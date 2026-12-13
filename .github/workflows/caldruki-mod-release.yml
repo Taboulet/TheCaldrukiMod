@@ -1,0 +1,142 @@
+name: Caldruki Mod Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. V1.0.5)"
+        type: string
+        required: true
+      main:
+        description: "Main (Minecraft 1.21.1)"
+        type: boolean
+        required: false
+        default: false
+      neoforge_26_3:
+        description: "NeoForge 26.3"
+        type: boolean
+        required: false
+        default: false
+      neoforge_26_1_2:
+        description: "NeoForge 26.1.2"
+        type: boolean
+        required: false
+        default: false
+      fabric_26_3:
+        description: "Fabric 26.3 (Experimental)"
+        type: boolean
+        required: false
+        default: false
+      bedrock_addon:
+        description: "Bedrock Add-on (The Caldruki Add-On)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Package selected branches and publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package selected branch snapshots
+        id: package
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          SELECT_MAIN: ${{ inputs.main }}
+          SELECT_NEO_263: ${{ inputs.neoforge_26_3 }}
+          SELECT_NEO_2612: ${{ inputs.neoforge_26_1_2 }}
+          SELECT_FABRIC: ${{ inputs.fabric_26_3 }}
+          SELECT_BEDROCK: ${{ inputs.bedrock_addon }}
+        run: |
+          set -euo pipefail
+
+          # Keep the version safe to use as a Git tag and filename.
+          if [[ ! "$RELEASE_VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+            echo "Invalid version. Use letters, numbers, dots, underscores or hyphens."
+            exit 1
+          fi
+
+          mkdir -p release-assets
+
+          declare -a BRANCHES=()
+
+          if [ "$SELECT_MAIN" = "true" ]; then
+            BRANCHES+=("main")
+          fi
+
+          if [ "$SELECT_NEO_263" = "true" ]; then
+            BRANCHES+=("neoforge/26.3")
+          fi
+
+          if [ "$SELECT_NEO_2612" = "true" ]; then
+            BRANCHES+=("neoforge/26.1.2")
+          fi
+
+          if [ "$SELECT_FABRIC" = "true" ]; then
+            BRANCHES+=("fabric/26.3")
+          fi
+
+          if [ "$SELECT_BEDROCK" = "true" ]; then
+            BRANCHES+=("bedrock/addon")
+          fi
+
+          if [ "${#BRANCHES[@]}" -eq 0 ]; then
+            echo "You must select at least one branch."
+            exit 1
+          fi
+
+          # A GitHub Release has one tag/commit. Anchor that tag to the
+          # first selected branch; package every selected branch separately.
+          FIRST_BRANCH="${BRANCHES[0]}"
+          git fetch origin "$FIRST_BRANCH"
+          RELEASE_TARGET="$(git rev-parse FETCH_HEAD)"
+
+          echo "target=$RELEASE_TARGET" >> "$GITHUB_OUTPUT"
+          echo "version=$RELEASE_VERSION" >> "$GITHUB_OUTPUT"
+
+          for BRANCH in "${BRANCHES[@]}"; do
+            echo "Fetching latest commit for $BRANCH..."
+            git fetch origin "$BRANCH"
+            COMMIT="$(git rev-parse FETCH_HEAD)"
+
+            SAFE_BRANCH="${BRANCH//\//-}"
+            ARCHIVE="release-assets/Caldruki-Mod-${RELEASE_VERSION}-${SAFE_BRANCH}.zip"
+
+            echo "Packaging $BRANCH at commit $COMMIT"
+            git archive               --format=zip               --prefix="Caldruki-Mod-${SAFE_BRANCH}/"               --output="$ARCHIVE"               "$COMMIT"
+
+            if [ ! -s "$ARCHIVE" ]; then
+              echo "Archive was not created: $ARCHIVE"
+              exit 1
+            fi
+          done
+
+          echo "Created release archives:"
+          ls -lh release-assets/
+
+      - name: Create GitHub Release and upload source archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ steps.package.outputs.version }}
+          RELEASE_TARGET: ${{ steps.package.outputs.target }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if gh release view "$RELEASE_VERSION" >/dev/null 2>&1; then
+            echo "A release or tag named $RELEASE_VERSION already exists."
+            echo "Choose a new version so an existing release is not overwritten."
+            exit 1
+          fi
+
+          gh release create "$RELEASE_VERSION" release-assets/*.zip             --title "Release $RELEASE_VERSION"             --notes ""             --target "$RELEASE_TARGET"
