@@ -162,7 +162,7 @@ jobs:
           fi
 
           RELEASE_TITLE="Release $RELEASE_VERSION ($RELEASE_TYPE)"
-          RELEASE_NOTES=$(printf "Release %s's Source code\\n\\nTo download the Mod, please look at the releases in the [README](https://github.com/Taboulet/TheCaldrukiMod)" "$RELEASE_VERSION")
+          RELEASE_NOTES=$(printf "Release %s's Source code\\n\\nTo download the Mod, please look at the release platforms (CurseForge or Modrinth) in the [README](https://github.com/Taboulet/TheCaldrukiMod)" "$RELEASE_VERSION")
 
           gh release create "$RELEASE_VERSION" release-assets/*.zip \
             --title "$RELEASE_TITLE" \

@@ -66,7 +66,7 @@ jobs:
           OUTPUT="$RUNNER_TEMP/caldruki-output"
           REPORT="$OUTPUT/Build-Report.txt"
 
-          touch "$RUNNER_TEMP/caldruki-build-failed"
+          rm -f "$RUNNER_TEMP/caldruki-build-failed"
 
           {
             echo "Caldruki Mod Build Report"
@@ -461,20 +461,24 @@ jobs:
             # ------------------------------------------
 
             if [ "$TYPE" = "bedrock" ]; then
+              # Keep the existing add-on naming convention, but do not require
+              # Gradle to use that exact source filename. Rename its .mcaddon output.
               EXPECTED="${MOD_NAME}-${VERSION}-addon-26.5x.mcaddon"
               MATCHES=()
 
               while IFS= read -r -d '' FILE; do
                 MATCHES+=("$FILE")
               done < <(
-                find "$PROJECT/build" -type f \
-                  -name "$EXPECTED" \
-                  -print0
+                find "$PROJECT/build" -type f -name "*.mcaddon" -print0
               )
 
               if [ "${#MATCHES[@]}" -ne 1 ]; then
-                echo "Status: FAILED - Expected exactly one add-on: $EXPECTED" >> "$REPORT"
+                echo "Status: FAILED - Expected one .mcaddon build output" >> "$REPORT"
                 echo "Found: ${#MATCHES[@]}" >> "$REPORT"
+                if [ "${#MATCHES[@]}" -gt 0 ]; then
+                  echo "Available add-on files:" >> "$REPORT"
+                  printf '%s\n' "${MATCHES[@]}" | sed 's#^.*/##' >> "$REPORT"
+                fi
                 echo "" >> "$REPORT"
                 FAILED=1
                 continue
@@ -482,6 +486,7 @@ jobs:
 
               cp "${MATCHES[0]}" "$OUTPUT/$EXPECTED"
 
+              echo "Source add-on: $(basename "${MATCHES[0]}")" >> "$REPORT"
               echo "Output: $EXPECTED" >> "$REPORT"
               COUNT=1
 
@@ -491,33 +496,68 @@ jobs:
 
             else
               EXPECTED="${MOD_NAME}-${VERSION}-${GENERATOR}.jar"
-              MATCHES=()
+              SOURCE_JAR=""
 
-              while IFS= read -r -d '' FILE; do
-                MATCHES+=("$FILE")
-              done < <(
-                find "$PROJECT/build" -type f \
-                  -name "$EXPECTED" \
-                  -print0
-              )
+              # First choice: the already correctly named distributable JAR.
+              if [ -f "$PROJECT/build/libs/$EXPECTED" ]; then
+                SOURCE_JAR="$PROJECT/build/libs/$EXPECTED"
+              else
+                EXACT_MATCHES=()
+                while IFS= read -r -d '' FILE; do
+                  EXACT_MATCHES+=("$FILE")
+                done < <(
+                  find "$PROJECT/build" -type f -name "$EXPECTED" -print0
+                )
 
-              if [ "${#MATCHES[@]}" -ne 1 ]; then
-                echo "Status: FAILED - Expected exactly one main JAR: $EXPECTED" >> "$REPORT"
-                echo "Found: ${#MATCHES[@]}" >> "$REPORT"
+                if [ "${#EXACT_MATCHES[@]}" -eq 1 ]; then
+                  SOURCE_JAR="${EXACT_MATCHES[0]}"
+                elif [ "${#EXACT_MATCHES[@]}" -gt 1 ]; then
+                  echo "Status: FAILED - Multiple exact main JARs found: $EXPECTED" >> "$REPORT"
+                  printf '%s\n' "${EXACT_MATCHES[@]}" >> "$REPORT"
+                  echo "" >> "$REPORT"
+                  FAILED=1
+                  continue
+                fi
+              fi
 
-                # Show available JARs to help diagnose naming differences.
+              # MCreator may name the actual workspace JAR modid-1.0.jar.
+              # Use that only as a fallback, then rename it to the release name.
+              # Do not package the platform/dependency JARs or sources JARs.
+              if [ -z "$SOURCE_JAR" ]; then
+                MODID_MATCHES=()
+                while IFS= read -r -d '' FILE; do
+                  MODID_MATCHES+=("$FILE")
+                done < <(
+                  find "$PROJECT/build" -type f \
+                    -name "modid-1.0.jar" \
+                    -not -name "*-sources.jar" \
+                    -print0
+                )
+
+                if [ "${#MODID_MATCHES[@]}" -eq 1 ]; then
+                  SOURCE_JAR="${MODID_MATCHES[0]}"
+                elif [ "${#MODID_MATCHES[@]}" -gt 1 ]; then
+                  echo "Status: FAILED - Multiple modid-1.0.jar candidates found" >> "$REPORT"
+                  printf '%s\n' "${MODID_MATCHES[@]}" >> "$REPORT"
+                  echo "" >> "$REPORT"
+                  FAILED=1
+                  continue
+                fi
+              fi
+
+              if [ -z "$SOURCE_JAR" ]; then
+                echo "Status: FAILED - Could not identify the workspace mod JAR" >> "$REPORT"
                 echo "Available JAR files:" >> "$REPORT"
-
-                find "$PROJECT/build" -type f -name "*.jar" \
-                  -printf '%f\n' >> "$REPORT"
-
+                find "$PROJECT/build" -type f -name "*.jar" -printf '%f\n' >> "$REPORT"
                 echo "" >> "$REPORT"
                 FAILED=1
                 continue
               fi
 
-              cp "${MATCHES[0]}" "$OUTPUT/$EXPECTED"
+              # Copy exactly one mod JAR under the canonical metadata-based name.
+              cp "$SOURCE_JAR" "$OUTPUT/$EXPECTED"
 
+              echo "Source JAR: $(basename "$SOURCE_JAR")" >> "$REPORT"
               echo "Output: $EXPECTED" >> "$REPORT"
               COUNT=1
             fi
