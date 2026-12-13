@@ -103,11 +103,24 @@ jobs:
             exit 1
           fi
 
-          # A GitHub Release has one tag/commit. Anchor that tag to the
-          # first selected branch; package every selected branch separately.
-          FIRST_BRANCH="${BRANCHES[0]}"
-          git fetch origin "$FIRST_BRANCH"
+          # Anchor the GitHub Release tag to the branch matching its release type.
+          # The selected branch checkboxes still control which ZIPs are packaged.
+          case "${{ inputs.release_type }}" in
+            "The Caldruki Mod"|"Special")
+              TARGET_BRANCH="main"
+              ;;
+            "The Caldruki Add-On")
+              TARGET_BRANCH="bedrock/addon"
+              ;;
+            *)
+              echo "Unknown release type: ${{ inputs.release_type }}"
+              exit 1
+              ;;
+          esac
+
+          git fetch origin "$TARGET_BRANCH"
           RELEASE_TARGET="$(git rev-parse FETCH_HEAD)"
+          echo "Release tag will point to latest commit on $TARGET_BRANCH: $RELEASE_TARGET"
 
           echo "target=$RELEASE_TARGET" >> "$GITHUB_OUTPUT"
           echo "version=$RELEASE_VERSION" >> "$GITHUB_OUTPUT"
