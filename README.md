@@ -51,14 +51,14 @@ Attribution-NonCommercial-ShareAlike 4.0 International License
 
 ## Credits
 I would like to Credit : 
-- yap
-- yap
-- yap
+- [MCreator](https://mcreator.net/) (Main tool for this project) 
+- [SpiderMinus](https://www.minecraftskins.com/skin/24094209/caldruki--yt---spiderminus/) (Base Model for the Caldruki Boss)
+- [xXzOMBIE24Xx](https://www.planetminecraft.com/mob-skin/tan-american-pit-bull-terrier-ukc-united-kennel-club/) (Base Model for Calzoski Dog)
 
 Special thx to :
-- Evi
-- capt
-- idk
+- Evi (Custom mob)
+- capt7361zx (Custom mob)
+- Caldrukisko (Custom item)
 
 
 
