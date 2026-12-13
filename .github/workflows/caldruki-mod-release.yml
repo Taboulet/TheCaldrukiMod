@@ -106,11 +106,17 @@ jobs:
           # Anchor the GitHub Release tag to the branch matching its release type.
           # The selected branch checkboxes still control which ZIPs are packaged.
           case "${{ inputs.release_type }}" in
-            "The Caldruki Mod"|"Special")
+            "The Caldruki Mod")
               TARGET_BRANCH="main"
+              RELEASE_TAG="$RELEASE_VERSION"
               ;;
             "The Caldruki Add-On")
               TARGET_BRANCH="bedrock/addon"
+              RELEASE_TAG="${RELEASE_VERSION}-(Bedrock)"
+              ;;
+            "Special")
+              TARGET_BRANCH="main"
+              RELEASE_TAG="${RELEASE_VERSION}-(Special)"
               ;;
             *)
               echo "Unknown release type: ${{ inputs.release_type }}"
@@ -124,6 +130,7 @@ jobs:
 
           echo "target=$RELEASE_TARGET" >> "$GITHUB_OUTPUT"
           echo "version=$RELEASE_VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
 
           for BRANCH in "${BRANCHES[@]}"; do
             echo "Fetching latest commit for $BRANCH..."
@@ -149,22 +156,23 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_VERSION: ${{ steps.package.outputs.version }}
+          RELEASE_TAG: ${{ steps.package.outputs.tag }}
           RELEASE_TARGET: ${{ steps.package.outputs.target }}
           RELEASE_TYPE: ${{ inputs.release_type }}
         shell: bash
         run: |
           set -euo pipefail
 
-          if gh release view "$RELEASE_VERSION" >/dev/null 2>&1; then
-            echo "A release or tag named $RELEASE_VERSION already exists."
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "A release or tag named $RELEASE_TAG already exists."
             echo "Choose a new version so an existing release is not overwritten."
             exit 1
           fi
 
           RELEASE_TITLE="Release $RELEASE_VERSION ($RELEASE_TYPE)"
-          RELEASE_NOTES=$(printf "Release %s's Source code\\n\\nTo download the Mod, please look at the release platforms (CurseForge or Modrinth) in the [README](https://github.com/Taboulet/TheCaldrukiMod)" "$RELEASE_VERSION")
+          RELEASE_NOTES=$(printf "Release %s's Source code\\n\\nTo download the Mod, please look at the releases in the [README](https://github.com/Taboulet/TheCaldrukiMod)" "$RELEASE_VERSION")
 
-          gh release create "$RELEASE_VERSION" release-assets/*.zip \
+          gh release create "$RELEASE_TAG" release-assets/*.zip \
             --title "$RELEASE_TITLE" \
             --notes "$RELEASE_NOTES" \
             --target "$RELEASE_TARGET"
