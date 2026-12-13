@@ -7,6 +7,14 @@ on:
         description: "Release version (e.g. V1.0.5)"
         type: string
         required: true
+      release_type:
+        description: "Release type"
+        type: choice
+        required: true
+        options:
+          - The Caldruki Mod
+          - The Caldruki Add-On
+          - Special
       main:
         description: "Main (Minecraft 1.21.1)"
         type: boolean
@@ -129,6 +137,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_VERSION: ${{ steps.package.outputs.version }}
           RELEASE_TARGET: ${{ steps.package.outputs.target }}
+          RELEASE_TYPE: ${{ inputs.release_type }}
         shell: bash
         run: |
           set -euo pipefail
@@ -139,4 +148,10 @@ jobs:
             exit 1
           fi
 
-          gh release create "$RELEASE_VERSION" release-assets/*.zip             --title "Release $RELEASE_VERSION"             --notes ""             --target "$RELEASE_TARGET"
+          RELEASE_TITLE="Release $RELEASE_VERSION ($RELEASE_TYPE)"
+          RELEASE_NOTES=$(printf "Release %s's Source code\\n\\nTo download the Mod, please look at the releases in the [README](https://github.com/Taboulet/TheCaldrukiMod)" "$RELEASE_VERSION")
+
+          gh release create "$RELEASE_VERSION" release-assets/*.zip \\
+            --title "$RELEASE_TITLE" \\
+            --notes "$RELEASE_NOTES" \\
+            --target "$RELEASE_TARGET"
