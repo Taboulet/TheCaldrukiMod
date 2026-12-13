@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "caldrukimod:yap_druki_craft"
+        "recipe": "caldrukimod:yap_druki_craft"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

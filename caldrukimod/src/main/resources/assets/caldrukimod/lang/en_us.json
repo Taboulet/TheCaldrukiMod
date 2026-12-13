@@ -3,7 +3,7 @@
   "item.caldrukimod.caldrukium_armor_leggings": "Caldrukium Leggings",
   "item.caldrukimod.caldrukium_armor_helmet": "Caldrukium Helmet",
   "item.caldrukimod.caldrukium_armor_chestplate": "Caldrukium Chestplate",
-  "item.caldrukimod.jonklerium": "JonklerFromTemu",
+  "item.caldrukimod.jonklerium": "JonklerFromTemu Ore",
   "subtitles.enrique-long": "",
   "item_group.caldrukimod.the_caldruki_mod": "The Caldruki Mod",
   "effect.caldrukimod.hicurse": "Hi Curse",
@@ -174,8 +174,5 @@
   "subtitles.nosayinghiinfandrukis": "",
   "item.caldrukimod.hi_fragment": "Hi Fragment",
   "item.caldrukimod.furry_shard": "Furry Shard",
-  "block.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)",
-  "item.caldrukimod.jonkl_anchor_portal": "JonklAnchor Portal",
-  "item.caldrukimod.light_druki": "LightDruki",
-  "item.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)"
+  "block.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)"
 }

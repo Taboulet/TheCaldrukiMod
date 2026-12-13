@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "caldrukimod:w_crine_recipe"
+        "recipe": "caldrukimod:w_crine_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

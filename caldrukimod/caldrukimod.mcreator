@@ -8,17 +8,11 @@
       "registry_name": "caldrukium_armor",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/client/renderer/item/CaldrukiumArmorArmor.java",
-          "src/main/resources/assets/caldrukimod/models/item/caldrukium_armor_leggings.json",
-          "src/main/resources/assets/caldrukimod/equipment/caldrukium_armor.json",
-          "src/main/resources/assets/caldrukimod/items/caldrukium_armor_chestplate.json",
-          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiumArmorItem.java",
-          "src/main/resources/assets/caldrukimod/items/caldrukium_armor_boots.json",
-          "src/main/resources/assets/caldrukimod/items/caldrukium_armor_helmet.json",
-          "src/main/resources/assets/caldrukimod/items/caldrukium_armor_leggings.json",
-          "src/main/resources/assets/caldrukimod/models/item/caldrukium_armor_boots.json",
+          "src/main/resources/assets/caldrukimod/models/item/caldrukium_armor_chestplate.json",
           "src/main/resources/assets/caldrukimod/models/item/caldrukium_armor_helmet.json",
-          "src/main/resources/assets/caldrukimod/models/item/caldrukium_armor_chestplate.json"
+          "src/main/resources/assets/caldrukimod/models/item/caldrukium_armor_boots.json",
+          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiumArmorItem.java",
+          "src/main/resources/assets/caldrukimod/models/item/caldrukium_armor_leggings.json"
         ]
       }
     },
@@ -30,12 +24,11 @@
       "registry_name": "jonklerium",
       "metadata": {
         "files": [
+          "src/main/java/net/taboulet/caldrukimod/block/JonkleriumBlock.java",
           "src/main/resources/assets/caldrukimod/models/item/jonklerium.json",
           "src/main/resources/assets/caldrukimod/models/block/jonklerium.json",
-          "src/main/resources/assets/caldrukimod/blockstates/jonklerium.json",
-          "src/main/resources/assets/caldrukimod/items/jonklerium.json",
-          "src/main/java/net/taboulet/caldrukimod/block/JonkleriumBlock.java",
-          "src/main/resources/data/caldrukimod/loot_table/blocks/jonklerium.json"
+          "src/main/resources/data/caldrukimod/loot_table/blocks/jonklerium.json",
+          "src/main/resources/assets/caldrukimod/blockstates/jonklerium.json"
         ]
       }
     },
@@ -69,8 +62,8 @@
       "registry_name": "warning",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/particles/warning.json",
-          "src/main/java/net/taboulet/caldrukimod/client/particle/WarningParticle.java"
+          "src/main/java/net/taboulet/caldrukimod/client/particle/WarningParticle.java",
+          "src/main/resources/assets/caldrukimod/particles/warning.json"
         ]
       }
     },
@@ -93,10 +86,7 @@
       "locked_code": false,
       "registry_name": "hicursepotion",
       "metadata": {
-        "files": [
-          "src/main/resources/data/caldrukimod/recipe/brewing/potion_hicursepotion_gunpowder.json",
-          "src/main/resources/data/caldrukimod/recipe/brewing/splash_potion_hicursepotion_dragon_breath.json"
-        ]
+        "files": []
       }
     },
     {
@@ -126,8 +116,8 @@
       "registry_name": "key_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/recipe/key_recipe.json",
-          "src/main/resources/data/caldrukimod/advancement/recipes/key_recipe.json"
+          "src/main/resources/data/caldrukimod/advancement/recipes/key_recipe.json",
+          "src/main/resources/data/caldrukimod/recipe/key_recipe.json"
         ]
       }
     },
@@ -140,7 +130,6 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/caldrukimod/models/item/key.json",
-          "src/main/resources/assets/caldrukimod/items/key.json",
           "src/main/java/net/taboulet/caldrukimod/item/KeyItem.java"
         ]
       }
@@ -213,12 +202,11 @@
       "registry_name": "dirt_druki",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/block/dirt_druki.json",
-          "src/main/resources/assets/caldrukimod/models/item/dirt_druki.json",
           "src/main/resources/data/caldrukimod/loot_table/blocks/dirt_druki.json",
-          "src/main/resources/assets/caldrukimod/items/dirt_druki.json",
+          "src/main/resources/assets/caldrukimod/blockstates/dirt_druki.json",
           "src/main/java/net/taboulet/caldrukimod/block/DirtDrukiBlock.java",
-          "src/main/resources/assets/caldrukimod/blockstates/dirt_druki.json"
+          "src/main/resources/assets/caldrukimod/models/item/dirt_druki.json",
+          "src/main/resources/assets/caldrukimod/models/block/dirt_druki.json"
         ]
       }
     },
@@ -231,8 +219,8 @@
       "metadata": {
         "files": [
           "src/main/resources/data/caldrukimod/worldgen/biome/hamster_biome.json",
-          "src/main/resources/data/caldrukimod/worldgen/placed_feature/hamster_biome_tree.json",
-          "src/main/resources/data/caldrukimod/worldgen/feature/hamster_biome_tree.json"
+          "src/main/resources/data/caldrukimod/worldgen/configured_feature/hamster_biome_tree.json",
+          "src/main/resources/data/caldrukimod/worldgen/placed_feature/hamster_biome_tree.json"
         ]
       }
     },
@@ -245,17 +233,16 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/caldrukimod/models/block/caldrukia_portal_ns.json",
-          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiaItem.java",
-          "src/main/resources/assets/caldrukimod/blockstates/caldrukia_portal.json",
-          "src/main/resources/assets/caldrukimod/models/item/caldrukia.json",
-          "src/main/resources/data/caldrukimod/dimension/caldrukia.json",
-          "src/main/resources/assets/caldrukimod/models/block/caldrukia_portal_ew.json",
           "src/main/java/net/taboulet/caldrukimod/world/teleporter/CaldrukiaPortalShape.java",
-          "src/main/java/net/taboulet/caldrukimod/world/teleporter/CaldrukiaTeleporter.java",
+          "src/main/resources/data/caldrukimod/dimension_type/caldrukia.json",
+          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiaItem.java",
+          "src/main/resources/assets/caldrukimod/models/block/caldrukia_portal_ew.json",
+          "src/main/resources/assets/caldrukimod/models/item/caldrukia.json",
+          "src/main/java/net/taboulet/caldrukimod/world/dimension/CaldrukiaDimension.java",
+          "src/main/resources/assets/caldrukimod/blockstates/caldrukia_portal.json",
           "src/main/java/net/taboulet/caldrukimod/block/CaldrukiaPortalBlock.java",
-          "src/main/resources/data/caldrukimod/timeline/caldrukia_fixed.json",
-          "src/main/resources/assets/caldrukimod/items/caldrukia.json",
-          "src/main/resources/data/caldrukimod/dimension_type/caldrukia.json"
+          "src/main/resources/data/caldrukimod/dimension/caldrukia.json",
+          "src/main/java/net/taboulet/caldrukimod/world/teleporter/CaldrukiaTeleporter.java"
         ]
       }
     },
@@ -279,9 +266,8 @@
       "registry_name": "hamster_dam_item",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/items/hamster_dam_item.json",
-          "src/main/resources/assets/caldrukimod/models/item/hamster_dam_item.json",
-          "src/main/java/net/taboulet/caldrukimod/item/HamsterDamItemItem.java"
+          "src/main/java/net/taboulet/caldrukimod/item/HamsterDamItemItem.java",
+          "src/main/resources/assets/caldrukimod/models/item/hamster_dam_item.json"
         ]
       }
     },
@@ -294,9 +280,8 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/caldrukimod/models/item/hamsterdam_spawn_egg.json",
-          "src/main/java/net/taboulet/caldrukimod/entity/HamsterdamEntity.java",
           "src/main/java/net/taboulet/caldrukimod/client/renderer/HamsterdamRenderer.java",
-          "src/main/resources/assets/caldrukimod/items/hamsterdam_spawn_egg.json"
+          "src/main/java/net/taboulet/caldrukimod/entity/HamsterdamEntity.java"
         ]
       }
     },
@@ -308,10 +293,9 @@
       "registry_name": "calzoski_dog",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/entity/CalzoskiDogEntity.java",
+          "src/main/resources/assets/caldrukimod/models/item/calzoski_dog_spawn_egg.json",
           "src/main/java/net/taboulet/caldrukimod/client/renderer/CalzoskiDogRenderer.java",
-          "src/main/resources/assets/caldrukimod/items/calzoski_dog_spawn_egg.json",
-          "src/main/resources/assets/caldrukimod/models/item/calzoski_dog_spawn_egg.json"
+          "src/main/java/net/taboulet/caldrukimod/entity/CalzoskiDogEntity.java"
         ]
       }
     },
@@ -324,8 +308,7 @@
       "metadata": {
         "files": [
           "src/main/java/net/taboulet/caldrukimod/item/CalzoskiDogItemItem.java",
-          "src/main/resources/assets/caldrukimod/models/item/calzoski_dog_item.json",
-          "src/main/resources/assets/caldrukimod/items/calzoski_dog_item.json"
+          "src/main/resources/assets/caldrukimod/models/item/calzoski_dog_item.json"
         ]
       }
     },
@@ -337,9 +320,8 @@
       "registry_name": "adrian",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/item/AdrianItem.java",
-          "src/main/resources/assets/caldrukimod/items/adrian.json",
-          "src/main/resources/assets/caldrukimod/models/item/adrian.json"
+          "src/main/resources/assets/caldrukimod/models/item/adrian.json",
+          "src/main/java/net/taboulet/caldrukimod/item/AdrianItem.java"
         ]
       }
     },
@@ -352,8 +334,7 @@
       "metadata": {
         "files": [
           "src/main/java/net/taboulet/caldrukimod/item/EnriqueItem.java",
-          "src/main/resources/assets/caldrukimod/models/item/enrique.json",
-          "src/main/resources/assets/caldrukimod/items/enrique.json"
+          "src/main/resources/assets/caldrukimod/models/item/enrique.json"
         ]
       }
     },
@@ -365,15 +346,14 @@
       "registry_name": "adrian_ore",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/block/AdrianOreBlock.java",
-          "src/main/resources/data/caldrukimod/neoforge/biome_modifier/adrian_ore_biome_modifier.json",
+          "src/main/resources/data/caldrukimod/worldgen/configured_feature/adrian_ore.json",
+          "src/main/resources/assets/caldrukimod/blockstates/adrian_ore.json",
           "src/main/resources/data/caldrukimod/worldgen/placed_feature/adrian_ore.json",
-          "src/main/resources/assets/caldrukimod/items/adrian_ore.json",
-          "src/main/resources/data/caldrukimod/worldgen/feature/adrian_ore.json",
+          "src/main/resources/data/caldrukimod/loot_table/blocks/adrian_ore.json",
+          "src/main/java/net/taboulet/caldrukimod/block/AdrianOreBlock.java",
           "src/main/resources/assets/caldrukimod/models/item/adrian_ore.json",
           "src/main/resources/assets/caldrukimod/models/block/adrian_ore.json",
-          "src/main/resources/data/caldrukimod/loot_table/blocks/adrian_ore.json",
-          "src/main/resources/assets/caldrukimod/blockstates/adrian_ore.json"
+          "src/main/resources/data/caldrukimod/neoforge/biome_modifier/adrian_ore_biome_modifier.json"
         ]
       }
     },
@@ -385,12 +365,11 @@
       "registry_name": "stone_druki",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/block/StoneDrukiBlock.java",
-          "src/main/resources/data/caldrukimod/loot_table/blocks/stone_druki.json",
-          "src/main/resources/assets/caldrukimod/models/item/stone_druki.json",
-          "src/main/resources/assets/caldrukimod/items/stone_druki.json",
           "src/main/resources/assets/caldrukimod/models/block/stone_druki.json",
-          "src/main/resources/assets/caldrukimod/blockstates/stone_druki.json"
+          "src/main/resources/data/caldrukimod/loot_table/blocks/stone_druki.json",
+          "src/main/resources/assets/caldrukimod/blockstates/stone_druki.json",
+          "src/main/resources/assets/caldrukimod/models/item/stone_druki.json",
+          "src/main/java/net/taboulet/caldrukimod/block/StoneDrukiBlock.java"
         ]
       }
     },
@@ -432,15 +411,14 @@
       "registry_name": "enrique_ore",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/item/enrique_ore.json",
-          "src/main/resources/assets/caldrukimod/items/enrique_ore.json",
-          "src/main/resources/assets/caldrukimod/models/block/enrique_ore.json",
           "src/main/resources/assets/caldrukimod/blockstates/enrique_ore.json",
-          "src/main/resources/data/caldrukimod/loot_table/blocks/enrique_ore.json",
           "src/main/resources/data/caldrukimod/worldgen/placed_feature/enrique_ore.json",
+          "src/main/resources/data/caldrukimod/worldgen/configured_feature/enrique_ore.json",
+          "src/main/resources/data/caldrukimod/loot_table/blocks/enrique_ore.json",
           "src/main/resources/data/caldrukimod/neoforge/biome_modifier/enrique_ore_biome_modifier.json",
-          "src/main/resources/data/caldrukimod/worldgen/feature/enrique_ore.json",
-          "src/main/java/net/taboulet/caldrukimod/block/EnriqueOreBlock.java"
+          "src/main/java/net/taboulet/caldrukimod/block/EnriqueOreBlock.java",
+          "src/main/resources/assets/caldrukimod/models/block/enrique_ore.json",
+          "src/main/resources/assets/caldrukimod/models/item/enrique_ore.json"
         ]
       }
     },
@@ -452,8 +430,8 @@
       "registry_name": "soundboard_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/recipe/soundboard_recipe.json",
-          "src/main/resources/data/caldrukimod/advancement/recipes/soundboard_recipe.json"
+          "src/main/resources/data/caldrukimod/advancement/recipes/soundboard_recipe.json",
+          "src/main/resources/data/caldrukimod/recipe/soundboard_recipe.json"
         ]
       }
     },
@@ -466,11 +444,10 @@
       "metadata": {
         "files": [
           "src/main/resources/data/caldrukimod/loot_table/blocks/sound_board.json",
+          "src/main/resources/assets/caldrukimod/models/block/sound_board.json",
           "src/main/resources/assets/caldrukimod/blockstates/sound_board.json",
           "src/main/java/net/taboulet/caldrukimod/block/SoundBoardBlock.java",
-          "src/main/resources/assets/caldrukimod/models/item/sound_board.json",
-          "src/main/resources/assets/caldrukimod/items/sound_board.json",
-          "src/main/resources/assets/caldrukimod/models/block/sound_board.json"
+          "src/main/resources/assets/caldrukimod/models/item/sound_board.json"
         ]
       }
     },
@@ -482,8 +459,8 @@
       "registry_name": "soundboard_normal",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/world/inventory/SoundboardNormalMenu.java",
           "src/main/java/net/taboulet/caldrukimod/client/gui/SoundboardNormalScreen.java",
+          "src/main/java/net/taboulet/caldrukimod/world/inventory/SoundboardNormalMenu.java",
           "src/main/java/net/taboulet/caldrukimod/network/SoundboardNormalButtonMessage.java"
         ]
       }
@@ -709,7 +686,6 @@
           "src/main/resources/data/caldrukimod/loot_table/blocks/furry_summoner_block.json",
           "src/main/resources/assets/caldrukimod/models/item/furry_summoner_block.json",
           "src/main/resources/assets/caldrukimod/models/block/furry_summoner_block.json",
-          "src/main/resources/assets/caldrukimod/items/furry_summoner_block.json",
           "src/main/java/net/taboulet/caldrukimod/block/FurrySummonerBlockBlock.java",
           "src/main/resources/assets/caldrukimod/blockstates/furry_summoner_block.json"
         ]
@@ -753,9 +729,9 @@
       "registry_name": "furry_temple",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/worldgen/structure/furry_temple.json",
+          "src/main/resources/data/caldrukimod/worldgen/structure_set/furry_temple.json",
           "src/main/resources/data/caldrukimod/worldgen/template_pool/furry_temple.json",
-          "src/main/resources/data/caldrukimod/worldgen/structure_set/furry_temple.json"
+          "src/main/resources/data/caldrukimod/worldgen/structure/furry_temple.json"
         ]
       }
     },
@@ -767,9 +743,8 @@
       "registry_name": "furry_boss",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/client/renderer/FurryBossRenderer.java",
-          "src/main/resources/assets/caldrukimod/items/furry_boss_spawn_egg.json",
           "src/main/java/net/taboulet/caldrukimod/entity/FurryBossEntity.java",
+          "src/main/java/net/taboulet/caldrukimod/client/renderer/FurryBossRenderer.java",
           "src/main/resources/assets/caldrukimod/models/item/furry_boss_spawn_egg.json"
         ]
       }
@@ -793,10 +768,7 @@
       "locked_code": false,
       "registry_name": "furry_potion",
       "metadata": {
-        "files": [
-          "src/main/resources/data/caldrukimod/recipe/brewing/splash_potion_furry_potion_dragon_breath.json",
-          "src/main/resources/data/caldrukimod/recipe/brewing/potion_furry_potion_gunpowder.json"
-        ]
+        "files": []
       }
     },
     {
@@ -857,8 +829,7 @@
       "metadata": {
         "files": [
           "src/main/java/net/taboulet/caldrukimod/item/FurryWandItem.java",
-          "src/main/resources/assets/caldrukimod/models/item/furry_wand.json",
-          "src/main/resources/assets/caldrukimod/items/furry_wand.json"
+          "src/main/resources/assets/caldrukimod/models/item/furry_wand.json"
         ]
       }
     },
@@ -870,9 +841,9 @@
       "registry_name": "galaxy_note_temple",
       "metadata": {
         "files": [
+          "src/main/resources/data/caldrukimod/worldgen/structure/galaxy_note_temple.json",
           "src/main/resources/data/caldrukimod/worldgen/structure_set/galaxy_note_temple.json",
-          "src/main/resources/data/caldrukimod/worldgen/template_pool/galaxy_note_temple.json",
-          "src/main/resources/data/caldrukimod/worldgen/structure/galaxy_note_temple.json"
+          "src/main/resources/data/caldrukimod/worldgen/template_pool/galaxy_note_temple.json"
         ]
       }
     },
@@ -885,7 +856,6 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/caldrukimod/models/item/hi_wand.json",
-          "src/main/resources/assets/caldrukimod/items/hi_wand.json",
           "src/main/java/net/taboulet/caldrukimod/item/HiWandItem.java"
         ]
       }
@@ -917,9 +887,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/taboulet/caldrukimod/entity/GalaxyNoteBossEntity.java",
-          "src/main/java/net/taboulet/caldrukimod/client/renderer/GalaxyNoteBossRenderer.java",
           "src/main/resources/assets/caldrukimod/models/item/galaxy_note_boss_spawn_egg.json",
-          "src/main/resources/assets/caldrukimod/items/galaxy_note_boss_spawn_egg.json"
+          "src/main/java/net/taboulet/caldrukimod/client/renderer/GalaxyNoteBossRenderer.java"
         ]
       }
     },
@@ -931,12 +900,11 @@
       "registry_name": "galaxy_note_summoner_block",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/items/galaxy_note_summoner_block.json",
-          "src/main/resources/assets/caldrukimod/blockstates/galaxy_note_summoner_block.json",
+          "src/main/java/net/taboulet/caldrukimod/block/GalaxyNoteSummonerBlockBlock.java",
           "src/main/resources/data/caldrukimod/loot_table/blocks/galaxy_note_summoner_block.json",
-          "src/main/resources/assets/caldrukimod/models/block/galaxy_note_summoner_block.json",
           "src/main/resources/assets/caldrukimod/models/item/galaxy_note_summoner_block.json",
-          "src/main/java/net/taboulet/caldrukimod/block/GalaxyNoteSummonerBlockBlock.java"
+          "src/main/resources/assets/caldrukimod/models/block/galaxy_note_summoner_block.json",
+          "src/main/resources/assets/caldrukimod/blockstates/galaxy_note_summoner_block.json"
         ]
       }
     },
@@ -1031,8 +999,8 @@
       "metadata": {
         "files": [
           "src/main/resources/data/caldrukimod/worldgen/biome/furry_biome.json",
-          "src/main/resources/data/caldrukimod/worldgen/placed_feature/furry_biome_tree.json",
-          "src/main/resources/data/caldrukimod/worldgen/feature/furry_biome_tree.json"
+          "src/main/resources/data/caldrukimod/worldgen/configured_feature/furry_biome_tree.json",
+          "src/main/resources/data/caldrukimod/worldgen/placed_feature/furry_biome_tree.json"
         ]
       }
     },
@@ -1044,9 +1012,8 @@
       "registry_name": "weirdahhcryingfaceentity",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/items/weirdahhcryingfaceentity_spawn_egg.json",
-          "src/main/java/net/taboulet/caldrukimod/entity/WeirdahhcryingfaceentityEntity.java",
           "src/main/resources/assets/caldrukimod/models/item/weirdahhcryingfaceentity_spawn_egg.json",
+          "src/main/java/net/taboulet/caldrukimod/entity/WeirdahhcryingfaceentityEntity.java",
           "src/main/java/net/taboulet/caldrukimod/client/renderer/WeirdahhcryingfaceentityRenderer.java"
         ]
       },
@@ -1079,10 +1046,8 @@
       "registry_name": "weird_ahh_crying_face_item",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/item/WeirdAhhCryingFaceItemItem.java",
-          "src/main/resources/assets/caldrukimod/items/weird_ahh_crying_face_item.json",
           "src/main/resources/assets/caldrukimod/models/item/weird_ahh_crying_face_item.json",
-          "src/main/resources/assets/caldrukimod/models/item/weird_ahh_crying_face_item_gui.json"
+          "src/main/java/net/taboulet/caldrukimod/item/WeirdAhhCryingFaceItemItem.java"
         ]
       },
       "path": "~/WeirdAhhCryingFace"
@@ -1114,10 +1079,8 @@
       "registry_name": "so_nana",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/item/so_nana_gui.json",
-          "src/main/java/net/taboulet/caldrukimod/item/SONanaItem.java",
-          "src/main/resources/assets/caldrukimod/items/so_nana.json",
-          "src/main/resources/assets/caldrukimod/models/item/so_nana.json"
+          "src/main/resources/assets/caldrukimod/models/item/so_nana.json",
+          "src/main/java/net/taboulet/caldrukimod/item/SONanaItem.java"
         ]
       },
       "path": "~/WeirdAhhCryingFace"
@@ -1130,8 +1093,6 @@
       "registry_name": "so_nmelon",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/items/so_nmelon.json",
-          "src/main/resources/assets/caldrukimod/models/item/so_nmelon_gui.json",
           "src/main/java/net/taboulet/caldrukimod/item/SONmelonItem.java",
           "src/main/resources/assets/caldrukimod/models/item/so_nmelon.json"
         ]
@@ -1147,9 +1108,7 @@
       "metadata": {
         "files": [
           "src/main/resources/assets/caldrukimod/models/item/so_npple.json",
-          "src/main/resources/assets/caldrukimod/models/item/so_npple_gui.json",
-          "src/main/java/net/taboulet/caldrukimod/item/SONppleItem.java",
-          "src/main/resources/assets/caldrukimod/items/so_npple.json"
+          "src/main/java/net/taboulet/caldrukimod/item/SONppleItem.java"
         ]
       },
       "path": "~/WeirdAhhCryingFace"
@@ -1162,9 +1121,7 @@
       "registry_name": "so_nrange",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/items/so_nrange.json",
           "src/main/java/net/taboulet/caldrukimod/item/SONrangeItem.java",
-          "src/main/resources/assets/caldrukimod/models/item/so_nrange_gui.json",
           "src/main/resources/assets/caldrukimod/models/item/so_nrange.json"
         ]
       },
@@ -1178,8 +1135,8 @@
       "registry_name": "so_nana_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/so_nana_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/so_nana_recipe.json"
+          "src/main/resources/data/caldrukimod/recipe/so_nana_recipe.json",
+          "src/main/resources/data/caldrukimod/advancement/recipes/so_nana_recipe.json"
         ]
       },
       "path": "~/WeirdAhhCryingFace"
@@ -1206,8 +1163,8 @@
       "registry_name": "so_npple_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/so_npple_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/so_npple_recipe.json"
+          "src/main/resources/data/caldrukimod/recipe/so_npple_recipe.json",
+          "src/main/resources/data/caldrukimod/advancement/recipes/so_npple_recipe.json"
         ]
       },
       "path": "~/WeirdAhhCryingFace"
@@ -1260,10 +1217,8 @@
       "registry_name": "caldrukium",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiumItem.java",
-          "src/main/resources/assets/caldrukimod/items/caldrukium.json",
-          "src/main/resources/assets/caldrukimod/models/item/caldrukium_gui.json",
-          "src/main/resources/assets/caldrukimod/models/item/caldrukium.json"
+          "src/main/resources/assets/caldrukimod/models/item/caldrukium.json",
+          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiumItem.java"
         ]
       }
     },
@@ -1275,10 +1230,9 @@
       "registry_name": "caldruki_boss",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/item/caldruki_boss_spawn_egg.json",
           "src/main/java/net/taboulet/caldrukimod/entity/CaldrukiBossEntity.java",
-          "src/main/java/net/taboulet/caldrukimod/client/renderer/CaldrukiBossRenderer.java",
-          "src/main/resources/assets/caldrukimod/items/caldruki_boss_spawn_egg.json"
+          "src/main/resources/assets/caldrukimod/models/item/caldruki_boss_spawn_egg.json",
+          "src/main/java/net/taboulet/caldrukimod/client/renderer/CaldrukiBossRenderer.java"
         ]
       }
     },
@@ -1290,8 +1244,8 @@
       "registry_name": "caldrukium_helmet_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukium_helmet_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/caldrukium_helmet_recipe.json"
+          "src/main/resources/data/caldrukimod/recipe/caldrukium_helmet_recipe.json",
+          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukium_helmet_recipe.json"
         ]
       }
     },
@@ -1303,8 +1257,8 @@
       "registry_name": "caldrukium_chestplate_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/recipe/caldrukium_chestplate_recipe.json",
-          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukium_chestplate_recipe.json"
+          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukium_chestplate_recipe.json",
+          "src/main/resources/data/caldrukimod/recipe/caldrukium_chestplate_recipe.json"
         ]
       }
     },
@@ -1316,8 +1270,8 @@
       "registry_name": "caldrukium_leggings_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/recipe/caldrukium_leggings_recipe.json",
-          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukium_leggings_recipe.json"
+          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukium_leggings_recipe.json",
+          "src/main/resources/data/caldrukimod/recipe/caldrukium_leggings_recipe.json"
         ]
       }
     },
@@ -1329,8 +1283,8 @@
       "registry_name": "caldrukium_boots_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukium_boots_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/caldrukium_boots_recipe.json"
+          "src/main/resources/data/caldrukimod/recipe/caldrukium_boots_recipe.json",
+          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukium_boots_recipe.json"
         ]
       }
     },
@@ -1367,7 +1321,6 @@
       "registry_name": "caldruki_summoner_block",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/items/caldruki_summoner_block.json",
           "src/main/resources/assets/caldrukimod/models/item/caldruki_summoner_block.json",
           "src/main/resources/data/caldrukimod/loot_table/blocks/caldruki_summoner_block.json",
           "src/main/java/net/taboulet/caldrukimod/block/CaldrukiSummonerBlockBlock.java",
@@ -1428,9 +1381,9 @@
       "registry_name": "crine_biome",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/worldgen/feature/crine_biome_tree.json",
-          "src/main/resources/data/caldrukimod/worldgen/biome/crine_biome.json",
-          "src/main/resources/data/caldrukimod/worldgen/placed_feature/crine_biome_tree.json"
+          "src/main/resources/data/caldrukimod/worldgen/configured_feature/crine_biome_tree.json",
+          "src/main/resources/data/caldrukimod/worldgen/placed_feature/crine_biome_tree.json",
+          "src/main/resources/data/caldrukimod/worldgen/biome/crine_biome.json"
         ]
       }
     },
@@ -1442,10 +1395,8 @@
       "registry_name": "the_freakler",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/item/the_freakler.json",
-          "src/main/resources/assets/caldrukimod/items/the_freakler.json",
           "src/main/java/net/taboulet/caldrukimod/item/TheFreaklerItem.java",
-          "src/main/resources/assets/caldrukimod/models/item/the_freakler_gui.json"
+          "src/main/resources/assets/caldrukimod/models/item/the_freakler.json"
         ]
       }
     },
@@ -1488,10 +1439,8 @@
       "registry_name": "caldrukisko_item",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/item/caldrukisko_item_gui.json",
           "src/main/resources/assets/caldrukimod/models/item/caldrukisko_item.json",
-          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiskoItemItem.java",
-          "src/main/resources/assets/caldrukimod/items/caldrukisko_item.json"
+          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiskoItemItem.java"
         ]
       }
     },
@@ -1503,8 +1452,8 @@
       "registry_name": "caldrukisko_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukisko_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/caldrukisko_recipe.json"
+          "src/main/resources/data/caldrukimod/recipe/caldrukisko_recipe.json",
+          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukisko_recipe.json"
         ]
       }
     },
@@ -1602,10 +1551,8 @@
       "registry_name": "map_druki",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/item/map_druki_gui.json",
-          "src/main/resources/assets/caldrukimod/models/item/map_druki.json",
           "src/main/java/net/taboulet/caldrukimod/item/MapDrukiItem.java",
-          "src/main/resources/assets/caldrukimod/items/map_druki.json"
+          "src/main/resources/assets/caldrukimod/models/item/map_druki.json"
         ]
       }
     },
@@ -1661,10 +1608,9 @@
       "registry_name": "capt",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/items/capt_spawn_egg.json",
+          "src/main/resources/assets/caldrukimod/models/item/capt_spawn_egg.json",
           "src/main/java/net/taboulet/caldrukimod/entity/CaptEntity.java",
-          "src/main/java/net/taboulet/caldrukimod/client/renderer/CaptRenderer.java",
-          "src/main/resources/assets/caldrukimod/models/item/capt_spawn_egg.json"
+          "src/main/java/net/taboulet/caldrukimod/client/renderer/CaptRenderer.java"
         ]
       }
     },
@@ -1678,7 +1624,6 @@
         "files": [
           "src/main/resources/assets/caldrukimod/models/item/the_yap_druki.json",
           "src/main/java/net/taboulet/caldrukimod/item/inventory/TheYapDrukiInventoryCapability.java",
-          "src/main/resources/assets/caldrukimod/items/the_yap_druki.json",
           "src/main/java/net/taboulet/caldrukimod/item/TheYapDrukiItem.java"
         ]
       },
@@ -1693,8 +1638,8 @@
       "metadata": {
         "files": [
           "src/main/java/net/taboulet/caldrukimod/world/inventory/YapDrukiPage1Menu.java",
-          "src/main/java/net/taboulet/caldrukimod/network/YapDrukiPage1ButtonMessage.java",
-          "src/main/java/net/taboulet/caldrukimod/client/gui/YapDrukiPage1Screen.java"
+          "src/main/java/net/taboulet/caldrukimod/client/gui/YapDrukiPage1Screen.java",
+          "src/main/java/net/taboulet/caldrukimod/network/YapDrukiPage1ButtonMessage.java"
         ]
       },
       "path": "~/YapDruki"
@@ -1707,8 +1652,8 @@
       "registry_name": "yap_druki_craft",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/recipe/yap_druki_craft.json",
-          "src/main/resources/data/caldrukimod/advancement/recipes/yap_druki_craft.json"
+          "src/main/resources/data/caldrukimod/advancement/recipes/yap_druki_craft.json",
+          "src/main/resources/data/caldrukimod/recipe/yap_druki_craft.json"
         ]
       },
       "path": "~/YapDruki"
@@ -1721,15 +1666,14 @@
       "registry_name": "jonklanchor",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/item/inventory/JonklanchorInventoryCapability.java",
           "src/main/java/net/taboulet/caldrukimod/item/JonklanchorItem.java",
+          "src/main/resources/assets/caldrukimod/models/item/jonklanchor_2.json",
           "src/main/resources/assets/caldrukimod/models/item/jonklanchor_0.json",
-          "src/main/resources/assets/caldrukimod/models/item/jonklanchor_3.json",
-          "src/main/resources/assets/caldrukimod/items/jonklanchor.json",
+          "src/main/resources/assets/caldrukimod/models/item/jonklanchor_4.json",
           "src/main/resources/assets/caldrukimod/models/item/jonklanchor.json",
           "src/main/resources/assets/caldrukimod/models/item/jonklanchor_1.json",
-          "src/main/resources/assets/caldrukimod/models/item/jonklanchor_2.json",
-          "src/main/resources/assets/caldrukimod/models/item/jonklanchor_4.json"
+          "src/main/resources/assets/caldrukimod/models/item/jonklanchor_3.json",
+          "src/main/java/net/taboulet/caldrukimod/item/inventory/JonklanchorInventoryCapability.java"
         ]
       },
       "path": "~/JonklAnchor"
@@ -1809,9 +1753,9 @@
       "registry_name": "jonklanchortest",
       "metadata": {
         "files": [
+          "src/main/java/net/taboulet/caldrukimod/network/JonklanchortestButtonMessage.java",
           "src/main/java/net/taboulet/caldrukimod/client/gui/JonklanchortestScreen.java",
-          "src/main/java/net/taboulet/caldrukimod/world/inventory/JonklanchortestMenu.java",
-          "src/main/java/net/taboulet/caldrukimod/network/JonklanchortestButtonMessage.java"
+          "src/main/java/net/taboulet/caldrukimod/world/inventory/JonklanchortestMenu.java"
         ]
       },
       "path": "~/JonklAnchor"
@@ -1855,8 +1799,8 @@
       "registry_name": "jonklanchor_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/recipe/jonklanchor_recipe.json",
-          "src/main/resources/data/caldrukimod/advancement/recipes/jonklanchor_recipe.json"
+          "src/main/resources/data/caldrukimod/advancement/recipes/jonklanchor_recipe.json",
+          "src/main/resources/data/caldrukimod/recipe/jonklanchor_recipe.json"
         ]
       },
       "path": "~/JonklAnchor"
@@ -1869,18 +1813,17 @@
       "registry_name": "jonkl_anchor_portal",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/loot_table/blocks/jonkl_anchor_portal.json",
-          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_2.json",
-          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_4.json",
-          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal.json",
-          "src/main/resources/assets/caldrukimod/items/jonkl_anchor_portal.json",
-          "src/main/java/net/taboulet/caldrukimod/block/JonklAnchorPortalBlock.java",
-          "src/main/resources/assets/caldrukimod/models/item/jonkl_anchor_portal.json",
-          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_1.json",
           "src/main/java/net/taboulet/caldrukimod/block/entity/JonklAnchorPortalBlockEntity.java",
+          "src/main/java/net/taboulet/caldrukimod/block/JonklAnchorPortalBlock.java",
           "src/main/resources/assets/caldrukimod/blockstates/jonkl_anchor_portal.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_2.json",
+          "src/main/resources/data/caldrukimod/loot_table/blocks/jonkl_anchor_portal.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_1.json",
           "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_0.json",
-          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_3.json"
+          "src/main/resources/assets/caldrukimod/models/item/jonkl_anchor_portal.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_3.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_4.json"
         ]
       },
       "path": "~/JonklAnchor"
@@ -1979,8 +1922,8 @@
       "registry_name": "jonkl_anchor_portal_recipe",
       "metadata": {
         "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/jonkl_anchor_portal_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/jonkl_anchor_portal_recipe.json"
+          "src/main/resources/data/caldrukimod/recipe/jonkl_anchor_portal_recipe.json",
+          "src/main/resources/data/caldrukimod/advancement/recipes/jonkl_anchor_portal_recipe.json"
         ]
       },
       "path": "~/JonklAnchor"
@@ -2227,10 +2170,8 @@
       "registry_name": "w_crine",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/item/w_crine_gui.json",
-          "src/main/resources/assets/caldrukimod/models/item/w_crine.json",
           "src/main/java/net/taboulet/caldrukimod/item/WCrineItem.java",
-          "src/main/resources/assets/caldrukimod/items/w_crine.json"
+          "src/main/resources/assets/caldrukimod/models/item/w_crine.json"
         ]
       },
       "path": "~/WeirdAhhCryingFace"
@@ -2322,10 +2263,9 @@
       "registry_name": "light_druki",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/block/LightDrukiBlock.java",
-          "src/main/resources/assets/caldrukimod/models/item/light_druki.json",
-          "src/main/resources/assets/caldrukimod/items/light_druki.json",
           "src/main/resources/assets/caldrukimod/models/block/light_druki.json",
+          "src/main/resources/assets/caldrukimod/models/item/light_druki.json",
+          "src/main/java/net/taboulet/caldrukimod/block/LightDrukiBlock.java",
           "src/main/resources/assets/caldrukimod/blockstates/light_druki.json",
           "src/main/resources/data/caldrukimod/loot_table/blocks/light_druki.json"
         ]
@@ -2433,9 +2373,9 @@
       "registry_name": "yap_druki_page_2",
       "metadata": {
         "files": [
+          "src/main/java/net/taboulet/caldrukimod/client/gui/YapDrukiPage2Screen.java",
           "src/main/java/net/taboulet/caldrukimod/network/YapDrukiPage2ButtonMessage.java",
-          "src/main/java/net/taboulet/caldrukimod/world/inventory/YapDrukiPage2Menu.java",
-          "src/main/java/net/taboulet/caldrukimod/client/gui/YapDrukiPage2Screen.java"
+          "src/main/java/net/taboulet/caldrukimod/world/inventory/YapDrukiPage2Menu.java"
         ]
       },
       "path": "~/YapDruki"
@@ -2518,9 +2458,8 @@
       "registry_name": "hi_creature",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/client/renderer/HiCreatureRenderer.java",
-          "src/main/resources/assets/caldrukimod/items/hi_creature_spawn_egg.json",
           "src/main/java/net/taboulet/caldrukimod/entity/HiCreatureEntity.java",
+          "src/main/java/net/taboulet/caldrukimod/client/renderer/HiCreatureRenderer.java",
           "src/main/resources/assets/caldrukimod/models/item/hi_creature_spawn_egg.json"
         ]
       }
@@ -2763,9 +2702,8 @@
       "registry_name": "hi_fragment",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/item/hi_fragment.json",
-          "src/main/resources/assets/caldrukimod/items/hi_fragment.json",
-          "src/main/java/net/taboulet/caldrukimod/item/HiFragmentItem.java"
+          "src/main/java/net/taboulet/caldrukimod/item/HiFragmentItem.java",
+          "src/main/resources/assets/caldrukimod/models/item/hi_fragment.json"
         ]
       }
     },
@@ -2777,9 +2715,8 @@
       "registry_name": "furry_shard",
       "metadata": {
         "files": [
-          "src/main/java/net/taboulet/caldrukimod/item/FurryShardItem.java",
-          "src/main/resources/assets/caldrukimod/items/furry_shard.json",
-          "src/main/resources/assets/caldrukimod/models/item/furry_shard.json"
+          "src/main/resources/assets/caldrukimod/models/item/furry_shard.json",
+          "src/main/java/net/taboulet/caldrukimod/item/FurryShardItem.java"
         ]
       }
     },
@@ -2791,12 +2728,11 @@
       "registry_name": "putmeinthescreenshot_block",
       "metadata": {
         "files": [
-          "src/main/resources/assets/caldrukimod/models/block/putmeinthescreenshot_block.json",
+          "src/main/resources/assets/caldrukimod/blockstates/putmeinthescreenshot_block.json",
           "src/main/resources/assets/caldrukimod/models/item/putmeinthescreenshot_block.json",
           "src/main/resources/data/caldrukimod/loot_table/blocks/putmeinthescreenshot_block.json",
-          "src/main/resources/assets/caldrukimod/items/putmeinthescreenshot_block.json",
           "src/main/java/net/taboulet/caldrukimod/block/PutmeinthescreenshotBlockBlock.java",
-          "src/main/resources/assets/caldrukimod/blockstates/putmeinthescreenshot_block.json"
+          "src/main/resources/assets/caldrukimod/models/block/putmeinthescreenshot_block.json"
         ]
       }
     }
@@ -3043,13 +2979,9 @@
     }
   ],
   "tag_elements": {
-    "ITEMS:caldrukimod:caldrukium_armor_repair_items": [
-      "~CaldrukiumArmor@CUSTOM:Caldrukium"
-    ],
+    "ITEMS:caldrukimod:caldrukium_armor_repair_items": [],
     "ITEMS:caldrukimod:the_jonkler_repair_items": [],
-    "ITEMS:caldrukimod:the_freakler_repair_items": [
-      "~TheFreakler@CUSTOM:Caldrukium"
-    ],
+    "ITEMS:caldrukimod:the_freakler_repair_items": [],
     "ITEMS:minecraft:head_armor": [
       "~CaldrukiumArmor@CUSTOM:CaldrukiumArmor.helmet"
     ],
@@ -3062,18 +2994,11 @@
     "ITEMS:minecraft:foot_armor": [
       "~CaldrukiumArmor@CUSTOM:CaldrukiumArmor.boots"
     ],
-    "BLOCKS:minecraft:blocks_motion_no_leaves": [
-      "~PutmeinthescreenshotBlock@CUSTOM:PutmeinthescreenshotBlock",
-      "~LightDruki@CUSTOM:LightDruki",
-      "~CaldrukiSummonerBlock@CUSTOM:CaldrukiSummonerBlock",
-      "~GalaxyNoteSummonerBlock@CUSTOM:GalaxyNoteSummonerBlock",
-      "~FurrySummonerBlock@CUSTOM:FurrySummonerBlock",
-      "~SoundBoard@CUSTOM:SoundBoard",
-      "~EnriqueOre@CUSTOM:EnriqueOre",
-      "~StoneDruki@CUSTOM:StoneDruki",
-      "~AdrianOre@CUSTOM:AdrianOre",
-      "~DirtDruki@CUSTOM:DirtDruki",
-      "~Jonklerium@CUSTOM:Jonklerium"
+    "BLOCKS:minecraft:overworld_carver_replaceables": [
+      "~Caldrukia@CUSTOM:Jonklerium",
+      "~Caldrukia@Blocks.WOOL#6",
+      "~Caldrukia@CUSTOM:DirtDruki",
+      "~Caldrukia@CUSTOM:StoneDruki"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~SoundBoard@CUSTOM:SoundBoard",
@@ -3103,9 +3028,6 @@
     ],
     "ITEMS:minecraft:swords": [
       "~TheFreakler@CUSTOM:TheFreakler"
-    ],
-    "BLOCKS:minecraft:washed_away_by_fluids": [
-      "~JonklAnchorPortal@CUSTOM:JonklAnchorPortal"
     ]
   },
   "tab_element_order": {
@@ -3168,7 +3090,7 @@
       "item.caldrukimod.caldrukium_armor_leggings": "Caldrukium Leggings",
       "item.caldrukimod.caldrukium_armor_helmet": "Caldrukium Helmet",
       "item.caldrukimod.caldrukium_armor_chestplate": "Caldrukium Chestplate",
-      "item.caldrukimod.jonklerium": "JonklerFromTemu",
+      "item.caldrukimod.jonklerium": "JonklerFromTemu Ore",
       "subtitles.enrique-long": "",
       "item_group.caldrukimod.the_caldruki_mod": "The Caldruki Mod",
       "effect.caldrukimod.hicurse": "Hi Curse",
@@ -3339,37 +3261,32 @@
       "subtitles.nosayinghiinfandrukis": "",
       "item.caldrukimod.hi_fragment": "Hi Fragment",
       "item.caldrukimod.furry_shard": "Furry Shard",
-      "block.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)",
-      "item.caldrukimod.jonkl_anchor_portal": "JonklAnchor Portal",
-      "item.caldrukimod.light_druki": "LightDruki",
-      "item.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)"
+      "block.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block (WIP)"
     }
   },
   "metadata": {
     "files": [
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModMobEffects.java",
-      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModParticleTypes.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModParticles.java",
+      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModParticleTypes.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModPotions.java",
-      "src/main/java/net/taboulet/caldrukimod/client/renderer/item/LegacyOverrideSelectItemModel.java",
       "src/main/java/net/taboulet/caldrukimod/client/CaldrukimodModSkyboxRenderer.java",
-      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModScreens.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModMenus.java",
+      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModScreens.java",
       "src/main/java/net/taboulet/caldrukimod/network/MenuStateUpdateMessage.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModItems.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModBlocks.java",
-      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModEntities.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModEntityRenderers.java",
+      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModEntities.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModBlockEntities.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
-      "src/main/resources/pack.mcmeta",
+      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModTabs.java",
       "src/main/java/net/taboulet/caldrukimod/network/CaldrukimodModVariables.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModModels.java",
+      "src/main/resources/assets/caldrukimod/sounds.json",
+      "src/main/java/net/taboulet/caldrukimod/CaldrukimodMod.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModSounds.java",
-      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModTabs.java",
-      "src/main/java/net/taboulet/caldrukimod/CaldrukimodMod.java",
-      "src/main/resources/assets/caldrukimod/sounds.json"
+      "src/main/resources/pack.mcmeta"
     ]
   },
   "foldersRoot": {
@@ -3412,7 +3329,7 @@
   "workspaceSettings": {
     "modid": "caldrukimod",
     "modName": "TheCaldrukiMod",
-    "version": "1.1.0",
+    "version": "1.1.5",
     "description": "This mod adds random memes and jokes related to the Youtuber Caldruki",
     "author": "Taboulet",
     "websiteURL": "https://modrinth.com/user/Taboulet",

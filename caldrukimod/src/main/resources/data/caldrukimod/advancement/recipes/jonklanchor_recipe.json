@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "caldrukimod:jonklanchor_recipe"
+        "recipe": "caldrukimod:jonklanchor_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
