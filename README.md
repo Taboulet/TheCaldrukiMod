@@ -1,23 +1,23 @@
 <div align="center">
  
-  **The Caldruki Mod is not affiliated with the Content Creator Caldruki**
+  **The Caldruki Add-On is not affiliated with the Content Creator Caldruki**
 
-# The Caldruki Mod 😂🎉
+# The Caldruki Add-On 😂🎉
 <img width="648" height="405" alt="image" src="https://github.com/user-attachments/assets/aded0fe3-842b-415b-94f2-0caa292b102c" />
 
-<br /><picture><img src="https://cdn.simpleicons.org/modrinth" width="14" /></picture>&nbsp;[Modrinth](https://modrinth.com/mod/the-caldruki-mod)  <picture><img src="https://cdn.simpleicons.org/curseforge" width="14" /></picture>&nbsp;[CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-caldruki-meowd)
+ <picture><img src="https://cdn.simpleicons.org/curseforge" width="14" /></picture>&nbsp;[CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/the-caldruki-add-nyon)
 
 <div align="left">
 
 
-The Caldruki Mod is a Minecraft mod based on the "shitpost content" that Caldruki makes
+The Caldruki Add-On is a Minecraft Add-On based on the "shitpost content" that Caldruki makes
 
-The Mod includes a new Block allowing you to access a new dimension that come with :
+The Add-On includes a new Block allowing you to access a new "dimension" that come with :
 - Special mobs
 - Special items 
 - Funny sound effect
 
-This mod has only been possible thanks to Mcreator (Scratch-like tool for Minecraft Mods)
+This Add-On has only been possible thanks to Mcreator (Scratch-like tool for Minecraft Mods)
 ## Branches
 Heres all the current version-related branches this mod has :
 <br /><picture><img src="https://github.com/Taboulet/TheCaldrukiMod/blob/main/caldrukimod/src/main/resources/assets/caldrukimod/textures/block/stonedruki.png?raw=true" width="17" /></picture> [main](https://github.com/Taboulet/TheCaldrukiMod/tree/main) (1.21.1)
@@ -30,12 +30,12 @@ Heres all the current version-related branches this mod has :
 
 You will need [MCreator](https://mcreator.net/download) (The current build needs [MCreator 2026.3](https://mcreator.net/download/2026-3))
 
-- Download the version of the Caldruki Mod of your choice in the [Release tab](https://github.com/Taboulet/TheCaldrukiMod/releases/new) or clone the latest commit with :
+- Download the version of the Caldruki Add-On of your choice in the [Release tab](https://github.com/Taboulet/TheCaldrukiMod/releases/new) or clone the latest commit with :
 ```bash
-git clone -b main https://github.com/Taboulet/TheCaldrukiMod
+git clone -b bedrock/addon https://github.com/Taboulet/TheCaldrukiMod
 ```
 
-- Open the file named [Build.pdf](https://github.com/Taboulet/TheCaldrukiMod/blob/main/Build.pdf) and follow the instructions
+- Open the file named [Build.pdf](https://github.com/Taboulet/TheCaldrukiMod/blob/bedrock/addon/Build.pdf) and follow the instructions
 
 
 ## License
@@ -58,8 +58,6 @@ I would like to Credit :
 Special thx to :
 - Evi (Custom mob)
 - capt7361zx (Custom mob)
-- Caldrukisko (Custom item)
-
 
 
 
