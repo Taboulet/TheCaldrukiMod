@@ -38,8 +38,12 @@ permissions:
 
 jobs:
   build:
-    name: Build selected Caldruki branches
+    name: Prepare and build selected branches
     runs-on: ubuntu-latest
+
+    # All branches share the same Gradle dependency and distribution cache.
+    env:
+      GRADLE_USER_HOME: ${{ runner.temp }}/gradle-cache
 
     steps:
       - name: Checkout repository
@@ -55,17 +59,52 @@ jobs:
             21
             25
 
-      - name: Prepare output
+      - name: Prepare output and dependency resolver
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/caldruki-output"
+          mkdir -p "$GRADLE_USER_HOME"
+
+          OUTPUT="$RUNNER_TEMP/caldruki-output"
+          REPORT="$OUTPUT/Build-Report.txt"
+
+          # Create this marker now so that failures in earlier steps
+          # (including Java setup) cannot accidentally produce a success.
+          touch "$RUNNER_TEMP/caldruki-build-failed"
+
           {
             echo "Caldruki Mod Build Report"
             echo "Date: $(date -u)"
             echo ""
-          } > "$RUNNER_TEMP/caldruki-output/Build-Report.txt"
+            echo "Dependency preparation and build are performed separately."
+            echo ""
+          } > "$REPORT"
 
-      - name: Build selected branches
+          # Temporary Gradle init script:
+          # resolve every resolvable configuration in the workspace.
+          cat > "$RUNNER_TEMP/resolve-all.init.gradle" <<'GRADLE'
+          gradle.projectsEvaluated {
+              def root = gradle.rootProject
+
+              root.tasks.register("resolveAllDependenciesForCI") {
+                  group = "verification"
+                  description = "Resolves all resolvable project dependencies for CI."
+
+                  doLast {
+                      gradle.rootProject.allprojects.each { project ->
+                          project.configurations
+                              .findAll { it.canBeResolved }
+                              .each { configuration ->
+                                  println("Resolving ${project.path}:${configuration.name}")
+                                  configuration.resolve()
+                              }
+                      }
+                  }
+              }
+          }
+          GRADLE
+
+      - name: Prepare dependencies and build selected branches
         shell: bash
         env:
           BUILD_MAIN: ${{ inputs.main }}
@@ -73,44 +112,260 @@ jobs:
           BUILD_NEO_2612: ${{ inputs.neoforge_26_1_2 }}
           BUILD_FABRIC: ${{ inputs.fabric_26_3 }}
           BUILD_BEDROCK: ${{ inputs.bedrock_addon }}
+
         run: |
           set +e
 
           OUTPUT="$RUNNER_TEMP/caldruki-output"
+          REPORT="$OUTPUT/Build-Report.txt"
+          RESOLVE_INIT="$RUNNER_TEMP/resolve-all.init.gradle"
+
           FAILED=0
           SELECTED=0
 
-          REPORT="$OUTPUT/Build-Report.txt"
+          # The marker is created before setup-java. This step has now
+          # started, so the final result will be decided here.
+          rm -f "$RUNNER_TEMP/caldruki-build-failed"
 
-          build_branch() {
-            BRANCH="$1"
-            PROJECT="$2"
-            JAVA_VERSION="$3"
-            TYPE="$4"
+          declare -a BRANCHES=()
+          declare -a PROJECTS=()
+          declare -a JAVAS=()
+          declare -a TYPES=()
 
-            SELECTED=$((SELECTED + 1))
+          declare -A PREP_FAILED=()
 
+          if [ "$BUILD_MAIN" = "true" ]; then
+            BRANCHES+=("main")
+            PROJECTS+=("caldrukimod")
+            JAVAS+=("21")
+            TYPES+=("java")
+          fi
+
+          if [ "$BUILD_NEO_263" = "true" ]; then
+            BRANCHES+=("neoforge/26.3")
+            PROJECTS+=("caldrukimod")
+            JAVAS+=("25")
+            TYPES+=("java")
+          fi
+
+          if [ "$BUILD_NEO_2612" = "true" ]; then
+            BRANCHES+=("neoforge/26.1.2")
+            PROJECTS+=("caldrukimod")
+            JAVAS+=("25")
+            TYPES+=("java")
+          fi
+
+          if [ "$BUILD_FABRIC" = "true" ]; then
+            BRANCHES+=("fabric/26.3")
+            PROJECTS+=("caldrukimod")
+            JAVAS+=("25")
+            TYPES+=("java")
+          fi
+
+          if [ "$BUILD_BEDROCK" = "true" ]; then
+            BRANCHES+=("bedrock/addon")
+            PROJECTS+=("CaldrukiAddon")
+            JAVAS+=("25")
+            TYPES+=("bedrock")
+          fi
+
+          SELECTED=${#BRANCHES[@]}
+
+          if [ "$SELECTED" -eq 0 ]; then
+            echo "No branches were selected." >> "$REPORT"
+            echo "OVERALL RESULT: FAILED" >> "$REPORT"
+            touch "$RUNNER_TEMP/caldruki-build-failed"
+            exit 0
+          fi
+
+          # ------------------------------------------
+          # Shared helper functions
+          # ------------------------------------------
+
+          checkout_branch() {
+            local branch="$1"
+
+            echo ""
+            echo "================================"
+            echo "Checking out $branch"
+            echo "================================"
+
+            if ! git fetch origin "$branch"; then
+              echo "Could not fetch $branch"
+              return 1
+            fi
+
+            if ! git checkout --force --detach FETCH_HEAD; then
+              echo "Could not checkout $branch"
+              return 1
+            fi
+
+            # Clean branch-generated files. Gradle's shared cache
+            # is outside the repository and will not be deleted.
+            git clean -fdx
+
+            return 0
+          }
+
+          select_java() {
+            local version="$1"
+
+            if [ "$version" = "21" ]; then
+              export JAVA_HOME="$JAVA_HOME_21_X64"
+            else
+              export JAVA_HOME="$JAVA_HOME_25_X64"
+            fi
+
+            export PATH="$JAVA_HOME/bin:$PATH"
+
+            echo "Using Java $version"
+            java -version
+          }
+
+          fix_wrapper() {
+            local project="$1"
+
+            if [ ! -f "$project/gradlew" ]; then
+              echo "Gradle wrapper missing: $project/gradlew"
+              return 1
+            fi
+
+            # Fix Windows CRLF line endings for Linux.
+            sed -i 's/\r$//' "$project/gradlew"
+            chmod +x "$project/gradlew"
+
+            return 0
+          }
+
+          # Run a Gradle command with retries for temporary
+          # repository failures such as HTTP 429.
+          run_gradle_retry() {
+            local project="$1"
+            shift
+
+            local attempt=1
+            local max_attempts=3
+
+            while [ "$attempt" -le "$max_attempts" ]; do
+              echo ""
+              echo "Gradle attempt $attempt of $max_attempts"
+
+              if (
+                cd "$project" &&
+                ./gradlew --no-daemon "$@"
+              ); then
+                return 0
+              fi
+
+              if [ "$attempt" -lt "$max_attempts" ]; then
+                local delay=$((attempt * 30))
+                echo "Gradle failed. Retrying in ${delay}s..."
+                sleep "$delay"
+              fi
+
+              attempt=$((attempt + 1))
+            done
+
+            return 1
+          }
+
+          # ------------------------------------------
+          # PHASE 1: PREPARE DEPENDENCIES
+          # ------------------------------------------
+
+          echo ""
+          echo "########################################"
+          echo "PHASE 1: PREPARING DEPENDENCIES"
+          echo "########################################"
+
+          {
+            echo "PHASE 1: DEPENDENCY PREPARATION"
+            echo ""
+          } >> "$REPORT"
+
+          for i in "${!BRANCHES[@]}"; do
+            BRANCH="${BRANCHES[$i]}"
+            PROJECT="${PROJECTS[$i]}"
+            JAVA_VERSION="${JAVAS[$i]}"
+
+            echo ""
+            echo "Preparing $BRANCH"
+
+            if ! checkout_branch "$BRANCH"; then
+              echo "PREPARATION WARNING: Could not checkout $BRANCH" | tee -a "$REPORT"
+              PREP_FAILED["$BRANCH"]=1
+              continue
+            fi
+
+            if [ ! -d "$PROJECT" ]; then
+              echo "PREPARATION WARNING: Project folder missing: $PROJECT" | tee -a "$REPORT"
+              PREP_FAILED["$BRANCH"]=1
+              continue
+            fi
+
+            select_java "$JAVA_VERSION"
+
+            if ! fix_wrapper "$PROJECT"; then
+              echo "PREPARATION WARNING: Could not prepare Gradle wrapper for $BRANCH" | tee -a "$REPORT"
+              PREP_FAILED["$BRANCH"]=1
+              continue
+            fi
+
+            echo "Resolving dependencies for $BRANCH..."
+
+            # Resolve buildscript/plugin dependencies and all
+            # resolvable project configurations.
+            if run_gradle_retry "$PROJECT" \
+              --no-configuration-cache \
+              -I "$RESOLVE_INIT" \
+              resolveAllDependenciesForCI; then
+
+              echo "Dependency preparation: SUCCESS - $BRANCH" | tee -a "$REPORT"
+            else
+              # Still attempt the actual build later. A custom or
+              # optional configuration may fail during pre-resolution.
+              echo "Dependency preparation: WARNING - $BRANCH (actual build will still be attempted)" | tee -a "$REPORT"
+            fi
+          done
+
+          # ------------------------------------------
+          # PHASE 2: BUILD SELECTED BRANCHES
+          # ------------------------------------------
+
+          echo ""
+          echo "########################################"
+          echo "PHASE 2: BUILDING SELECTED BRANCHES"
+          echo "########################################"
+
+          {
+            echo ""
+            echo "PHASE 2: BUILDS"
+            echo ""
+          } >> "$REPORT"
+
+          for i in "${!BRANCHES[@]}"; do
+            BRANCH="${BRANCHES[$i]}"
+            PROJECT="${PROJECTS[$i]}"
+            JAVA_VERSION="${JAVAS[$i]}"
+            TYPE="${TYPES[$i]}"
+
+            echo ""
             echo "================================"
             echo "Building $BRANCH"
             echo "================================"
 
-            echo "Branch: $BRANCH" >> "$REPORT"
+            {
+              echo "Branch: $BRANCH"
+              echo "Project: $PROJECT"
+              echo "Java: $JAVA_VERSION"
+            } >> "$REPORT"
 
-            if ! git fetch origin "$BRANCH"; then
-              echo "Status: FAILED - Could not fetch branch" >> "$REPORT"
-              echo "" >> "$REPORT"
-              FAILED=1
-              return
-            fi
-
-            if ! git checkout --force --detach FETCH_HEAD; then
+            if ! checkout_branch "$BRANCH"; then
               echo "Status: FAILED - Could not checkout branch" >> "$REPORT"
               echo "" >> "$REPORT"
               FAILED=1
-              return
+              continue
             fi
-
-            git clean -fdx
 
             COMMIT=$(git rev-parse --short HEAD)
             echo "Commit: $COMMIT" >> "$REPORT"
@@ -119,10 +374,10 @@ jobs:
               echo "Status: FAILED - Project folder missing: $PROJECT" >> "$REPORT"
               echo "" >> "$REPORT"
               FAILED=1
-              return
+              continue
             fi
 
-            # Find the MCreator workspace file.
+            # Find the workspace metadata.
             MCREATOR_FILE=$(find "$PROJECT" -maxdepth 1 -type f \
               -name "*.mcreator" -print -quit)
 
@@ -130,11 +385,13 @@ jobs:
               echo "Status: FAILED - MCreator workspace file missing" >> "$REPORT"
               echo "" >> "$REPORT"
               FAILED=1
-              return
+              continue
             fi
 
-            # Read mod ID, version and generator from the workspace.
-            if ! python3 - "$MCREATOR_FILE" "$TYPE" > "$OUTPUT/workspace-info.txt" <<'PY'
+            # Read the workspace's actual version and generator.
+            INFO_FILE="$RUNNER_TEMP/workspace-info.txt"
+
+            if ! python3 - "$MCREATOR_FILE" "$TYPE" > "$INFO_FILE" <<'PY'
           import json
           import sys
 
@@ -153,10 +410,7 @@ jobs:
           if not version or not generator:
               raise SystemExit("Missing workspace version or generator")
 
-          if kind == "bedrock":
-              name = "thecaldrukiaddon"
-          else:
-              name = modid or "caldrukimod"
+          name = "thecaldrukiaddon" if kind == "bedrock" else (modid or "caldrukimod")
 
           for value in (name, version, generator):
               if not isinstance(value, str) or not value:
@@ -172,28 +426,28 @@ jobs:
               echo "Status: FAILED - Could not read workspace metadata" >> "$REPORT"
               echo "" >> "$REPORT"
               FAILED=1
-              return
+              continue
             fi
 
-            mapfile -t INFO < "$OUTPUT/workspace-info.txt"
+            mapfile -t INFO < "$INFO_FILE"
+            rm -f "$INFO_FILE"
 
             MOD_NAME="${INFO[0]}"
             VERSION="${INFO[1]}"
             GENERATOR="${INFO[2]}"
 
-            rm -f "$OUTPUT/workspace-info.txt"
+            {
+              echo "Workspace: $MCREATOR_FILE"
+              echo "Mod ID/name: $MOD_NAME"
+              echo "Version: $VERSION"
+              echo "Generator: $GENERATOR"
+            } >> "$REPORT"
 
-            echo "Workspace: $MCREATOR_FILE" >> "$REPORT"
-            echo "Mod ID/name: $MOD_NAME" >> "$REPORT"
-            echo "Version: $VERSION" >> "$REPORT"
-            echo "Generator: $GENERATOR" >> "$REPORT"
-            echo "Java: $JAVA_VERSION" >> "$REPORT"
-
-            if [ ! -f "$PROJECT/gradlew" ]; then
-              echo "Status: FAILED - Gradle wrapper missing" >> "$REPORT"
+            if ! fix_wrapper "$PROJECT"; then
+              echo "Status: FAILED - Could not prepare Gradle wrapper" >> "$REPORT"
               echo "" >> "$REPORT"
               FAILED=1
-              return
+              continue
             fi
 
             if [ ! -f "$PROJECT/build.gradle" ] && \
@@ -201,61 +455,63 @@ jobs:
               echo "Status: FAILED - Gradle build script missing" >> "$REPORT"
               echo "" >> "$REPORT"
               FAILED=1
-              return
+              continue
             fi
 
-            if [ "$JAVA_VERSION" = "21" ]; then
-              export JAVA_HOME="$JAVA_HOME_21_X64"
-            else
-              export JAVA_HOME="$JAVA_HOME_25_X64"
-            fi
-
-            export PATH="$JAVA_HOME/bin:$PATH"
-
-            chmod +x "$PROJECT/gradlew"
+            select_java "$JAVA_VERSION"
 
             echo "Running Gradle build..." >> "$REPORT"
 
-            (
-              cd "$PROJECT"
-              ./gradlew --no-daemon build
-            )
-            RESULT=$?
-
-            if [ "$RESULT" -ne 0 ]; then
-              echo "Status: FAILED - Gradle returned $RESULT" >> "$REPORT"
+            if ! run_gradle_retry "$PROJECT" build; then
+              echo "Status: FAILED - Gradle build failed after retries" >> "$REPORT"
               echo "" >> "$REPORT"
               FAILED=1
-              return
+              continue
             fi
 
             COUNT=0
 
-            if [ "$TYPE" = "bedrock" ]; then
+            if [ ! -d "$PROJECT/build" ]; then
+              echo "Status: FAILED - Build output folder missing" >> "$REPORT"
+              echo "" >> "$REPORT"
+              FAILED=1
+              continue
+            fi
 
-              # Collect Bedrock .mcaddon output.
+            if [ "$TYPE" = "bedrock" ]; then
+              # Collect Bedrock add-on.
               while IFS= read -r -d '' FILE; do
-                DEST="$OUTPUT/${MOD_NAME}-${VERSION}-addon-26.5x.mcaddon"
-                cp "$FILE" "$DEST"
                 COUNT=$((COUNT + 1))
+
+                if [ "$COUNT" -eq 1 ]; then
+                  DEST="$OUTPUT/${MOD_NAME}-${VERSION}-addon-26.5x.mcaddon"
+                else
+                  DEST="$OUTPUT/${MOD_NAME}-${VERSION}-addon-26.5x-${COUNT}.mcaddon"
+                fi
+
+                cp "$FILE" "$DEST"
+                echo "Output: $(basename "$DEST")" >> "$REPORT"
+
               done < <(
                 find "$PROJECT/build" -type f -name "*.mcaddon" -print0
               )
 
-              if [ "$COUNT" -eq 0 ]; then
-                echo "Status: FAILED - No .mcaddon file found in build output" >> "$REPORT"
-                echo "" >> "$REPORT"
-                FAILED=1
-                return
-              fi
-
             else
-
-              # Collect Java JAR output.
+              # Collect distributable JARs, excluding development
+              # and source/documentation JARs.
               while IFS= read -r -d '' FILE; do
-                DEST="$OUTPUT/${MOD_NAME}-${VERSION}-${GENERATOR}.jar"
-                cp "$FILE" "$DEST"
                 COUNT=$((COUNT + 1))
+
+                if [ "$COUNT" -eq 1 ]; then
+                  DEST="$OUTPUT/${MOD_NAME}-${VERSION}-${GENERATOR}.jar"
+                else
+                  BASENAME=$(basename "$FILE" .jar)
+                  DEST="$OUTPUT/${MOD_NAME}-${VERSION}-${GENERATOR}-${BASENAME}.jar"
+                fi
+
+                cp "$FILE" "$DEST"
+                echo "Output: $(basename "$DEST")" >> "$REPORT"
+
               done < <(
                 find "$PROJECT/build" -type f -name "*.jar" \
                   ! -name "*-sources.jar" \
@@ -263,65 +519,41 @@ jobs:
                   ! -name "*-dev.jar" \
                   -print0
               )
+            fi
 
-              if [ "$COUNT" -eq 0 ]; then
-                echo "Status: FAILED - No JAR file found in build output" >> "$REPORT"
-                echo "" >> "$REPORT"
-                FAILED=1
-                return
+            if [ "$COUNT" -eq 0 ]; then
+              if [ "$TYPE" = "bedrock" ]; then
+                echo "Status: FAILED - No .mcaddon file found" >> "$REPORT"
+              else
+                echo "Status: FAILED - No distributable JAR found" >> "$REPORT"
               fi
+
+              echo "" >> "$REPORT"
+              FAILED=1
+              continue
             fi
 
             echo "Status: SUCCESS" >> "$REPORT"
             echo "Files produced: $COUNT" >> "$REPORT"
             echo "" >> "$REPORT"
-          }
+          done
 
-          # ==========================================
-          # BUILD SELECTION - ORDERED AS REQUESTED
-          # ==========================================
-
-          # Main (Minecraft 1.21.1)
-          if [ "$BUILD_MAIN" = "true" ]; then
-            build_branch "main" "caldrukimod" "21" "java"
-          fi
-
-          # NeoForge 26.3
-          if [ "$BUILD_NEO_263" = "true" ]; then
-            build_branch "neoforge/26.3" "caldrukimod" "25" "java"
-          fi
-
-          # NeoForge 26.1.2
-          if [ "$BUILD_NEO_2612" = "true" ]; then
-            build_branch "neoforge/26.1.2" "caldrukimod" "25" "java"
-          fi
-
-          # Fabric 26.3 (Experimental)
-          if [ "$BUILD_FABRIC" = "true" ]; then
-            build_branch "fabric/26.3" "caldrukimod" "25" "java"
-          fi
-
-          # Bedrock Add-on
-          if [ "$BUILD_BEDROCK" = "true" ]; then
-            build_branch "bedrock/addon" "CaldrukiAddon" "25" "bedrock"
-          fi
-
-          # ==========================================
+          # ------------------------------------------
           # FINAL RESULT
-          # ==========================================
-
-          if [ "$SELECTED" -eq 0 ]; then
-            echo "Status: FAILED - No branches selected" >> "$REPORT"
-            FAILED=1
-          fi
+          # ------------------------------------------
 
           if [ "$FAILED" -eq 1 ]; then
-            echo "" >> "$REPORT"
-            echo "OVERALL RESULT: FAILED" >> "$REPORT"
-            touch "$OUTPUT/BUILD_FAILED"
+            {
+              echo ""
+              echo "OVERALL RESULT: FAILED"
+            } >> "$REPORT"
+
+            touch "$RUNNER_TEMP/caldruki-build-failed"
           else
-            echo "" >> "$REPORT"
-            echo "OVERALL RESULT: SUCCESS" >> "$REPORT"
+            {
+              echo ""
+              echo "OVERALL RESULT: SUCCESS"
+            } >> "$REPORT"
           fi
 
           cat "$REPORT"
@@ -341,12 +573,12 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Mark workflow as failed if any build failed
+      - name: Mark workflow as failed if any step failed
         if: always()
         shell: bash
         run: |
-          if [ -f "$RUNNER_TEMP/caldruki-output/BUILD_FAILED" ]; then
-            echo "At least one selected build failed."
+          if [ -f "$RUNNER_TEMP/caldruki-build-failed" ]; then
+            echo "At least one selected build failed, or an earlier setup step failed."
             exit 1
           fi
 
