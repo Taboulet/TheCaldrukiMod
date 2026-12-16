@@ -702,6 +702,19 @@
           "src/main/thecaldrukiaddon_behaviourpack/recipes/enrique_recipe.json"
         ]
       }
+    },
+    {
+      "name": "UnbreakableBlockScript",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "unbreakable_block_script",
+      "metadata": {
+        "type": "block",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/unbreakable_block_script.js"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -743,19 +756,6 @@
     }
   ],
   "sound_elements": [
-    {
-      "name": "caldruki-vibe",
-      "files": [
-        "palmtree_panic_p_mix",
-        "creative_exercise_-_mario_paint",
-        "watery_graves_in-game_-_plants_vs._zombies_soundtrack_official",
-        "wii_party_soundtrack_-_main_menu_music",
-        "download_1",
-        "baby_remix_-_atilakw_bebe_rindo"
-      ],
-      "category": "music",
-      "subtitle": ""
-    },
     {
       "name": "adrian-block-breka",
       "files": [
@@ -818,6 +818,17 @@
         "enrique3"
       ],
       "category": "block",
+      "subtitle": ""
+    },
+    {
+      "name": "caldruki-vibe",
+      "files": [
+        "chopin_-_nocturne_op.9_no.2",
+        "fluffing_a_duck",
+        "kevin_macleod_meatball_parade",
+        "sneaky_snitch"
+      ],
+      "category": "music",
       "subtitle": ""
     }
   ],
@@ -903,7 +914,7 @@
   "workspaceSettings": {
     "modid": "thecaldrukiaddon",
     "modName": "The Caldruki AddOn",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Taboulet",
     "websiteURL": "https://modrinth.com/user/Taboulet",
     "license": "WTFPL",

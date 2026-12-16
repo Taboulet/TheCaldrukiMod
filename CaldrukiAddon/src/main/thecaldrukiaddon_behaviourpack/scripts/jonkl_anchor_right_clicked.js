@@ -15,7 +15,6 @@ const JonklAnchorRightClicked = {
 		const equippable = player.getComponent("minecraft:equippable");
 		if (!equippable) return;
 
-		// Find the hand that is actually holding this item
 		let slot = "Mainhand";
 		let held = equippable.getEquipment(slot);
 		if (!held) return;
@@ -26,7 +25,6 @@ const JonklAnchorRightClicked = {
 		if (!held) return;
 		if (held.typeId !== usedItem.typeId) return;
 
-		// Bedrock only allows item NBT (dynamic properties) on non-stackable items
 		const key = "jonkl:anchor";
 		const useNbt = held.maxAmount === 1;
 		let stored;
@@ -41,7 +39,6 @@ const JonklAnchorRightClicked = {
 			stored = held.nameTag;
 		}
 
-		// Save when there is no anchor yet, or when the player is crouching
 		if (stored === undefined || player.isSneaking) {
 			const px = Math.round(player.location.x);
 			const py = Math.round(player.location.y);
@@ -67,7 +64,6 @@ const JonklAnchorRightClicked = {
 			return;
 		}
 
-		// Otherwise teleport back to the stored anchor
 		const parts = String(stored).split(";");
 		if (parts.length !== 3 && parts.length !== 4) return;
 		const ax = Number(parts[0]);

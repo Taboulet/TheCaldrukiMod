@@ -10,7 +10,7 @@
     "sound": "glass"
   },
   "thecaldrukiaddon:jonklerium": {
-    "sound": "gravel"
+    "sound": "stone"
   },
   "thecaldrukiaddon:caldrukia_portal_frame": {
     "sound": "glass"
@@ -22,6 +22,6 @@
     "sound": "glass"
   },
   "thecaldrukiaddon:sound_board": {
-    "sound": "gravel"
+    "sound": "metal"
   }
 }

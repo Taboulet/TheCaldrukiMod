@@ -7,7 +7,6 @@ const JonklAnchorPortalBroken = {
 		const pos = event.block.location;
 		const key = "jonkl:portal:" + event.dimension.id + ":" + Math.floor(pos.x) + ":" + Math.floor(pos.y) + ":" + Math.floor(pos.z);
 
-		// Clear this portal's stored destination when it is broken
 		system.run(() => {
 			try {
 				world.setDynamicProperty(key, undefined);

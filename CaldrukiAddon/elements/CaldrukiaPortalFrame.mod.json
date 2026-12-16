@@ -54,7 +54,8 @@
     "renderMethod": "opaque",
     "tintMethod": "(none)",
     "localScripts": [
-      "MakeCaldrukiaRightClick1"
+      "MakeCaldrukiaRightClick1",
+      "UnbreakableBlockScript"
     ]
   }
 }

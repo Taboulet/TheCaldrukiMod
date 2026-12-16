@@ -14,11 +14,15 @@ const MakeCaldrukiaRightClick1 = {
 					0) { dimension.runCommand("msg @p No return coordinates found, did you tp yourself to Caldrukia with commands?"); } else { if (entity
 						.getDynamicProperty("caldruki_previous_dimension") == 0) { world.getDimension("overworld").runCommand(("tp @p " + (entity.getDynamicProperty(
 							"caldruki_previous_x") + "" + (" " + (entity.getDynamicProperty("caldruki_previous_y") + "" + (" " + (entity.getDynamicProperty(
-							"caldruki_previous_z") + ""))))))); } else { if (entity.getDynamicProperty("caldruki_previous_dimension") == 1) { world.getDimension("nether")
-								.runCommand(("tp @p " + (entity.getDynamicProperty("caldruki_previous_x") + "" + (" " + (entity.getDynamicProperty("caldruki_previous_y") +
-									"" + (" " + (entity.getDynamicProperty("caldruki_previous_z") + ""))))))); } else { world.getDimension("the_end").runCommand(("tp @p " + (
-								entity.getDynamicProperty("caldruki_previous_x") + "" + (" " + (entity.getDynamicProperty("caldruki_previous_y") + "" + (" " + (entity
-									.getDynamicProperty("caldruki_previous_z") + ""))))))); } } } } else {
+							"caldruki_previous_z") + "")))))));
+						dimension.runCommand("stopsound @p"); } else { if (entity.getDynamicProperty("caldruki_previous_dimension") == 1) { world.getDimension(
+								"nether").runCommand(("tp @p " + (entity.getDynamicProperty("caldruki_previous_x") + "" + (" " + (entity.getDynamicProperty(
+								"caldruki_previous_y") + "" + (" " + (entity.getDynamicProperty("caldruki_previous_z") + "")))))));
+							dimension.runCommand("stopsound @p"); } else { world.getDimension("the_end").runCommand(("tp @p " + (entity.getDynamicProperty(
+								"caldruki_previous_x") + "" + (" " + (entity.getDynamicProperty("caldruki_previous_y") + "" + (" " + (entity.getDynamicProperty(
+								"caldruki_previous_z") + "")))))));
+							dimension.runCommand("stopsound @p"); } } } } else {
+				dimension.playSound("thecaldrukiaddon:caldruki-vibe", { x: x, y: y, z: z }, { volume: 1, pitch: 1 });
 				entity.setDynamicProperty("caldruki_previous_x", x);
 				entity.setDynamicProperty("caldruki_previous_y", y);
 				entity.setDynamicProperty("caldruki_previous_z", z);
@@ -26,18 +30,14 @@ const MakeCaldrukiaRightClick1 = {
 					"minecraft:the_end" ? 2 : 0));
 				dimension.runCommand("tp @p 67000 285 67000");
 				world.getDimension("overworld").runCommand("tp @p 67000 285 67000");
-				dimension.playSound("thecaldrukiaddon:caldruki-vibe", { x: x, y: y, z: z }, { volume: 1, pitch: 1 });
 			}
-		} else {
-			entity.setDynamicProperty("caldruki_previous_y", y);
+		} else { entity.setDynamicProperty("caldruki_previous_y", y);
 			entity.setDynamicProperty("caldruki_previous_z", z);
 			entity.setDynamicProperty("caldruki_previous_x", x);
 			entity.setDynamicProperty("caldruki_previous_dimension", Number(entity.dimension.id === "minecraft:nether" ? 1 : entity.dimension.id ===
 				"minecraft:the_end" ? 2 : 0));
 			world.getDimension("overworld").runCommand("tp @p 67000 285 67000");
-			dimension.playSound("thecaldrukiaddon:caldruki-vibe", { x: x, y: y, z: z }, { volume: 1, pitch: 1 });
-			entity.setDynamicProperty("PlayerCaldrukiaCreationProcessTP", true);
-		}
+			entity.setDynamicProperty("PlayerCaldrukiaCreationProcessTP", true); }
 	}
 };
 

@@ -17,7 +17,7 @@
     "customDrop": "",
     "dropAmount": 1,
     "friction": 0.4,
-    "soundOnStep": "GROUND",
+    "soundOnStep": "METAL",
     "hardness": 1.0,
     "resistance": 10.0,
     "lightEmission": 0,

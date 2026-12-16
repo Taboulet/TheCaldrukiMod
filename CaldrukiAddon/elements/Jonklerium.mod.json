@@ -17,7 +17,7 @@
     "customDrop": "",
     "dropAmount": 1,
     "friction": 0.4,
-    "soundOnStep": "GROUND",
+    "soundOnStep": "STONE",
     "hardness": 1.0,
     "resistance": 10.0,
     "lightEmission": 0,
@@ -53,6 +53,8 @@
     "rotationMode": 0,
     "renderMethod": "opaque",
     "tintMethod": "(none)",
-    "localScripts": []
+    "localScripts": [
+      "UnbreakableBlockScript"
+    ]
   }
 }

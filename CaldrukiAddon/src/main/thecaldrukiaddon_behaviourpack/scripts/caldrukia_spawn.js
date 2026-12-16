@@ -7,7 +7,7 @@ const CaldrukiaSpawn = {
 		var CoordinateZ = 0;
 		var MobSelection = 0;
 		const dimension = event.dimension;
-		world.sendMessage("tickd");
+		world.sendMessage("Debug : Mob Spawned in Caldrukia");
 		if (world.getDynamicProperty("IsCaldrukiaCreated")) { if (Math.random() == 1) { CoordinateX = Math.round(Math.random() * 10) * 3 * (-
 				1); } else { CoordinateX = Math.round(Math.random() * 10) * 3; } if (Math.random() == 1) { CoordinateZ = Math.round(Math.random() * 10) * 3 * (-
 					1); } else { CoordinateZ = Math.round(Math.random() * 10) * 3; } MobSelection = Math.ceil(Math.random() * 10); if (MobSelection ==

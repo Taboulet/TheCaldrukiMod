@@ -6,6 +6,9 @@ system.runInterval(() => {
 	var Spawn_CreationZ = 0;
 	var MobTypeCaldrukiaCreation = 0;
 	for (const entity of world.getPlayers()) {
+		const x = entity.location.x;
+		const y = entity.location.y;
+		const z = entity.location.z;
 		const dimension = entity.dimension;
 		if (entity.getDynamicProperty("PlayerCaldrukiaCreationProcessTP")) {
 			if (world.getDynamicProperty("IsCaldrukiaCreated")) { entity.setDynamicProperty("PlayerCaldrukiaCreationProcessTP", false); } else {
@@ -16,8 +19,9 @@ system.runInterval(() => {
 					entity.setDynamicProperty("PlayerCaldrukiaCreationProcessTP", false);
 					dimension.runCommand("title @p title Creating Caldrukia...");
 					dimension.runCommand("title @p subtitle Please wait while we create Caldrukia for you");
-					dimension.runCommand("effect @p blindness 10 67");
-					dimension.runCommand("effect @p slowness 10 67");
+					dimension.runCommand("effect @p blindness 18 67");
+					dimension.runCommand("effect @p slowness 18 67");
+					dimension.runCommand("effect @p slow_falling 18 67");
 					system.runTimeout(() => {
 						dimension.runCommand("fill 67000 280 67000 67035 270 67035 thecaldrukiaddon:dirt_druki");
 						dimension.runCommand("fill 67000 270 67000 67035 247 67035 thecaldrukiaddon:stone_druki");
@@ -29,10 +33,10 @@ system.runInterval(() => {
 									dimension.runCommand("fill 67000 280 67000 67035 270 67035 thecaldrukiaddon:dirt_druki");
 									dimension.runCommand("fill 67000 270 67000 67035 247 67035 thecaldrukiaddon:stone_druki");
 									dimension.runCommand("fill 67000 246 67000 67035 245 67035 bedrock");
-								}, 10);
+								}, 20);
 							}
-						}, 10);
-					}, 10);
+						}, 20);
+					}, 20);
 					system.runTimeout(() => {
 						dimension.runCommand("fill 67000 280 67000 66965 270 66965 thecaldrukiaddon:dirt_druki");
 						dimension.runCommand("fill 67000 270 67000 66965 247 66965 thecaldrukiaddon:stone_druki");
@@ -44,10 +48,10 @@ system.runInterval(() => {
 									dimension.runCommand("fill 67000 280 67000 66965 270 66965 thecaldrukiaddon:dirt_druki");
 									dimension.runCommand("fill 67000 270 67000 66965 247 66965 thecaldrukiaddon:stone_druki");
 									dimension.runCommand("fill 67000 246 67000 66965 245 66965 bedrock");
-								}, 10);
+								}, 20);
 							}
-						}, 10);
-					}, 10);
+						}, 20);
+					}, 20);
 					system.runTimeout(() => {
 						dimension.runCommand("fill 67000 280 67000 67035 270 66965 thecaldrukiaddon:dirt_druki");
 						dimension.runCommand("fill 67000 270 67000 67035 247 66965 thecaldrukiaddon:stone_druki");
@@ -59,10 +63,10 @@ system.runInterval(() => {
 									dimension.runCommand("fill 67000 280 67000 67035 270 66965 thecaldrukiaddon:dirt_druki");
 									dimension.runCommand("fill 67000 270 67000 67035 247 66965 thecaldrukiaddon:stone_druki");
 									dimension.runCommand("fill 67000 246 67000 67035 245 66965 bedrock");
-								}, 10);
+								}, 20);
 							}
-						}, 10);
-					}, 10);
+						}, 20);
+					}, 20);
 					system.runTimeout(() => {
 						dimension.runCommand("fill 67000 280 67000 66965 270 67035 thecaldrukiaddon:dirt_druki");
 						dimension.runCommand("fill 67000 270 67000 66965 247 67035 thecaldrukiaddon:stone_druki");
@@ -74,10 +78,10 @@ system.runInterval(() => {
 									dimension.runCommand("fill 67000 280 67000 66965 270 67035 thecaldrukiaddon:dirt_druki");
 									dimension.runCommand("fill 67000 270 67000 66965 247 67035 thecaldrukiaddon:stone_druki");
 									dimension.runCommand("fill 67000 246 67000 66965 245 67035 bedrock");
-								}, 10);
+								}, 20);
 							}
-						}, 10);
-					}, 10);
+						}, 20);
+					}, 20);
 					system.runTimeout(() => {
 						dimension.getBlock({ x: 67000, y: 275, z: 67000 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
 						dimension.getBlock({ x: 66965, y: 275, z: 67035 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
@@ -85,7 +89,7 @@ system.runInterval(() => {
 						dimension.getBlock({ x: 67035, y: 275, z: 67035 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
 						dimension.getBlock({ x: 66965, y: 275, z: 66965 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
 						dimension.runCommand("tp @p 67000 285 67000");
-					}, 10);
+					}, 20);
 					system.runTimeout(() => {
 						dimension.getBlock({ x: 67000, y: 281, z: 66997 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:jonklerium"));
 						dimension.getBlock({ x: (67000 + 1), y: 281, z: 66997 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:jonklerium"));
@@ -121,7 +125,7 @@ system.runInterval(() => {
 							"thecaldrukiaddon:caldrukia_portal_frame"));
 						dimension.getBlock({ x: (67000 + 1), y: (281 + 3), z: 66997 })?.setPermutation(BlockPermutation.resolve(
 							"thecaldrukiaddon:caldrukia_portal_frame"));
-					}, 10);
+					}, 20);
 					system.runTimeout(() => {
 						dimension.runCommand("tp @p 67000 285 66965");
 						dimension.runCommand("fill 67000 280 66965 66965 270 66930 thecaldrukiaddon:dirt_druki");
@@ -143,7 +147,7 @@ system.runInterval(() => {
 								}, 5);
 							}
 						}, 5);
-					}, 35);
+					}, 80);
 					system.runTimeout(() => {
 						dimension.runCommand("tp @p 66965 285 67000");
 						dimension.runCommand("fill 66965 280 67000 66930 270 67035 thecaldrukiaddon:dirt_druki");
@@ -166,7 +170,7 @@ system.runInterval(() => {
 								}, 5);
 							}
 						}, 5);
-					}, 45);
+					}, 95);
 					system.runTimeout(() => {
 						dimension.runCommand("tp @p 67000 285 67035");
 						dimension.runCommand("fill 67000 280 67035 66965 270 67070 thecaldrukiaddon:dirt_druki");
@@ -189,7 +193,7 @@ system.runInterval(() => {
 								}, 5);
 							}
 						}, 5);
-					}, 60);
+					}, 110);
 					system.runTimeout(() => {
 						dimension.runCommand("tp @p 67035 285 67000");
 						dimension.runCommand("fill 67035 280 67000 67070 270 67035 thecaldrukiaddon:dirt_druki");
@@ -212,7 +216,7 @@ system.runInterval(() => {
 								}, 5);
 							}
 						}, 5);
-					}, 75);
+					}, 125);
 					system.runTimeout(() => {
 						dimension.runCommand("tp @p 67035 285 66965");
 						dimension.runCommand("fill 67035 280 66965 67070 270 66930 thecaldrukiaddon:dirt_druki");
@@ -229,7 +233,7 @@ system.runInterval(() => {
 								}, 5);
 							}
 						}, 5);
-					}, 90);
+					}, 150);
 					system.runTimeout(() => {
 						dimension.runCommand("tp @p 66965 285 66965");
 						dimension.runCommand("fill 66965 280 66965 66930 270 66930 thecaldrukiaddon:dirt_druki");
@@ -246,7 +250,7 @@ system.runInterval(() => {
 								}, 5);
 							}
 						}, 5);
-					}, 105);
+					}, 165);
 					system.runTimeout(() => {
 						dimension.runCommand("tp @p 66965 285 67035");
 						dimension.runCommand("fill 66965 280 67035 66930 270 67070 thecaldrukiaddon:dirt_druki");
@@ -263,7 +267,7 @@ system.runInterval(() => {
 								}, 5);
 							}
 						}, 5);
-					}, 120);
+					}, 180);
 					system.runTimeout(() => {
 						dimension.runCommand("tp @p 67035 285 67035");
 						dimension.runCommand("fill 67035 280 67035 67070 270 67070 thecaldrukiaddon:dirt_druki");
@@ -280,12 +284,13 @@ system.runInterval(() => {
 								}, 5);
 							}
 						}, 5);
-					}, 135);
+					}, 195);
 					system.runTimeout(() => {
 						world.setDynamicProperty("IsCaldrukiaCreated", true);
 						dimension.runCommand("tp @p 67000 285 67000");
 						dimension.runCommand("msg @p Caldrukia was created succesfully");
-					}, 150);
+						dimension.playSound("thecaldrukiaddon:caldruki-vibe", { x: x, y: y, z: z }, { volume: 1, pitch: 1 });
+					}, 210);
 					system.runTimeout(() => {
 						dimension.spawnEntity("thecaldrukiaddon:evi", { x: (67000 + Math.round(Math.random() * 10) * 3), y: 282, z: (67000 + Math.round(Math
 							.random() * 10) * 3 * (-1)) });
@@ -309,7 +314,7 @@ system.runInterval(() => {
 								.round(Math.random() * 10) * 3) });
 						dimension.spawnEntity("thecaldrukiaddon:galaxy_note", { x: (67000 + Math.round(Math.random() * 10) * 3 * (-1)), y: 282, z: (67000 + Math
 								.round(Math.random() * 10) * 3) });
-					}, 170);
+					}, 225);
 				}
 			}
 		}

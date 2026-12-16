@@ -2,6 +2,6 @@
   "_fv": 92,
   "_type": "bescript",
   "definition": {
-    "scriptxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"script_trigger\" deletable=\"false\" x=\"40\" y=\"40\"><field name=\"trigger\">be_local_block_player_break</field><next><block type=\"java_code\"><field name=\"CODE\">const pos = event.block.location;&amp;#10;const key = \"jonkl:portal:\" + event.dimension.id + \":\" + Math.floor(pos.x) + \":\" + Math.floor(pos.y) + \":\" + Math.floor(pos.z);&amp;#10;&amp;#10;// Clear this portal's stored destination when it is broken&amp;#10;system.run(() =&gt; {&amp;#10;    try {&amp;#10;        world.setDynamicProperty(key, undefined);&amp;#10;    } catch (e) {}&amp;#10;});</field></block></next></block></xml>"
+    "scriptxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"script_trigger\" deletable=\"false\" x=\"40\" y=\"40\"><field name=\"trigger\">be_local_block_player_break</field><next><block type=\"java_code\"><field name=\"CODE\">const pos = event.block.location;&amp;#10;const key = \"jonkl:portal:\" + event.dimension.id + \":\" + Math.floor(pos.x) + \":\" + Math.floor(pos.y) + \":\" + Math.floor(pos.z);&amp;#10;&amp;#10;system.run(() =&gt; {&amp;#10;    try {&amp;#10;        world.setDynamicProperty(key, undefined);&amp;#10;    } catch (e) {}&amp;#10;});</field></block></next></block></xml>"
   }
 }

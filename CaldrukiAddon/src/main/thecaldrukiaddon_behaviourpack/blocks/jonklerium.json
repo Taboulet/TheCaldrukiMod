@@ -24,7 +24,8 @@
       "minecraft:flammable": {
         "catch_chance_modifier": 0,
         "destroy_chance_modifier": 0
-      }
+      },
+      "thecaldrukiaddon:unbreakable_block_script": {}
     }
   }
 }

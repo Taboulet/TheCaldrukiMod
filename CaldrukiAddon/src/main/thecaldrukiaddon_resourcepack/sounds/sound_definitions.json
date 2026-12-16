@@ -1,33 +1,4 @@
 {
-  "thecaldrukiaddon:caldruki-vibe": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "sounds/palmtree_panic_p_mix",
-        "volume": 1
-      },
-      {
-        "name": "sounds/creative_exercise_-_mario_paint",
-        "volume": 1
-      },
-      {
-        "name": "sounds/watery_graves_in-game_-_plants_vs._zombies_soundtrack_official",
-        "volume": 1
-      },
-      {
-        "name": "sounds/wii_party_soundtrack_-_main_menu_music",
-        "volume": 1
-      },
-      {
-        "name": "sounds/download_1",
-        "volume": 1
-      },
-      {
-        "name": "sounds/baby_remix_-_atilakw_bebe_rindo",
-        "volume": 1
-      }
-    ]
-  },
   "thecaldrukiaddon:adrian-block-breka": {
     "category": "block",
     "sounds": [
@@ -96,6 +67,27 @@
     "sounds": [
       {
         "name": "sounds/enrique3",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:caldruki-vibe": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "sounds/chopin_-_nocturne_op.9_no.2",
+        "volume": 1
+      },
+      {
+        "name": "sounds/fluffing_a_duck",
+        "volume": 1
+      },
+      {
+        "name": "sounds/kevin_macleod_meatball_parade",
+        "volume": 1
+      },
+      {
+        "name": "sounds/sneaky_snitch",
         "volume": 1
       }
     ]
