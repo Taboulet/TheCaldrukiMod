@@ -5,7 +5,7 @@
 # The Caldruki Add-On 😂🎉
 <img width="648" height="405" alt="image" src="https://github.com/user-attachments/assets/aded0fe3-842b-415b-94f2-0caa292b102c" />
 
- <picture><img src="https://cdn.simpleicons.org/curseforge" width="14" /></picture>&nbsp;[CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/the-caldruki-add-nyon)
+ <picture><img src="https://cdn.simpleicons.org/curseforge" width="14" /></picture>&nbsp;[CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/the-caldruki-add-nyon) <picture><img src="https://cdn.mcpedl.com/web/content/logo.png" width="14" /></picture>&nbsp;[MCPEDL](https://mcpedl.com/the-caldruki-add-nyon/)
 
 <div align="left">
 
