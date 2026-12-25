@@ -58,8 +58,8 @@ I would like to Credit :
 Special thx to :
 - Evi (Custom mob)
 - capt7361zx (Custom mob)
+- cfiroza (No saying hi in Fandrukis Phonk)
 - Caldrukisko (Custom item)
-
 
 
 
