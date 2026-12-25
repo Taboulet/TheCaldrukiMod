@@ -51,6 +51,7 @@ public class CaldrukimodModVariables {
 		ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
 			PlayerVariables original = oldPlayer.getAttachedOrCreate(PLAYER_VARIABLES);
 			PlayerVariables clone = new PlayerVariables();
+			clone.DidPlayerReceiveYapDruki = original.DidPlayerReceiveYapDruki;
 			if (alive) {
 				clone.LastInteractedPortalX = original.LastInteractedPortalX;
 				clone.LastInteractedPortalY = original.LastInteractedPortalY;
@@ -65,10 +66,12 @@ public class CaldrukimodModVariables {
 	}
 
 	public static class PlayerVariables {
-		public static final Codec<PlayerVariables> CODEC = RecordCodecBuilder.create(builder -> builder.group(Codec.DOUBLE.fieldOf("LastInteractedPortalX").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalX),
-				Codec.DOUBLE.fieldOf("LastInteractedPortalY").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalY), Codec.DOUBLE.fieldOf("LastInteractedPortalZ").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalZ),
-				Codec.DOUBLE.fieldOf("LastChosenOption").orElse(0d).forGetter((vars) -> vars.LastChosenOption), Vec3.CODEC.fieldOf("Closest_Hamsterdam").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Hamsterdam),
-				Vec3.CODEC.fieldOf("Closest_Furry").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Furry), Vec3.CODEC.fieldOf("Closest_Crine").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Crine)).apply(builder, PlayerVariables::new));
+		public static final Codec<PlayerVariables> CODEC = RecordCodecBuilder.create(builder -> builder
+				.group(Codec.DOUBLE.fieldOf("LastInteractedPortalX").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalX), Codec.DOUBLE.fieldOf("LastInteractedPortalY").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalY),
+						Codec.DOUBLE.fieldOf("LastInteractedPortalZ").orElse(0d).forGetter((vars) -> vars.LastInteractedPortalZ), Codec.DOUBLE.fieldOf("LastChosenOption").orElse(0d).forGetter((vars) -> vars.LastChosenOption),
+						Vec3.CODEC.fieldOf("Closest_Hamsterdam").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Hamsterdam), Vec3.CODEC.fieldOf("Closest_Furry").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Furry),
+						Vec3.CODEC.fieldOf("Closest_Crine").orElse(Vec3.ZERO).forGetter((vars) -> vars.Closest_Crine), Codec.BOOL.fieldOf("DidPlayerReceiveYapDruki").orElse(false).forGetter((vars) -> vars.DidPlayerReceiveYapDruki))
+				.apply(builder, PlayerVariables::new));
 		boolean _syncDirty = false;
 		public double LastInteractedPortalX = 0.0;
 		public double LastInteractedPortalY = 0.0;
@@ -77,11 +80,12 @@ public class CaldrukimodModVariables {
 		public Vec3 Closest_Hamsterdam = Vec3.ZERO;
 		public Vec3 Closest_Furry = Vec3.ZERO;
 		public Vec3 Closest_Crine = Vec3.ZERO;
+		public boolean DidPlayerReceiveYapDruki = false;
 
 		public PlayerVariables() {
 		}
 
-		public PlayerVariables(double LastInteractedPortalX, double LastInteractedPortalY, double LastInteractedPortalZ, double LastChosenOption, Vec3 Closest_Hamsterdam, Vec3 Closest_Furry, Vec3 Closest_Crine) {
+		public PlayerVariables(double LastInteractedPortalX, double LastInteractedPortalY, double LastInteractedPortalZ, double LastChosenOption, Vec3 Closest_Hamsterdam, Vec3 Closest_Furry, Vec3 Closest_Crine, boolean DidPlayerReceiveYapDruki) {
 			this.LastInteractedPortalX = LastInteractedPortalX;
 			this.LastInteractedPortalY = LastInteractedPortalY;
 			this.LastInteractedPortalZ = LastInteractedPortalZ;
@@ -89,6 +93,7 @@ public class CaldrukimodModVariables {
 			this.Closest_Hamsterdam = Closest_Hamsterdam;
 			this.Closest_Furry = Closest_Furry;
 			this.Closest_Crine = Closest_Crine;
+			this.DidPlayerReceiveYapDruki = DidPlayerReceiveYapDruki;
 		}
 
 		public void serialize(ValueOutput output) {
@@ -99,6 +104,7 @@ public class CaldrukimodModVariables {
 			output.store("Closest_Hamsterdam", Vec3.CODEC, Closest_Hamsterdam);
 			output.store("Closest_Furry", Vec3.CODEC, Closest_Furry);
 			output.store("Closest_Crine", Vec3.CODEC, Closest_Crine);
+			output.putBoolean("DidPlayerReceiveYapDruki", DidPlayerReceiveYapDruki);
 		}
 
 		public void deserialize(ValueInput input) {
@@ -109,6 +115,7 @@ public class CaldrukimodModVariables {
 			Closest_Hamsterdam = input.read("Closest_Hamsterdam", Vec3.CODEC).orElse(Vec3.ZERO);
 			Closest_Furry = input.read("Closest_Furry", Vec3.CODEC).orElse(Vec3.ZERO);
 			Closest_Crine = input.read("Closest_Crine", Vec3.CODEC).orElse(Vec3.ZERO);
+			DidPlayerReceiveYapDruki = input.getBooleanOr("DidPlayerReceiveYapDruki", false);
 		}
 
 		public void markSyncDirty() {

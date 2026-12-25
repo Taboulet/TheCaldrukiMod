@@ -16,6 +16,7 @@ public class CaldrukimodModModels {
 		ModelLayerRegistry.registerModelLayer(Modelweirdahhcryingface.LAYER_LOCATION, Modelweirdahhcryingface::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(ModelHamsterdam.LAYER_LOCATION, ModelHamsterdam::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(Modelfurry.LAYER_LOCATION, Modelfurry::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(Modelnewhicreature.LAYER_LOCATION, Modelnewhicreature::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(ModelNew.LAYER_LOCATION, ModelNew::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(Modelgalaxynote.LAYER_LOCATION, Modelgalaxynote::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(Modelcapt.LAYER_LOCATION, Modelcapt::createBodyLayer);

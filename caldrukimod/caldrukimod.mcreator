@@ -839,6 +839,10 @@
           {
             "name": "entity",
             "type": "entity"
+          },
+          {
+            "name": "sourceentity",
+            "type": "entity"
           }
         ],
         "files": [
@@ -898,6 +902,10 @@
         "dependencies": [
           {
             "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "sourceentity",
             "type": "entity"
           }
         ],
@@ -1532,8 +1540,24 @@
             "type": "entity"
           },
           {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
             "name": "text",
             "type": "string"
+          },
+          {
+            "name": "world",
+            "type": "world"
           }
         ],
         "files": [
@@ -1632,64 +1656,6 @@
         "return_type": "logic",
         "files": [
           "src/main/java/net/taboulet/caldrukimod/procedures/HiCurseOverlayDisplayOverlayIngameProcedure.java"
-        ]
-      }
-    },
-    {
-      "name": "WheatBread",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wheat_bread",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/caldrukimod/models/item/wheat_bread.json",
-          "src/main/resources/assets/caldrukimod/items/wheat_bread.json",
-          "src/main/java/net/taboulet/caldrukimod/item/WheatBreadItem.java"
-        ]
-      }
-    },
-    {
-      "name": "WheatBreadPlayerFinishesUsingItem",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wheat_bread_player_finishes_using_item",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ],
-        "files": [
-          "src/main/java/net/taboulet/caldrukimod/procedures/WheatBreadPlayerFinishesUsingItemProcedure.java"
-        ]
-      }
-    },
-    {
-      "name": "CaldrukiaPortalOpenerWheatBreadRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "caldrukia_portal_opener_wheat_bread_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukia_portal_opener_wheat_bread_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/caldrukia_portal_opener_wheat_bread_recipe.json"
-        ]
-      }
-    },
-    {
-      "name": "WheatBreadRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wheat_bread_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/caldrukimod/advancement/recipes/wheat_bread_recipe.json",
-          "src/main/resources/data/caldrukimod/recipe/wheat_bread_recipe.json"
         ]
       }
     },
@@ -1806,11 +1772,16 @@
         "files": [
           "src/main/resources/assets/caldrukimod/blockstates/jonkl_anchor_portal.json",
           "src/main/java/net/taboulet/caldrukimod/block/entity/JonklAnchorPortalBlockEntity.java",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_2.json",
           "src/main/resources/assets/caldrukimod/items/jonkl_anchor_portal.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_3.json",
           "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal.json",
           "src/main/resources/data/caldrukimod/loot_table/blocks/jonkl_anchor_portal.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_4.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_1.json",
           "src/main/java/net/taboulet/caldrukimod/block/JonklAnchorPortalBlock.java",
-          "src/main/resources/assets/caldrukimod/models/item/jonkl_anchor_portal.json"
+          "src/main/resources/assets/caldrukimod/models/item/jonkl_anchor_portal.json",
+          "src/main/resources/assets/caldrukimod/models/block/jonkl_anchor_portal_0.json"
         ]
       },
       "path": "~/JonklAnchor"
@@ -2349,20 +2320,6 @@
       }
     },
     {
-      "name": "HiItemRun",
-      "type": "item",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "hi_item_run",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/caldrukimod/items/hi_item_run.json",
-          "src/main/java/net/taboulet/caldrukimod/item/HiItemRunItem.java",
-          "src/main/resources/assets/caldrukimod/models/item/hi_item_run.json"
-        ]
-      }
-    },
-    {
       "name": "MapDrukiLocatingFinalProcedureButrlyFinal",
       "type": "procedure",
       "compiles": true,
@@ -2604,6 +2561,418 @@
       }
     },
     {
+      "name": "WarningFromTemuItem",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "warning_from_temu_item",
+      "metadata": {
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/item/WarningFromTemuItemItem.java",
+          "src/main/resources/assets/caldrukimod/items/warning_from_temu_item.json",
+          "src/main/resources/assets/caldrukimod/models/item/warning_from_temu_item.json"
+        ]
+      }
+    },
+    {
+      "name": "WarningFromTemu",
+      "type": "projectile",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "warning_from_temu",
+      "metadata": {
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/entity/WarningFromTemuEntity.java"
+        ]
+      }
+    },
+    {
+      "name": "FurryWandEveryTickWhileUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "furry_wand_every_tick_while_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/FurryWandEveryTickWhileUsingItemProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "HiWandRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hi_wand_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/HiWandRightclickedProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "WarningFromTemuProjectileHitsLivingEntity",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "warning_from_temu_projectile_hits_living_entity",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/WarningFromTemuProjectileHitsLivingEntityProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "WarningFromTemuWhileProjectileFlyingTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "warning_from_temu_while_projectile_flying_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "immediatesourceentity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/WarningFromTemuWhileProjectileFlyingTickProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiaStaff",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukia_staff",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/caldrukimod/models/item/caldrukia_staff.json",
+          "src/main/java/net/taboulet/caldrukimod/item/CaldrukiaStaffItem.java",
+          "src/main/resources/assets/caldrukimod/items/caldrukia_staff.json"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiaStaffLivingEntityIsHitWithItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukia_staff_living_entity_is_hit_with_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/CaldrukiaStaffLivingEntityIsHitWithItemProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiaStaffRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukia_staff_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/caldrukimod/advancement/recipes/caldrukia_staff_recipe.json",
+          "src/main/resources/data/caldrukimod/recipe/caldrukia_staff_recipe.json"
+        ]
+      }
+    },
+    {
+      "name": "CaldrukiaStaffItemInInventoryTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukia_staff_item_in_inventory_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/CaldrukiaStaffItemInInventoryTickProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "HiWandRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hi_wand_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/caldrukimod/recipe/hi_wand_recipe.json",
+          "src/main/resources/data/caldrukimod/advancement/recipes/hi_wand_recipe.json"
+        ]
+      }
+    },
+    {
+      "name": "FurryWandRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "furry_wand_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/caldrukimod/advancement/recipes/furry_wand_recipe.json",
+          "src/main/resources/data/caldrukimod/recipe/furry_wand_recipe.json"
+        ]
+      }
+    },
+    {
+      "name": "GalaxyNoteLootingTable",
+      "type": "loottable",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "galaxy_note_looting_table",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/caldrukimod/loot_table/entities/galaxy_note_boss.json"
+        ]
+      }
+    },
+    {
+      "name": "EviLootingTable",
+      "type": "loottable",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "evi_looting_table",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/caldrukimod/loot_table/entities/furry_boss.json"
+        ]
+      }
+    },
+    {
+      "name": "CaptLootingTable",
+      "type": "loottable",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "capt_looting_table",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/caldrukimod/loot_table/entities/capt.json"
+        ]
+      }
+    },
+    {
+      "name": "BlessingOfTheHi",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blessing_of_the_hi",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/caldrukimod/enchantment/blessing_of_the_hi.json"
+        ]
+      }
+    },
+    {
+      "name": "BlessingOfTheHiBook",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blessing_of_the_hi_book",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/caldrukimod/models/item/blessing_of_the_hi_book.json",
+          "src/main/resources/assets/caldrukimod/items/blessing_of_the_hi_book.json",
+          "src/main/java/net/taboulet/caldrukimod/item/BlessingOfTheHiBookItem.java"
+        ]
+      }
+    },
+    {
+      "name": "BlessingOfTheHiBookItemIsCraftedsmelted",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blessing_of_the_hi_book_item_is_craftedsmelted",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/BlessingOfTheHiBookItemIsCraftedsmeltedProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "BlessingOfTheHiBookRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blessing_of_the_hi_book_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/caldrukimod/advancement/recipes/blessing_of_the_hi_book_recipe.json",
+          "src/main/resources/data/caldrukimod/recipe/blessing_of_the_hi_book_recipe.json"
+        ]
+      }
+    },
+    {
+      "name": "NoSayingHiInFandrukisPhonkDisk",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "no_saying_hi_in_fandrukis_phonk_disk",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/caldrukimod/models/item/no_saying_hi_in_fandrukis_phonk_disk.json",
+          "src/main/resources/assets/caldrukimod/items/no_saying_hi_in_fandrukis_phonk_disk.json",
+          "src/main/resources/data/caldrukimod/jukebox_song/no_saying_hi_in_fandrukis_phonk_disk.json",
+          "src/main/java/net/taboulet/caldrukimod/item/NoSayingHiInFandrukisPhonkDiskItem.java"
+        ]
+      }
+    },
+    {
+      "name": "NoSayingHiInFandrukisPhonkDiskRightclickedOnBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "no_saying_hi_in_fandrukis_phonk_disk_rightclicked_on_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "blockstate",
+            "type": "blockstate"
+          },
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/NoSayingHiInFandrukisPhonkDiskRightclickedOnBlockProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "HiCreaturePlaybackCondition",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hi_creature_playback_condition",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "return_type": "logic",
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/HiCreaturePlaybackConditionProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "YapDrukiFirstLogIn",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yap_druki_first_log_in",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/procedures/YapDrukiFirstLogInProcedure.java"
+        ]
+      },
+      "path": "~/YapDruki"
+    },
+    {
+      "name": "YapDrukiPage3",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yap_druki_page_3",
+      "metadata": {
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/network/YapDrukiPage3ButtonMessage.java",
+          "src/main/java/net/taboulet/caldrukimod/client/gui/YapDrukiPage3Screen.java",
+          "src/main/java/net/taboulet/caldrukimod/world/inventory/YapDrukiPage3Menu.java"
+        ]
+      },
+      "path": "~/YapDruki"
+    },
+    {
+      "name": "YapDrukiPage4",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yap_druki_page_4",
+      "metadata": {
+        "files": [
+          "src/main/java/net/taboulet/caldrukimod/world/inventory/YapDrukiPage4Menu.java",
+          "src/main/java/net/taboulet/caldrukimod/client/gui/YapDrukiPage4Screen.java",
+          "src/main/java/net/taboulet/caldrukimod/network/YapDrukiPage4ButtonMessage.java"
+        ]
+      },
+      "path": "~/YapDruki"
+    },
+    {
       "name": "JonklanchorFabric",
       "type": "procedure",
       "compiles": true,
@@ -2665,6 +3034,12 @@
       "type": "vector",
       "scope": "player_lifetime",
       "value": "Vec3.ZERO"
+    },
+    {
+      "name": "DidPlayerReceiveYapDruki",
+      "type": "logic",
+      "scope": "player_persistent",
+      "value": "false"
     }
   ],
   "sound_elements": [
@@ -2862,6 +3237,14 @@
       ],
       "category": "hostile",
       "subtitle": ""
+    },
+    {
+      "name": "nosayinghiinfandrukisphonkfull",
+      "files": [
+        "nosayinghiinfandrukis"
+      ],
+      "category": "music",
+      "subtitle": ""
     }
   ],
   "tag_elements": {
@@ -2884,7 +3267,7 @@
     "ITEMS:minecraft:foot_armor": [
       "~CaldrukiumArmor@CUSTOM:CaldrukiumArmor.boots"
     ],
-    "BLOCKS:minecraft:blocks_motion": [
+    "BLOCKS:minecraft:blocks_motion_no_leaves": [
       "~PutmeinthescreenshotBlock@CUSTOM:PutmeinthescreenshotBlock",
       "~LightDruki@CUSTOM:LightDruki",
       "~CaldrukiSummonerBlock@CUSTOM:CaldrukiSummonerBlock",
@@ -2896,6 +3279,9 @@
       "~AdrianOre@CUSTOM:AdrianOre",
       "~DirtDruki@CUSTOM:DirtDruki",
       "~Jonklerium@CUSTOM:Jonklerium"
+    ],
+    "BLOCKS:minecraft:mineable/shovel": [
+      "~DirtDruki@CUSTOM:DirtDruki"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~SoundBoard@CUSTOM:SoundBoard",
@@ -2925,6 +3311,15 @@
     ],
     "ITEMS:minecraft:swords": [
       "~TheFreakler@CUSTOM:TheFreakler"
+    ],
+    "ENCHANTMENTS:minecraft:treasure": [
+      "~BlessingOfTheHi@CUSTOM:BlessingOfTheHi"
+    ],
+    "ITEMS:minecraft:music_discs": [
+      "~NoSayingHiInFandrukisPhonkDisk@CUSTOM:NoSayingHiInFandrukisPhonkDisk"
+    ],
+    "BLOCKS:minecraft:washed_away_by_fluids": [
+      "~JonklAnchorPortal@CUSTOM:JonklAnchorPortal"
     ]
   },
   "tab_element_order": {
@@ -2932,7 +3327,6 @@
       "TheYapDruki",
       "Jonklerium",
       "Key",
-      "WheatBread",
       "Caldrukia",
       "DirtDruki",
       "StoneDruki",
@@ -2969,8 +3363,11 @@
       "JonklAnchorPortal",
       "WCrine",
       "LightDruki",
+      "PutmeinthescreenshotBlock",
+      "CaldrukiaStaff",
+      "BlessingOfTheHiBook",
       "HiCreature",
-      "HiItemRun"
+      "NoSayingHiInFandrukisPhonkDisk"
     ],
     "MISC": [
       "Hamsterdam",
@@ -3113,7 +3510,6 @@
       "block.caldrukimod.furry_summoner_block": "Furry Summoner Block",
       "block.caldrukimod.galaxy_note_summoner_block": "GalaxyNote Summoner Block",
       "block.caldrukimod.caldruki_summoner_block": "Caldruki Summoner Block",
-      "item.caldrukimod.wheat_bread": "Wheat Bread",
       "entity.caldrukimod.capt": "capt7361zx",
       "item.caldrukimod.capt_spawn_egg": "capt7361zx Spawn Egg",
       "item.caldrukimod.the_yap_druki": "The YapDruki",
@@ -3156,16 +3552,26 @@
       "gui.caldrukimod.yap_druki_page_2.button_empty": "",
       "gui.caldrukimod.yap_druki_page_2.button_empty1": "",
       "gui.caldrukimod.yap_druki_page_2.label_page_1": "Page 1",
-      "item.caldrukimod.hi_creature_spawn_egg": "Galaxy Note Boss Spawn Egg",
-      "entity.caldrukimod.hi_creature": "Galaxy Note Boss",
+      "item.caldrukimod.hi_creature_spawn_egg": "Hi Creature Spawn Egg",
+      "entity.caldrukimod.hi_creature": "Hi Creature",
       "subtitles.nosayinghiinfandrukis": "",
-      "item.caldrukimod.hi_item_run": "Hi Item Run",
       "item.caldrukimod.hi_fragment": "Hi Fragment",
       "item.caldrukimod.furry_shard": "Furry Shard",
-      "block.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block",
+      "block.caldrukimod.putmeinthescreenshot_block": "CaldrukiTV",
+      "item.caldrukimod.warning_from_temu_item": "Warning From Temu Item",
+      "item.caldrukimod.caldrukia_staff": "Caldrukia Staff",
+      "enchantment.caldrukimod.blessing_of_the_hi": "Blessing Of The Hi",
+      "item.caldrukimod.blessing_of_the_hi_book": "Blessing Of The Hi Book",
+      "subtitles.nosayinghiinfandrukisphonkfull": "",
+      "item.caldrukimod.no_saying_hi_in_fandrukis_phonk_disk": "No Saying Hi In Fandrukis Phonk",
+      "item.caldrukimod.no_saying_hi_in_fandrukis_phonk_disk.desc": "NEVER say hi in Fandrukis :jonklerfromtemu:",
+      "gui.caldrukimod.yap_druki_page_3.button_empty": "",
+      "gui.caldrukimod.yap_druki_page_3.button_empty1": "",
+      "gui.caldrukimod.yap_druki_page_4.button_empty1": "",
+      "gui.caldrukimod.yap_druki_page_4.button_empty": "",
       "item.caldrukimod.jonkl_anchor_portal": "JonklAnchor Portal",
       "item.caldrukimod.light_druki": "LightDruki",
-      "item.caldrukimod.putmeinthescreenshot_block": "Putmeinthescreenshot Block"
+      "item.caldrukimod.putmeinthescreenshot_block": "CaldrukiTV"
     }
   },
   "metadata": {
@@ -3179,6 +3585,7 @@
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModOverlays.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModPotions.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModProcedures.java",
+      "src/main/java/net/taboulet/caldrukimod/client/CaldrukimodModSkyboxRenderer.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModDimensions.java",
       "src/main/java/net/taboulet/caldrukimod/network/MenuStateUpdateMessage.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModScreens.java",
@@ -3189,6 +3596,7 @@
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModBlocks.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModEntities.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModEntityRenderers.java",
+      "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModFeatures.java",
       "src/main/java/net/taboulet/caldrukimod/init/CaldrukimodModBlockEntities.java",
       "src/main/resources/META-INF/caldrukimod.classtweaker",
       "src/main/java/net/taboulet/caldrukimod/event/ItemEvents.java",
@@ -3255,7 +3663,7 @@
   "workspaceSettings": {
     "modid": "caldrukimod",
     "modName": "TheCaldrukiMod",
-    "version": "1.1.5",
+    "version": "1.2.0",
     "description": "This mod adds random memes and jokes related to the Youtuber Caldruki",
     "author": "Taboulet",
     "websiteURL": "https://modrinth.com/user/Taboulet",
@@ -3270,5 +3678,5 @@
     "credits": "Fandrukis \u003c3",
     "modElementsPackage": "net.taboulet.caldrukimod"
   },
-  "mcreatorVersion": 202600349611
+  "mcreatorVersion": 202600351715
 }

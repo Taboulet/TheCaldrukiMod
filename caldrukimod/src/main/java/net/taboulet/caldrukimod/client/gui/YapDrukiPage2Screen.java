@@ -26,7 +26,7 @@ public class YapDrukiPage2Screen extends AbstractContainerScreen<YapDrukiPage2Me
 	private Button button_empty;
 	private Button button_empty1;
 	private static final Identifier BACKGROUND = Identifier.parse("caldrukimod:textures/screens/yap_druki_page_2.png");
-	private static final Identifier IMAGE_0 = Identifier.parse("caldrukimod:textures/screens/yapdrukipage2bside.png");
+	private static final Identifier IMAGE_0 = Identifier.parse("caldrukimod:textures/screens/yapdrukipage2.png");
 	private static final Identifier IMAGE_1 = Identifier.parse("caldrukimod:textures/screens/buttonext.png");
 	private static final Identifier IMAGE_2 = Identifier.parse("caldrukimod:textures/screens/buttonback.png");
 

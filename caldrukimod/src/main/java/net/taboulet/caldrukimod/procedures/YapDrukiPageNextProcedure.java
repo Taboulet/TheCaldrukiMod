@@ -1,5 +1,7 @@
 package net.taboulet.caldrukimod.procedures;
 
+import net.taboulet.caldrukimod.world.inventory.YapDrukiPage4Menu;
+import net.taboulet.caldrukimod.world.inventory.YapDrukiPage3Menu;
 import net.taboulet.caldrukimod.world.inventory.YapDrukiPage2Menu;
 import net.taboulet.caldrukimod.world.inventory.YapDrukiPage1Menu;
 
@@ -40,26 +42,49 @@ public class YapDrukiPageNextProcedure {
 					}
 				});
 			}
-		}
-		if (entity instanceof Player _plr2 && _plr2.containerMenu instanceof YapDrukiPage2Menu) {
-			if (entity instanceof ServerPlayer _ent) {
-				BlockPos _bpos = BlockPos.containing(x, y, z);
-				_ent.openMenu(new MenuProvider() {
-					@Override
-					public Component getDisplayName() {
-						return Component.literal("YapDrukiPage2");
-					}
+		} else {
+			if (entity instanceof Player _plr2 && _plr2.containerMenu instanceof YapDrukiPage2Menu) {
+				if (entity instanceof ServerPlayer _ent) {
+					BlockPos _bpos = BlockPos.containing(x, y, z);
+					_ent.openMenu(new MenuProvider() {
+						@Override
+						public Component getDisplayName() {
+							return Component.literal("YapDrukiPage3");
+						}
 
-					@Override
-					public boolean shouldCloseCurrentScreen() {
-						return false;
-					}
+						@Override
+						public boolean shouldCloseCurrentScreen() {
+							return false;
+						}
 
-					@Override
-					public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-						return new YapDrukiPage2Menu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+						@Override
+						public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+							return new YapDrukiPage3Menu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+						}
+					});
+				}
+			} else {
+				if (entity instanceof Player _plr4 && _plr4.containerMenu instanceof YapDrukiPage3Menu) {
+					if (entity instanceof ServerPlayer _ent) {
+						BlockPos _bpos = BlockPos.containing(x, y, z);
+						_ent.openMenu(new MenuProvider() {
+							@Override
+							public Component getDisplayName() {
+								return Component.literal("YapDrukiPage4");
+							}
+
+							@Override
+							public boolean shouldCloseCurrentScreen() {
+								return false;
+							}
+
+							@Override
+							public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+								return new YapDrukiPage4Menu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+							}
+						});
 					}
-				});
+				}
 			}
 		}
 	}

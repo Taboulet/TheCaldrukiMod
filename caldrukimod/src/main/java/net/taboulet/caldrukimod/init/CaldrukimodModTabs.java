@@ -26,7 +26,6 @@ public class CaldrukimodModTabs {
 					tabData.accept(CaldrukimodModItems.THE_YAP_DRUKI);
 					tabData.accept(CaldrukimodModBlocks.JONKLERIUM.asItem());
 					tabData.accept(CaldrukimodModItems.KEY);
-					tabData.accept(CaldrukimodModItems.WHEAT_BREAD);
 					tabData.accept(CaldrukimodModItems.CALDRUKIA);
 					tabData.accept(CaldrukimodModBlocks.DIRT_DRUKI.asItem());
 					tabData.accept(CaldrukimodModBlocks.STONE_DRUKI.asItem());
@@ -66,8 +65,11 @@ public class CaldrukimodModTabs {
 					tabData.accept(CaldrukimodModBlocks.JONKL_ANCHOR_PORTAL.asItem());
 					tabData.accept(CaldrukimodModItems.W_CRINE);
 					tabData.accept(CaldrukimodModBlocks.LIGHT_DRUKI.asItem());
+					tabData.accept(CaldrukimodModBlocks.PUTMEINTHESCREENSHOT_BLOCK.asItem());
+					tabData.accept(CaldrukimodModItems.CALDRUKIA_STAFF);
+					tabData.accept(CaldrukimodModItems.BLESSING_OF_THE_HI_BOOK);
 					tabData.accept(CaldrukimodModItems.HI_CREATURE_SPAWN_EGG);
-					tabData.accept(CaldrukimodModItems.HI_ITEM_RUN);
+					tabData.accept(CaldrukimodModItems.NO_SAYING_HI_IN_FANDRUKIS_PHONK_DISK);
 				}).build());
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tabData -> {
 			tabData.accept(CaldrukimodModItems.THE_FREAKLER);
@@ -75,9 +77,6 @@ public class CaldrukimodModTabs {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(tabData -> {
 			tabData.accept(CaldrukimodModItems.HI_FRAGMENT);
 			tabData.accept(CaldrukimodModItems.FURRY_SHARD);
-		});
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(tabData -> {
-			tabData.accept(CaldrukimodModBlocks.PUTMEINTHESCREENSHOT_BLOCK.asItem());
 		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(tabData -> {
 			tabData.accept(CaldrukimodModItems.HAMSTERDAM_SPAWN_EGG);

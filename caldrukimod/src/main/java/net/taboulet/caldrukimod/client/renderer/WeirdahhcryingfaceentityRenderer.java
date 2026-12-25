@@ -13,7 +13,7 @@ import net.fabricmc.api.EnvType;
 
 @Environment(EnvType.CLIENT)
 public class WeirdahhcryingfaceentityRenderer extends MobRenderer<WeirdahhcryingfaceentityEntity, LivingEntityRenderState, Modelweirdahhcryingface> {
-	private final Identifier entityTexture = Identifier.parse("caldrukimod:textures/entities/crine.png");
+	private final Identifier entityTexture = Identifier.parse("caldrukimod:textures/entities/crin.png");
 
 	public WeirdahhcryingfaceentityRenderer(EntityRendererProvider.Context context) {
 		super(context, new Modelweirdahhcryingface(context.bakeLayer(Modelweirdahhcryingface.LAYER_LOCATION)), 0.5f);

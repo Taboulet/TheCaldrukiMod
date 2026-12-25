@@ -55,7 +55,6 @@ public class CaldrukimodModItems {
 	public static Item THE_FREAKLER;
 	public static Item CALDRUKISKO_ITEM;
 	public static Item MAP_DRUKI;
-	public static Item WHEAT_BREAD;
 	public static Item CAPT_SPAWN_EGG;
 	public static Item THE_YAP_DRUKI;
 	public static Item JONKLANCHOR;
@@ -63,10 +62,13 @@ public class CaldrukimodModItems {
 	public static Item W_CRINE;
 	public static Item LIGHT_DRUKI;
 	public static Item HI_CREATURE_SPAWN_EGG;
-	public static Item HI_ITEM_RUN;
 	public static Item HI_FRAGMENT;
 	public static Item FURRY_SHARD;
 	public static Item PUTMEINTHESCREENSHOT_BLOCK;
+	public static Item WARNING_FROM_TEMU_ITEM;
+	public static Item CALDRUKIA_STAFF;
+	public static Item BLESSING_OF_THE_HI_BOOK;
+	public static Item NO_SAYING_HI_IN_FANDRUKIS_PHONK_DISK;
 
 	public static void load() {
 		CALDRUKIUM_ARMOR_HELMET = register("caldrukium_armor_helmet", CaldrukiumArmorItem.Helmet::new);
@@ -105,7 +107,6 @@ public class CaldrukimodModItems {
 		THE_FREAKLER = register("the_freakler", TheFreaklerItem::new);
 		CALDRUKISKO_ITEM = register("caldrukisko_item", CaldrukiskoItemItem::new);
 		MAP_DRUKI = register("map_druki", MapDrukiItem::new);
-		WHEAT_BREAD = register("wheat_bread", WheatBreadItem::new);
 		CAPT_SPAWN_EGG = register("capt_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(CaldrukimodModEntities.CAPT)));
 		THE_YAP_DRUKI = register("the_yap_druki", TheYapDrukiItem::new);
 		JONKLANCHOR = register("jonklanchor", JonklanchorItem::new);
@@ -113,10 +114,13 @@ public class CaldrukimodModItems {
 		W_CRINE = register("w_crine", WCrineItem::new);
 		LIGHT_DRUKI = block(CaldrukimodModBlocks.LIGHT_DRUKI, "light_druki");
 		HI_CREATURE_SPAWN_EGG = register("hi_creature_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(CaldrukimodModEntities.HI_CREATURE)));
-		HI_ITEM_RUN = register("hi_item_run", HiItemRunItem::new);
 		HI_FRAGMENT = register("hi_fragment", HiFragmentItem::new);
 		FURRY_SHARD = register("furry_shard", FurryShardItem::new);
 		PUTMEINTHESCREENSHOT_BLOCK = block(CaldrukimodModBlocks.PUTMEINTHESCREENSHOT_BLOCK, "putmeinthescreenshot_block");
+		WARNING_FROM_TEMU_ITEM = register("warning_from_temu_item", WarningFromTemuItemItem::new);
+		CALDRUKIA_STAFF = register("caldrukia_staff", CaldrukiaStaffItem::new);
+		BLESSING_OF_THE_HI_BOOK = register("blessing_of_the_hi_book", BlessingOfTheHiBookItem::new);
+		NO_SAYING_HI_IN_FANDRUKIS_PHONK_DISK = register("no_saying_hi_in_fandrukis_phonk_disk", NoSayingHiInFandrukisPhonkDiskItem::new);
 	}
 
 	// Start of user code block custom items

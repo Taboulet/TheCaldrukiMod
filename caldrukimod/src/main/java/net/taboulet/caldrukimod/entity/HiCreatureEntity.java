@@ -1,5 +1,6 @@
 package net.taboulet.caldrukimod.entity;
 
+import net.taboulet.caldrukimod.procedures.HiCreaturePlaybackConditionProcedure;
 import net.taboulet.caldrukimod.procedures.HiCreatureOnEntityTickUpdateProcedure;
 import net.taboulet.caldrukimod.init.CaldrukimodModItems;
 
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
 import net.minecraft.sounds.SoundEvent;
@@ -26,13 +28,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 public class HiCreatureEntity extends Monster {
-	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.PROGRESS);
+	public final AnimationState animationState1 = new AnimationState();
+	private final ServerBossEvent bossInfo = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), ServerBossEvent.BossBarColor.YELLOW, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public HiCreatureEntity(EntityType<HiCreatureEntity> type, Level world) {
 		super(type, world);
 		xpReward = 20;
 		setNoAi(false);
-		setCustomName(Component.literal("Galaxy Note"));
+		setCustomName(Component.literal("Hi Creature"));
 		setCustomNameVisible(true);
 		setPersistenceRequired();
 		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(CaldrukimodModItems.HI_WAND));
@@ -57,7 +60,7 @@ public class HiCreatureEntity extends Monster {
 
 	protected void dropCustomDeathLoot(ServerLevel serverLevel, DamageSource source, boolean recentlyHitIn) {
 		super.dropCustomDeathLoot(serverLevel, source, recentlyHitIn);
-		this.spawnAtLocation(serverLevel, new ItemStack(CaldrukimodModItems.HI_WAND));
+		this.spawnAtLocation(serverLevel, new ItemStack(CaldrukimodModItems.NO_SAYING_HI_IN_FANDRUKIS_PHONK_DISK));
 	}
 
 	@Override
@@ -68,6 +71,14 @@ public class HiCreatureEntity extends Monster {
 	@Override
 	public SoundEvent getDeathSound() {
 		return BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.death"));
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (this.level().isClientSide()) {
+			this.animationState1.animateWhen(HiCreaturePlaybackConditionProcedure.execute(this), this.tickCount);
+		}
 	}
 
 	@Override

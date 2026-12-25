@@ -8,20 +8,21 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.util.Mth;
 import net.minecraft.util.BlockUtil;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
-
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
 
 import java.util.Optional;
 import java.util.Comparator;
@@ -32,7 +33,8 @@ public class CaldrukiaTeleporter {
 	public static Holder<PoiType> poi = null;
 
 	public static void registerPointOfInterest() {
-		PoiType poiType = PoiHelper.register(Identifier.parse("caldrukimod:caldrukia_portal"), 0, 1, ImmutableSet.copyOf(CaldrukimodModBlocks.CALDRUKIA_PORTAL.getStateDefinition().getPossibleStates()));
+		PoiType poiType = PoiTypes.register(BuiltInRegistries.POINT_OF_INTEREST_TYPE, ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, Identifier.parse("caldrukimod:caldrukia_portal")),
+				ImmutableSet.copyOf(CaldrukimodModBlocks.CALDRUKIA_PORTAL.getStateDefinition().getPossibleStates()), 0, 1);
 		poi = BuiltInRegistries.POINT_OF_INTEREST_TYPE.wrapAsHolder(poiType);
 	}
 

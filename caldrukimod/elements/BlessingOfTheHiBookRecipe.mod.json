@@ -1,0 +1,33 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:HiWand",
+      "CUSTOM:HiFragment",
+      "CUSTOM:CaldrukiaStaff"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "",
+      "",
+      "CUSTOM:HiFragment",
+      "CUSTOM:HiFragment",
+      "CUSTOM:HiFragment",
+      "",
+      "",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:BlessingOfTheHiBook",
+    "name": "blessing_of_the_hi_book_recipe",
+    "namespace": "mod"
+  }
+}

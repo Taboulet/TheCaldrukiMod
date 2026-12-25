@@ -29,7 +29,7 @@
     "mountedYOffset": 0.0,
     "hasSpawnEgg": true,
     "spawnEggBaseColor": {
-      "value": -52276,
+      "value": -1,
       "falpha": 0.0
     },
     "spawnEggDotColor": {
@@ -89,7 +89,7 @@
     "immuneToAnvil": false,
     "immuneToWither": false,
     "immuneToDragonBreath": false,
-    "mobDrop": "CUSTOM:FurryWand",
+    "mobDrop": "",
     "livingSound": "",
     "hurtSound": "entity.generic.hurt",
     "deathSound": "entity.generic.death",

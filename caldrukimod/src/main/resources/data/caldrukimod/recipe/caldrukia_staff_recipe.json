@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "caldrukimod:hi_wand",
+    "caldrukimod:furry_wand"
+  ],
+  "result": {
+    "id": "caldrukimod:caldrukia_staff",
+    "count": 1
+  }
+}

@@ -54,7 +54,7 @@
     "creativeTabs": [
       "CUSTOM:TheCaldrukiMod"
     ],
-    "destroyTool": "Not specified",
+    "destroyTool": "shovel",
     "customDrop": "",
     "dropAmount": 1,
     "xpAmountMin": 0,

@@ -35,6 +35,7 @@ public class CaldrukimodModSounds {
 	public static SoundEvent AYY_FULL;
 	public static SoundEvent CALDRUKI_VIBE;
 	public static SoundEvent NOSAYINGHIINFANDRUKIS;
+	public static SoundEvent NOSAYINGHIINFANDRUKISPHONKFULL;
 
 	public static void load() {
 		ENRIQUE_LONG = register("enrique-long", SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("caldrukimod", "enrique-long")));
@@ -61,6 +62,7 @@ public class CaldrukimodModSounds {
 		AYY_FULL = register("ayy-full", SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("caldrukimod", "ayy-full")));
 		CALDRUKI_VIBE = register("caldruki-vibe", SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("caldrukimod", "caldruki-vibe")));
 		NOSAYINGHIINFANDRUKIS = register("nosayinghiinfandrukis", SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("caldrukimod", "nosayinghiinfandrukis")));
+		NOSAYINGHIINFANDRUKISPHONKFULL = register("nosayinghiinfandrukisphonkfull", SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("caldrukimod", "nosayinghiinfandrukisphonkfull")));
 	}
 
 	private static SoundEvent register(String registryname, SoundEvent element) {

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa"
+  ],
+  "key": {
+    "a": "caldrukimod:hi_fragment"
+  },
+  "result": {
+    "id": "caldrukimod:blessing_of_the_hi_book",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    " b "
+  ],
+  "key": {
+    "a": "caldrukimod:furry_shard",
+    "b": "minecraft:stick"
+  },
+  "result": {
+    "id": "caldrukimod:furry_wand",
+    "count": 1
+  }
+}

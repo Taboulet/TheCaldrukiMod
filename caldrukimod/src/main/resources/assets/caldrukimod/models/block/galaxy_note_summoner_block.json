@@ -2,7 +2,7 @@
   "parent": "block/cube",
   "textures": {
     "down": "caldrukimod:block/warning_26a0-fe0f",
-    "up": "caldrukimod:block/g",
+    "up": "caldrukimod:block/jonklerfromtmu",
     "north": "caldrukimod:block/warning_26a0-fe0f",
     "east": "caldrukimod:block/warning_26a0-fe0f",
     "south": "caldrukimod:block/warning_26a0-fe0f",

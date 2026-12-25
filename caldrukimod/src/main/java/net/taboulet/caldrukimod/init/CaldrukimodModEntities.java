@@ -42,7 +42,9 @@ public class CaldrukimodModEntities {
 			.sized(0.6f, 1.95f));
 	public static EntityType<HiCreatureEntity> HI_CREATURE = register("hi_creature", EntityType.Builder.<HiCreatureEntity>of(HiCreatureEntity::new, MobCategory.MONSTER).clientTrackingRange(999).updateInterval(3)
 
-			.notInPeaceful().sized(0.6f, 1.95f));
+			.notInPeaceful().sized(0.6f, 1.8f));
+	public static EntityType<WarningFromTemuEntity> WARNING_FROM_TEMU = register("warning_from_temu",
+			EntityType.Builder.<WarningFromTemuEntity>of(WarningFromTemuEntity::new, MobCategory.MISC).clientTrackingRange(64).updateInterval(1).sized(0.5f, 0.5f));
 
 	public static void load() {
 		init();

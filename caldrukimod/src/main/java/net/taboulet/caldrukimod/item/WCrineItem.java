@@ -15,7 +15,7 @@ import net.minecraft.core.component.DataComponents;
 
 public class WCrineItem extends Item {
 	public WCrineItem(Item.Properties properties) {
-		super(properties.rarity(Rarity.EPIC).food((new FoodProperties.Builder()).nutrition(0).saturationModifier(15f).alwaysEdible().build()).component(DataComponents.USE_REMAINDER,
+		super(properties.rarity(Rarity.EPIC).food((new FoodProperties.Builder()).nutrition(4).saturationModifier(15f).alwaysEdible().build()).component(DataComponents.USE_REMAINDER,
 				new UseRemainder(new ItemStackTemplate(CaldrukimodModItems.WEIRD_AHH_CRYING_FACE_ITEM))));
 	}
 

@@ -3,11 +3,7 @@
  */
 package net.taboulet.caldrukimod.init;
 
-import net.taboulet.caldrukimod.world.inventory.YapDrukiPage2Menu;
-import net.taboulet.caldrukimod.world.inventory.YapDrukiPage1Menu;
-import net.taboulet.caldrukimod.world.inventory.SoundboardNormalMenu;
-import net.taboulet.caldrukimod.world.inventory.JonklanchortestMenu;
-import net.taboulet.caldrukimod.world.inventory.JonklanchortPortalGUIMenu;
+import net.taboulet.caldrukimod.world.inventory.*;
 import net.taboulet.caldrukimod.network.MenuStateUpdateMessage;
 import net.taboulet.caldrukimod.CaldrukimodMod;
 
@@ -34,6 +30,8 @@ public class CaldrukimodModMenus {
 	public static MenuType<JonklanchortestMenu> JONKLANCHORTEST;
 	public static MenuType<JonklanchortPortalGUIMenu> JONKLANCHORT_PORTAL_GUI;
 	public static MenuType<YapDrukiPage2Menu> YAP_DRUKI_PAGE_2;
+	public static MenuType<YapDrukiPage3Menu> YAP_DRUKI_PAGE_3;
+	public static MenuType<YapDrukiPage4Menu> YAP_DRUKI_PAGE_4;
 
 	public static void load() {
 		SOUNDBOARD_NORMAL = register("soundboard_normal", SoundboardNormalMenu::new);
@@ -46,6 +44,10 @@ public class CaldrukimodModMenus {
 		JonklanchortPortalGUIMenu.screenInit();
 		YAP_DRUKI_PAGE_2 = register("yap_druki_page_2", YapDrukiPage2Menu::new);
 		YapDrukiPage2Menu.screenInit();
+		YAP_DRUKI_PAGE_3 = register("yap_druki_page_3", YapDrukiPage3Menu::new);
+		YapDrukiPage3Menu.screenInit();
+		YAP_DRUKI_PAGE_4 = register("yap_druki_page_4", YapDrukiPage4Menu::new);
+		YapDrukiPage4Menu.screenInit();
 		PayloadTypeRegistry.serverboundPlay().register(MenuStateUpdateMessage.TYPE, MenuStateUpdateMessage.STREAM_CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(MenuStateUpdateMessage.TYPE, MenuStateUpdateMessage::handleMenuState);
 	}

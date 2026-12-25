@@ -7,6 +7,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,12 +26,40 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
+import java.util.function.Function;
+
 public class JonklAnchorPortalBlock extends Block implements EntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
+	public static final IntegerProperty JONKLANCHORCOLOR = IntegerProperty.create("jonklanchorcolor", 0, 5);
+	private final Function<BlockState, VoxelShape> shapes = this.makeShapes();
 
 	public JonklAnchorPortalBlock(BlockBehaviour.Properties properties) {
 		super(properties.sound(SoundType.GLASS).strength(1f, 10f).noCollision().isRedstoneConductor((bs, br, bp) -> false));
-		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(JONKLANCHORCOLOR, 0));
+	}
+
+	private Function<BlockState, VoxelShape> makeShapes() {
+		return this.getShapeForEachState(state -> {
+			if (state.getValue(JONKLANCHORCOLOR) == 1) {
+				return switch (state.getValue(FACING)) {
+					case NORTH -> box(0, 0, 0, 16, 32, 16);
+					case EAST -> box(0, 0, 0, 16, 32, 16);
+					case WEST -> box(0, 0, 0, 16, 32, 16);
+					default -> box(0, 0, 0, 16, 32, 16);
+				};
+			}
+			return switch (state.getValue(FACING)) {
+				case NORTH -> box(0, 0, 0, 16, 16, 16);
+				case EAST -> box(0, 0, 0, 16, 16, 16);
+				case WEST -> box(0, 0, 0, 16, 16, 16);
+				default -> box(0, 0, 0, 16, 16, 16);
+			};
+		});
+	}
+
+	@Override
+	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return shapes.apply(state);
 	}
 
 	@Override
@@ -51,7 +80,7 @@ public class JonklAnchorPortalBlock extends Block implements EntityBlock {
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(FACING);
+		builder.add(FACING, JONKLANCHORCOLOR);
 	}
 
 	@Override
@@ -59,7 +88,7 @@ public class JonklAnchorPortalBlock extends Block implements EntityBlock {
 		BlockState state = super.getStateForPlacement(context);
 		if (state == null)
 			return null;
-		return state.setValue(FACING, context.getHorizontalDirection().getOpposite());
+		return state.setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(JONKLANCHORCOLOR, 0);
 	}
 
 	public BlockState rotate(BlockState state, Rotation rot) {

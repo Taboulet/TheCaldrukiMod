@@ -202,5 +202,13 @@
         "stream": false
       }
     ]
+  },
+  "nosayinghiinfandrukisphonkfull": {
+    "sounds": [
+      {
+        "name": "caldrukimod:nosayinghiinfandrukis",
+        "stream": true
+      }
+    ]
   }
 }

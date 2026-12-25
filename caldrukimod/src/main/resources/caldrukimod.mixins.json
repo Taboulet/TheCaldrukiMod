@@ -11,9 +11,9 @@
     "BoneMealItemMixin",
     "CommandsMixin",
     "ExperienceOrbMixin",
+    "PiglinAiMixin",
     "RepairItemRecipeMixin",
-    "ServerPlayerMixin",
-    "PiglinAiMixin"
+    "ServerPlayerMixin"
   ],
   "client": [
     "EquipmentLayerRendererMixin"

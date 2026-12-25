@@ -47,7 +47,7 @@
     "projectile": "Arrow",
     "projectileDisableAmmoCheck": false,
     "isFood": true,
-    "nutritionalValue": 0,
+    "nutritionalValue": 4,
     "saturation": 15.0,
     "eatResultItem": "CUSTOM:WeirdAhhCryingFaceItem",
     "isMeat": false,

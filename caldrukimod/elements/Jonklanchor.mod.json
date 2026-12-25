@@ -35,6 +35,7 @@
     "glowCondition": {
       "fixedValue": false
     },
+    "guiBoundTo": "Jonklanchortest",
     "openGUIOnRightClick": {
       "fixedValue": false
     },
