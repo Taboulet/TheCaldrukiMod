@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "caldrukimod:furry_wand_recipe"
+        "recipes": "caldrukimod:furry_wand_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "caldrukimod:caldrukia_staff_recipe"
+        "recipes": "caldrukimod:caldrukia_staff_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

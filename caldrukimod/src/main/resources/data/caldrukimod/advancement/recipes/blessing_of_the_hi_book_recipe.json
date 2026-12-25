@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "caldrukimod:blessing_of_the_hi_book_recipe"
+        "recipes": "caldrukimod:blessing_of_the_hi_book_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

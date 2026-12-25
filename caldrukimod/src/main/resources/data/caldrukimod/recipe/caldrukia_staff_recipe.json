@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "caldrukimod:hi_wand"
-    },
-    {
-      "item": "caldrukimod:furry_wand"
-    }
+    "caldrukimod:hi_wand",
+    "caldrukimod:furry_wand"
   ],
   "result": {
     "id": "caldrukimod:caldrukia_staff",
