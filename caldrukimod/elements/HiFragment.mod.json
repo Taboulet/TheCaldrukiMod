@@ -3,7 +3,7 @@
   "_type": "item",
   "definition": {
     "renderType": 0,
-    "texture": "spawnegg_note",
+    "texture": "hifragment",
     "customModelName": "Normal",
     "guiTexture": "",
     "customProperties": {},
