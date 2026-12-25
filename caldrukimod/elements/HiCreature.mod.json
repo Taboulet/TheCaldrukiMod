@@ -28,13 +28,6 @@
         "speed": 1.0,
         "walking": true,
         "amplitude": 1.0
-      },
-      {
-        "animation": "CUSTOM:newhicreatureAnimation.idle",
-        "speed": 1.0,
-        "condition": "HiCreaturePlaybackCondition",
-        "walking": false,
-        "amplitude": 1.0
       }
     ],
     "modelWidth": 0.6,

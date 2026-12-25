@@ -5,9 +5,7 @@
     "aaa"
   ],
   "key": {
-    "a": {
-      "item": "caldrukimod:hi_fragment"
-    }
+    "a": "caldrukimod:hi_fragment"
   },
   "result": {
     "id": "caldrukimod:blessing_of_the_hi_book",

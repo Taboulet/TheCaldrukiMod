@@ -7,12 +7,8 @@
     " b "
   ],
   "key": {
-    "a": {
-      "item": "caldrukimod:furry_shard"
-    },
-    "b": {
-      "item": "minecraft:stick"
-    }
+    "a": "caldrukimod:furry_shard",
+    "b": "minecraft:stick"
   },
   "result": {
     "id": "caldrukimod:furry_wand",
