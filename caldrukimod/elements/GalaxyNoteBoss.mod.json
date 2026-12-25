@@ -89,7 +89,7 @@
     "immuneToAnvil": false,
     "immuneToWither": false,
     "immuneToDragonBreath": false,
-    "mobDrop": "CUSTOM:HiWand",
+    "mobDrop": "",
     "livingSound": "",
     "hurtSound": "entity.generic.hurt",
     "deathSound": "entity.generic.death",

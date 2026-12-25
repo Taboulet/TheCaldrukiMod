@@ -3,7 +3,7 @@
   "_type": "item",
   "definition": {
     "renderType": 0,
-    "texture": "minecraft:written_book",
+    "texture": "yapdruki",
     "customModelName": "Normal",
     "guiTexture": "",
     "customProperties": {},
@@ -14,7 +14,7 @@
     "creativeTabs": [
       "CUSTOM:TheCaldrukiMod"
     ],
-    "stackSize": 64,
+    "stackSize": 1,
     "enchantability": 0,
     "useDuration": 0,
     "toolType": 1.0,

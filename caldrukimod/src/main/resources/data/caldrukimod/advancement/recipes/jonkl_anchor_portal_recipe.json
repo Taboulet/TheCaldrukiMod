@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "caldrukimod:jonkl_anchor_portal_recipe"
+        "recipe": "caldrukimod:jonkl_anchor_portal_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

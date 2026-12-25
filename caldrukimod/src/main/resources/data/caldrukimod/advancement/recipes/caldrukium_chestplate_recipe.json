@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "caldrukimod:caldrukium_chestplate_recipe"
+        "recipe": "caldrukimod:caldrukium_chestplate_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

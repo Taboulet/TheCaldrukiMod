@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "caldrukimod:so_nana_recipe"
+        "recipe": "caldrukimod:so_nana_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

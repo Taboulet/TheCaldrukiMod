@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "caldrukimod:caldruki_boss",
     "caldrukimod:galaxy_note_boss",
+    "caldrukimod:caldruki_boss",
     "caldrukimod:hi_creature",
     "caldrukimod:capt",
     "caldrukimod:furry_boss"

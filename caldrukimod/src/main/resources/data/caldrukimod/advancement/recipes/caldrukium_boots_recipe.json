@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "caldrukimod:caldrukium_boots_recipe"
+        "recipe": "caldrukimod:caldrukium_boots_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
