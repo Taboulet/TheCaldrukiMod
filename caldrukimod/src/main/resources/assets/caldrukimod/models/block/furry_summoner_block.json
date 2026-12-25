@@ -2,11 +2,12 @@
   "parent": "block/cube",
   "textures": {
     "down": "minecraft:block/cherry_log_top",
-    "up": "caldrukimod:block/g",
+    "up": "caldrukimod:block/jonklerfromtmu",
     "north": "minecraft:block/cherry_planks",
     "east": "minecraft:block/cherry_planks",
     "south": "minecraft:block/cherry_planks",
     "west": "minecraft:block/cherry_planks",
     "particle": "minecraft:block/cherry_log_top"
-  }
+  },
+  "render_type": "solid"
 }

@@ -2,10 +2,10 @@
   "_fv": 92,
   "_type": "livingentity",
   "definition": {
-    "mobName": "Galaxy Note Boss",
-    "mobLabel": "Galaxy Note",
-    "mobModelName": "Modelgalaxynote",
-    "mobModelTexture": "galaxynote.png",
+    "mobName": "Hi Creature",
+    "mobLabel": "Hi Creature",
+    "mobModelName": "Modelnewhicreature",
+    "mobModelTexture": "newhicreaturetexture.png",
     "transparentModelCondition": {
       "fixedValue": false
     },
@@ -22,9 +22,23 @@
       "fixedValue": 1.0
     },
     "modelLayers": [],
-    "animations": [],
+    "animations": [
+      {
+        "animation": "CUSTOM:newhicreatureAnimation.animation",
+        "speed": 1.0,
+        "walking": true,
+        "amplitude": 1.0
+      },
+      {
+        "animation": "CUSTOM:newhicreatureAnimation.idle",
+        "speed": 1.0,
+        "condition": "HiCreaturePlaybackCondition",
+        "walking": false,
+        "amplitude": 1.0
+      }
+    ],
     "modelWidth": 0.6,
-    "modelHeight": 1.95,
+    "modelHeight": 1.8,
     "modelShadowSize": 0.5,
     "mountedYOffset": 0.0,
     "hasSpawnEgg": true,
@@ -36,13 +50,13 @@
       "value": -1,
       "falpha": 0.0
     },
-    "spawnEggTexture": "spawnegg_note",
+    "spawnEggTexture": "spawnegg_hicreature",
     "creativeTabs": [
       "CUSTOM:TheCaldrukiMod",
       "MISC"
     ],
     "isBoss": true,
-    "bossBarColor": "BLUE",
+    "bossBarColor": "YELLOW",
     "bossBarType": "PROGRESS",
     "equipmentMainHand": "CUSTOM:HiWand",
     "equipmentOffHand": "",
@@ -89,7 +103,7 @@
     "immuneToAnvil": false,
     "immuneToWither": false,
     "immuneToDragonBreath": false,
-    "mobDrop": "CUSTOM:HiWand",
+    "mobDrop": "CUSTOM:NoSayingHiInFandrukisPhonkDisk",
     "livingSound": "",
     "hurtSound": "entity.generic.hurt",
     "deathSound": "entity.generic.death",
