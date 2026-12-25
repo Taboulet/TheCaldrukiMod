@@ -14,7 +14,7 @@
       },
       "minecraft:food": {
         "nutrition": 4,
-        "saturation_modifier": 0.3,
+        "saturation_modifier": 15,
         "can_always_eat": false
       },
       "minecraft:use_animation": "eat",
@@ -23,7 +23,8 @@
           "minecraft:is_food"
         ]
       },
-      "minecraft:icon": "weird_ahh_crying_face_item"
+      "minecraft:icon": "weird_ahh_crying_face_item",
+      "thecaldrukiaddon:weird_ahh_crying_face_use": {}
     }
   }
 }

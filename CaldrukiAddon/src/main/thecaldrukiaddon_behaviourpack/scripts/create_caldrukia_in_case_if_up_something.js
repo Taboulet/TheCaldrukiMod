@@ -73,7 +73,6 @@ system.runInterval(() => {
 						}, 40);
 					}, 20);
 					system.runTimeout(() => {
-						dimension.getBlock({ x: 67000, y: 275, z: 67000 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
 						dimension.runCommand("tp @p 67000 285 67000");
 					}, 20);
 					system.runTimeout(() => {

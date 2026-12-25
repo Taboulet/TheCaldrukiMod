@@ -13,6 +13,7 @@ function initPlayer(player) {
 	initVariable(world, "caldruki_previous_z", 0);
 	initVariable(world, "PlayerCaldrukiaCreationProcessTP", false);
 	initVariable(world, "caldruki_previous_dimension", 0);
+	initVariable(world, "SoundboardSelection", 0);
 }
 
 system.run(() => {

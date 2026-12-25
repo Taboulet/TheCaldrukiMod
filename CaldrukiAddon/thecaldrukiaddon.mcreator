@@ -137,6 +137,7 @@
       "registry_name": "weird_ahh_crying_face",
       "metadata": {
         "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/loot_tables/entities/thecaldrukiaddon_weird_ahh_crying_face.json",
           "src/main/thecaldrukiaddon_behaviourpack/entities/weird_ahh_crying_face.json",
           "src/main/thecaldrukiaddon_resourcepack/entity/weird_ahh_crying_face.entity.json"
         ]
@@ -277,21 +278,9 @@
       "locked_code": false,
       "registry_name": "caldrukia_spawn",
       "metadata": {
-        "type": "block",
+        "type": "global",
         "files": [
           "src/main/thecaldrukiaddon_behaviourpack/scripts/caldrukia_spawn.js"
-        ]
-      }
-    },
-    {
-      "name": "CaldrukiaMobSpawner",
-      "type": "beblock",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "caldrukia_mob_spawner",
-      "metadata": {
-        "files": [
-          "src/main/thecaldrukiaddon_behaviourpack/blocks/caldrukia_mob_spawner.json"
         ]
       }
     },
@@ -715,6 +704,252 @@
           "src/main/thecaldrukiaddon_behaviourpack/scripts/unbreakable_block_script.js"
         ]
       }
+    },
+    {
+      "name": "SoundboardUsageSfxScript",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "soundboard_usage_sfx_script",
+      "metadata": {
+        "type": "block",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/soundboard_usage_sfx_script.js"
+        ]
+      }
+    },
+    {
+      "name": "SONana",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "so_nana",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/so_nana.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "WeirdAhhCryingFaceUse",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "weird_ahh_crying_face_use",
+      "metadata": {
+        "type": "item",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/weird_ahh_crying_face_use.js"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "WeirdAhhCryingFaceUseSpecial",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "weird_ahh_crying_face_use_special",
+      "metadata": {
+        "type": "item",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/weird_ahh_crying_face_use_special.js"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "SONmelon",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "so_nmelon",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/so_nmelon.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "SONpple",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "so_npple",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/so_npple.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "SONrange",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "so_nrange",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/so_nrange.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "SONnanaRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "so_nnana_recipe",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/so_nnana_recipe.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "SONmelonRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "so_nmelon_recipe",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/so_nmelon_recipe.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "SONppleRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "so_npple_recipe",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/so_npple_recipe.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "SONrangeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "so_nrange_recipe",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/so_nrange_recipe.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "WCrine",
+      "type": "beitem",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "w_crine",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/items/w_crine.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "WCrineSpecial",
+      "type": "bescript",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "w_crine_special",
+      "metadata": {
+        "type": "item",
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/scripts/w_crine_special.js"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "WCrineRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "w_crine_recipe",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/w_crine_recipe.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "LightDruki",
+      "type": "beblock",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "light_druki",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/blocks/light_druki.json"
+        ]
+      },
+      "path": "~/weirdahhcryingface"
+    },
+    {
+      "name": "Caldrukiumhelmet",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukiumhelmet",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/caldrukiumhelmet.json"
+        ]
+      }
+    },
+    {
+      "name": "Caldrukiumchestplate",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukiumchestplate",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/caldrukiumchestplate.json"
+        ]
+      }
+    },
+    {
+      "name": "Caldrukiumleggings",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukiumleggings",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/caldrukiumleggings.json"
+        ]
+      }
+    },
+    {
+      "name": "Caldrukiumboots",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "caldrukiumboots",
+      "metadata": {
+        "files": [
+          "src/main/thecaldrukiaddon_behaviourpack/recipes/caldrukiumboots.json"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -750,6 +985,12 @@
     },
     {
       "name": "caldruki_previous_dimension",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "SoundboardSelection",
       "type": "number",
       "scope": "player_persistent",
       "value": "0"
@@ -830,6 +1071,102 @@
       ],
       "category": "music",
       "subtitle": ""
+    },
+    {
+      "name": "adrian-sb",
+      "files": [
+        "soundboard_adrian"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "adrian-sb-a",
+      "files": [
+        "soundboard_adrian_autotune"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "enrique-sb",
+      "files": [
+        "soundboard_enrique"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "enrique-sb-a",
+      "files": [
+        "soundboard_enrique_autotune"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "far-sb",
+      "files": [
+        "soundboard_far"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "far-sb-a",
+      "files": [
+        "soundboard_far_autotune"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "syfm-sb",
+      "files": [
+        "soundboard-syfm"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "syfm-sb-a",
+      "files": [
+        "soundboard_syfm_autotune"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "grinder-sb",
+      "files": [
+        "soundboard_grinder"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "grinder-sb-a",
+      "files": [
+        "soundboard_grinder_autotune"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "salte-sb",
+      "files": [
+        "soundboard_salte"
+      ],
+      "category": "neutral",
+      "subtitle": ""
+    },
+    {
+      "name": "salte-sb-a",
+      "files": [
+        "soundboard_salte_autotune"
+      ],
+      "category": "neutral",
+      "subtitle": ""
     }
   ],
   "tag_elements": {},
@@ -864,21 +1201,38 @@
       "tile.thecaldrukiaddon:caldrukia_portal.name": "Caldrukia Portal",
       "tile.thecaldrukiaddon:jonklerium.name": "JonklerFromTemu",
       "tile.thecaldrukiaddon:caldrukia_portal_frame.name": "Caldrukia Portal Frame",
-      "tile.thecaldrukiaddon:caldrukia_mob_spawner.name": "Caldrukia Mob Spawner",
       "item.spawn_egg.entity.thecaldrukiaddon:capt.name": "capt7361zx Spawn Egg",
       "item.thecaldrukiaddon:capt_spawn_egg": "capt7361zx Spawn Egg",
       "item.thecaldrukiaddon:key": "Key",
       "item.thecaldrukiaddon:caldrukia_portal_opener": "Caldrukia Portal Opener",
       "item.thecaldrukiaddon:caldrukium": "Caldrukium",
       "item.thecaldrukiaddon:raw_caldrukium": "Raw Caldrukium",
-      "item.thecaldrukiaddon:weird_ahh_crying_face_item": "Weird Ahh Crying Face Item",
+      "item.thecaldrukiaddon:weird_ahh_crying_face_item": "Weird Ahh Crying Face",
       "tile.thecaldrukiaddon:jonklanchor_portal.name": "JonklAnchor Portal",
       "item.thecaldrukiaddon:hamsterdam_item": "Hamsterdam",
       "item.thecaldrukiaddon:calzoski_dog_item": "Calzoski Dog",
       "item.thecaldrukiaddon:adrian": "Adrian",
       "item.thecaldrukiaddon:enrique": "Enrique",
       "tile.thecaldrukiaddon:sound_board.name": "SoundBoard",
-      "item.thecaldrukiaddon:jonklanchor": "JonklAnchor"
+      "item.thecaldrukiaddon:jonklanchor": "JonklAnchor",
+      "subtitles.adrian-sb": "",
+      "subtitles.adrian-sb-a": "",
+      "subtitles.enrique-sb": "",
+      "subtitles.enrique-sb-a": "",
+      "subtitles.far-sb": "",
+      "subtitles.far-sb-a": "",
+      "subtitles.syfm-sb": "",
+      "subtitles.syfm-sb-a": "",
+      "subtitles.grinder-sb": "",
+      "subtitles.grinder-sb-a": "",
+      "subtitles.salte-sb": "",
+      "subtitles.salte-sb-a": "",
+      "item.thecaldrukiaddon:so_nana": "Weird Ahh Crying Face Item",
+      "item.thecaldrukiaddon:so_nmelon": "Weird Ahh Crying Face Item",
+      "item.thecaldrukiaddon:so_npple": "Weird Ahh Crying Face Item",
+      "item.thecaldrukiaddon:so_nrange": "Weird Ahh Crying Face Item",
+      "item.thecaldrukiaddon:w_crine": "WCrine",
+      "tile.thecaldrukiaddon:light_druki.name": "LightDruki"
     }
   },
   "metadata": {
@@ -914,7 +1268,7 @@
   "workspaceSettings": {
     "modid": "thecaldrukiaddon",
     "modName": "The Caldruki AddOn",
-    "version": "1.0.1",
+    "version": "1.0.5",
     "author": "Taboulet",
     "websiteURL": "https://modrinth.com/user/Taboulet",
     "license": "WTFPL",
@@ -929,5 +1283,5 @@
     "credits": "Fandrukis \u003c3",
     "modElementsPackage": "net.mcreator.thecaldrukiaddon"
   },
-  "mcreatorVersion": 202600349611
+  "mcreatorVersion": 202600351715
 }

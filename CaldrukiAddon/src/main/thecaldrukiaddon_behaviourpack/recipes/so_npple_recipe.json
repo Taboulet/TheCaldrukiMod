@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "thecaldrukiaddon:so_npple_recipe"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:weird_ahh_crying_face_item"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "thecaldrukiaddon:weird_ahh_crying_face_item"
+      },
+      {
+        "item": "minecraft:apple"
+      }
+    ],
+    "result": {
+      "item": "thecaldrukiaddon:so_npple",
+      "count": 1
+    }
+  }
+}

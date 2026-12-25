@@ -39,7 +39,8 @@
       "minecraft:flammable": {
         "catch_chance_modifier": 0,
         "destroy_chance_modifier": 0
-      }
+      },
+      "thecaldrukiaddon:soundboard_usage_sfx_script": {}
     }
   }
 }

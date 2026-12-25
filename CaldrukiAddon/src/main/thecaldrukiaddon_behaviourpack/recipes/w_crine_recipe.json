@@ -1,0 +1,52 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "thecaldrukiaddon:w_crine_recipe"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:weird_ahh_crying_face_item"
+      },
+      {
+        "item": "thecaldrukiaddon:so_nana"
+      },
+      {
+        "item": "thecaldrukiaddon:so_nmelon"
+      },
+      {
+        "item": "thecaldrukiaddon:so_npple"
+      },
+      {
+        "item": "thecaldrukiaddon:so_nrange"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "thecaldrukiaddon:so_nana"
+      },
+      {
+        "item": "thecaldrukiaddon:so_nrange"
+      },
+      {
+        "item": "thecaldrukiaddon:weird_ahh_crying_face_item"
+      },
+      {
+        "item": "thecaldrukiaddon:so_nmelon"
+      },
+      {
+        "item": "thecaldrukiaddon:so_npple"
+      }
+    ],
+    "result": {
+      "item": "thecaldrukiaddon:w_crine",
+      "count": 1
+    }
+  }
+}

@@ -20,17 +20,26 @@
     "enrique": {
       "textures": "textures/items/enrique"
     },
+    "w_crine": {
+      "textures": "textures/items/wcrinepng"
+    },
     "caldruki_boss_spawn_egg": {
       "textures": "textures/items/spawnegg_caldruki"
     },
     "capt_spawn_egg": {
       "textures": "textures/items/spawnegg_capt"
     },
+    "so_nrange": {
+      "textures": "textures/items/sonrange"
+    },
     "jonklanchor": {
       "textures": "textures/items/jonklanchornormal"
     },
     "weird_ahh_crying_face_item": {
       "textures": "textures/items/1487548518183735377"
+    },
+    "so_nana": {
+      "textures": "textures/items/sonana"
     },
     "calzoski_dog_item": {
       "textures": "textures/items/calzoskidogitem"
@@ -55,6 +64,12 @@
     },
     "adrian": {
       "textures": "textures/items/adrianitem"
+    },
+    "so_nmelon": {
+      "textures": "textures/items/sonmelon"
+    },
+    "so_npple": {
+      "textures": "textures/items/sonpple"
     },
     "key": {
       "textures": "textures/items/key_1f511"

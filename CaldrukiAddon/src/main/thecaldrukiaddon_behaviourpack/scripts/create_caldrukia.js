@@ -83,11 +83,6 @@ system.runInterval(() => {
 						}, 20);
 					}, 20);
 					system.runTimeout(() => {
-						dimension.getBlock({ x: 67000, y: 275, z: 67000 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
-						dimension.getBlock({ x: 66965, y: 275, z: 67035 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
-						dimension.getBlock({ x: 67035, y: 275, z: 66965 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
-						dimension.getBlock({ x: 67035, y: 275, z: 67035 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
-						dimension.getBlock({ x: 66965, y: 275, z: 66965 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
 						dimension.runCommand("tp @p 67000 285 67000");
 					}, 20);
 					system.runTimeout(() => {

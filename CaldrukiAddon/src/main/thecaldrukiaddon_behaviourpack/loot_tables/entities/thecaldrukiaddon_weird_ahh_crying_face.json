@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "thecaldrukiaddon:weird_ahh_crying_face_item",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

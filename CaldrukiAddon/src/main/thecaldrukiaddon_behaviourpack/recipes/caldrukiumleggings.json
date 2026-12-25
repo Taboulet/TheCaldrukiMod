@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "thecaldrukiaddon:caldrukiumleggings"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:caldrukium"
+      }
+    ],
+    "pattern": [
+      "aaa",
+      "a a",
+      "a a"
+    ],
+    "key": {
+      "a": {
+        "item": "thecaldrukiaddon:caldrukium"
+      }
+    },
+    "result": {
+      "item": "minecraft:netherite_leggings",
+      "count": 1
+    }
+  }
+}

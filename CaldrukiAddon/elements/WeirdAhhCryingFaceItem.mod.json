@@ -3,7 +3,7 @@
   "_type": "beitem",
   "definition": {
     "texture": "1487548518183735377",
-    "name": "Weird Ahh Crying Face Item",
+    "name": "Weird Ahh Crying Face",
     "stackSize": 64,
     "useDuration": 1.6,
     "maxDurability": 0,
@@ -26,7 +26,7 @@
     "entityDispensableOn": [],
     "isFood": true,
     "foodNutritionalValue": 4,
-    "foodSaturation": 0.3,
+    "foodSaturation": 15.0,
     "foodCanAlwaysEat": false,
     "usingConvertsTo": "",
     "animation": "eat",
@@ -35,6 +35,8 @@
     "enchantmentValue": 0,
     "diggerUseEfficiency": false,
     "diggerEntries": [],
-    "localScripts": []
+    "localScripts": [
+      "WeirdAhhCryingFaceUse"
+    ]
   }
 }

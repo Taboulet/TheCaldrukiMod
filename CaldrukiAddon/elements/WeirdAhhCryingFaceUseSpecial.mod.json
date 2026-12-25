@@ -1,0 +1,7 @@
+{
+  "_fv": 92,
+  "_type": "bescript",
+  "definition": {
+    "scriptxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"script_trigger\" deletable=\"false\" x=\"39\" y=\"35\"><field name=\"trigger\">be_local_item_consume</field><next><block type=\"be_dimension_run_command\"><value name=\"command\"><block type=\"text\"><field name=\"TEXT\">effect @p minecraft:instant_health 1 67 true</field></block></value></block></next></block></xml>"
+  }
+}

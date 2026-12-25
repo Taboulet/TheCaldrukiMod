@@ -53,6 +53,8 @@
     "rotationMode": 0,
     "renderMethod": "opaque",
     "tintMethod": "(none)",
-    "localScripts": []
+    "localScripts": [
+      "SoundboardUsageSfxScript"
+    ]
   }
 }

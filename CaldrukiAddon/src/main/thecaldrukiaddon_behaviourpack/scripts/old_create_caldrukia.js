@@ -93,7 +93,6 @@ const OldCreateCaldrukia = {
 		}, 200);
 		system.runTimeout(() => {
 			world.setDynamicProperty("IsCaldrukiaCreated", true);
-			dimension.getBlock({ x: 67000, y: 275, z: 67000 })?.setPermutation(BlockPermutation.resolve("thecaldrukiaddon:caldrukia_mob_spawner"));
 		}, 240);
 	}
 };

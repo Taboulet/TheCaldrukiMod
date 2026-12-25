@@ -19,6 +19,9 @@
           "mob"
         ]
       },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/thecaldrukiaddon_weird_ahh_crying_face.json"
+      },
       "minecraft:breathable": {
         "total_supply": 15,
         "suffocate_time": 0

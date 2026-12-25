@@ -2,7 +2,7 @@
   "_fv": 92,
   "_type": "beblock",
   "definition": {
-    "texture": "spawnegg_hamsterdam",
+    "texture": "lightdruki",
     "textureTop": "",
     "textureLeft": "",
     "textureFront": "",
@@ -10,22 +10,32 @@
     "textureBack": "",
     "renderType": 12,
     "customModelName": "Single texture",
-    "name": "Caldrukia Mob Spawner",
-    "enableCreativeTab": false,
+    "name": "LightDruki",
+    "enableCreativeTab": true,
     "creativeTab": "BUILDING_BLOCKS",
-    "isHiddenInCommands": true,
+    "isHiddenInCommands": false,
     "customDrop": "",
     "dropAmount": 1,
     "friction": 0.4,
-    "soundOnStep": "GROUND",
+    "soundOnStep": "GLASS",
     "hardness": 1.0,
     "resistance": 10.0,
     "lightEmission": 0,
     "flammability": 0,
     "flammableDestroyChance": 0,
     "colorOnMap": "DEFAULT",
-    "isNotColidable": true,
-    "boundingBoxes": [],
+    "isNotColidable": false,
+    "boundingBoxes": [
+      {
+        "mx": 0.0,
+        "my": 0.0,
+        "mz": 0.0,
+        "Mx": 16.0,
+        "My": 16.0,
+        "Mz": 16.0,
+        "subtract": false
+      }
+    ],
     "generateFeature": false,
     "generationShape": "uniform",
     "frequencyPerChunks": 10,
@@ -43,8 +53,6 @@
     "rotationMode": 0,
     "renderMethod": "opaque",
     "tintMethod": "(none)",
-    "localScripts": [
-      "CaldrukiaSpawn"
-    ]
+    "localScripts": []
   }
 }

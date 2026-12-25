@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "thecaldrukiaddon:caldrukiumchestplate"
+    },
+    "groups": [
+      "thecaldrukiaddon"
+    ],
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "thecaldrukiaddon:caldrukium"
+      }
+    ],
+    "pattern": [
+      "a a",
+      "aaa",
+      "aaa"
+    ],
+    "key": {
+      "a": {
+        "item": "thecaldrukiaddon:caldrukium"
+      }
+    },
+    "result": {
+      "item": "minecraft:netherite_chestplate",
+      "count": 1
+    }
+  }
+}

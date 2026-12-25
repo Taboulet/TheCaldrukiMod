@@ -91,5 +91,113 @@
         "volume": 1
       }
     ]
+  },
+  "thecaldrukiaddon:adrian-sb": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_adrian",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:adrian-sb-a": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_adrian_autotune",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:enrique-sb": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_enrique",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:enrique-sb-a": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_enrique_autotune",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:far-sb": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_far",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:far-sb-a": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_far_autotune",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:syfm-sb": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard-syfm",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:syfm-sb-a": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_syfm_autotune",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:grinder-sb": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_grinder",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:grinder-sb-a": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_grinder_autotune",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:salte-sb": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_salte",
+        "volume": 1
+      }
+    ]
+  },
+  "thecaldrukiaddon:salte-sb-a": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "sounds/soundboard_salte_autotune",
+        "volume": 1
+      }
+    ]
   }
 }

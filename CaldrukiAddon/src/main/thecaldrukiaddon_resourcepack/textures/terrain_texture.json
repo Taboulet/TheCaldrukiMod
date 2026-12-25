@@ -79,11 +79,6 @@
         "textures/blocks/_bedrock"
       ]
     },
-    "thecaldrukiaddon_caldrukia_mob_spawner": {
-      "textures": [
-        "textures/blocks/spawnegg_hamsterdam"
-      ]
-    },
     "thecaldrukiaddon_jonklanchor_portal": {
       "textures": [
         "textures/blocks/minimumjonkler"
@@ -117,6 +112,11 @@
     "thecaldrukiaddon_sound_board_east": {
       "textures": [
         "textures/blocks/smithing_table-64"
+      ]
+    },
+    "thecaldrukiaddon_light_druki": {
+      "textures": [
+        "textures/blocks/lightdruki"
       ]
     }
   }
